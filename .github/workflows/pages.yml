@@ -1,0 +1,68 @@
+# Verify the prototype and publish its demo screens.
+#
+# On every push to main: compile the Rocq proofs and check that the
+# committed extraction matches them, build, run the test suite, render the
+# demo, verify every certificate, recheck every frozen experiment run and
+# regenerate its committed scores, and fail if any committed file changes.
+# Only then are the demo screens published to GitHub Pages.
+
+name: Verify and publish the demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Coq 8.18, OCaml, dune and yojson
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y coq ocaml-nox ocaml-dune ocaml-findlib libyojson-ocaml-dev
+
+      - name: Compile the proofs and check that the committed extraction is current
+        run: make check-extraction
+
+      - name: Build, test, render the demo, verify every certificate and recheck the frozen runs
+        run: make
+
+      - name: Recheck the second registrations of both experiments
+        run: |
+          make withhold WSPEC=experiments/withhold-v1-haiku.json WRUN=out/withhold-v1-haiku
+          make assume ASPEC=experiments/assume-v1-sonnet.json ARUN=out/assume-v1-sonnet
+
+      - name: Confirm that every committed file, scores and audits included, regenerates unchanged
+        run: git diff --exit-code
+
+      - name: Collect the demo screens
+        run: |
+          mkdir site
+          cp out/index.html site/
+          for d in out/R0*/; do cp -r "$d" site/; done
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
