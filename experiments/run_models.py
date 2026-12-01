@@ -214,7 +214,8 @@ def main():
                 f.write(text)
     short = manifest["samples_per_item"] - samples
     note = f" ({short} fewer replies per item than the protocol fixes; scoring will flag this system as incomplete)" if short else ""
-    print(f"replies for {args.system} are in {out_dir}{note}; score with `paired score {args.run_dir}`", file=sys.stderr)
+    scorer = "withhold" if manifest.get("format", "").startswith("checked-answerability/withhold-run") else "paired"
+    print(f"replies for {args.system} are in {out_dir}{note}; score with `{scorer} score {args.run_dir}`", file=sys.stderr)
 
 
 if __name__ == "__main__":
