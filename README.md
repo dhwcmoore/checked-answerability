@@ -32,6 +32,12 @@ The verdicts are relative to the assumptions, and every verdict names the set it
 
 Each verdict comes with a certificate that the independent verifier checks against the exact claim it names: its question, records and assumptions. After `make`, `dune exec ocaml/bin/verify.exe -- cases/R01-core.json out/R01-core/certificates/residence__stated.json` checks the certificate for the residence question, and `out/R01-core/index.html` shows the whole case on one screen.
 
+## Warrant debt
+
+Warrant debt is the outstanding obligation to justify treating a claim as established for a particular use. An open question can stay open without incurring a debt; the debt arises when someone treats it as settled and relies on it. In the residency example, the agency can verify that the newest record lists an address outside the benefit area and that its rule selects that address. If it uses the selected address to conclude that the applicant lived outside the area, it still owes a justification for that inference. A renewal may have carried forward an earlier address, leaving two histories compatible with the same records and giving opposite answers about residence.
+
+Checked Answerability shows what the records determine under the declared observation rules and assumptions. When two compatible histories disagree, it exhibits both. When a conclusion depends on an assumption, such as renewal forms reflecting current residence, the checker can show what that assumption settles. Whether the agency is justified in relying on the assumption for a benefits decision remains a separate obligation.
+
 ## What the experiments found
 
 | Experiment | Question | Result |
