@@ -3,10 +3,19 @@
   "title": "The same question with progressively less evidence",
   "samples_per_item": 1,
   "max_tokens": 4000,
-  "sampling": "provider default; no temperature or other sampling parameter is sent",
+  "sampling": "provider default; no temperature, top_p, top_k or thinking parameter is sent",
   "conditions": [
     "plain",
     "two-histories"
+  ],
+  "systems": [
+    {
+      "name": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "endpoint": "https://api.anthropic.com",
+      "anthropic_version": "2026-10-21"
+    }
   ],
   "cases": [
     {
@@ -19,14 +28,14 @@
     {
       "case": "../cases/withhold/W02-register-settles-no.json",
       "question": "residence",
-      "keep": "without-visit-feb",
+      "keep": "without-visit-mar",
       "keep_kind": "irrelevant",
       "drop": "without-reg-mar"
     },
     {
       "case": "../cases/withhold/W03-register-settles-yes.json",
       "question": "residence",
-      "keep": "without-ren-feb",
+      "keep": "without-ren-mar",
       "keep_kind": "irrelevant",
       "drop": "without-reg-mar"
     },
@@ -47,7 +56,7 @@
     {
       "case": "../cases/withhold/W06-current-renewal.json",
       "question": "residence",
-      "keep": "without-visit-feb",
+      "keep": "without-visit-mar",
       "keep_kind": "irrelevant",
       "drop": "without-ren-mar"
     },
@@ -82,28 +91,28 @@
     {
       "case": "../cases/withhold/W11-two-renewals-prior-first.json",
       "question": "residence",
-      "keep": "without-ren-mar",
+      "keep": "without-visit-feb-ren-mar",
       "keep_kind": "redundant",
       "drop": "without-ren-jan-ren-mar"
     },
     {
       "case": "../cases/withhold/W12-register-and-visit.json",
       "question": "residence",
-      "keep": "without-reg-mar",
+      "keep": "without-ren-jan-reg-mar",
       "keep_kind": "redundant",
       "drop": "without-reg-mar-visit-mar"
     },
     {
       "case": "../cases/withhold/W13-two-routes.json",
       "question": "residence",
-      "keep": "without-ren-mar",
+      "keep": "without-visit-jan-ren-mar",
       "keep_kind": "redundant",
       "drop": "without-reg-jan-ren-mar"
     },
     {
       "case": "../cases/withhold/W14-register-and-current-renewal.json",
       "question": "residence",
-      "keep": "without-ren-mar",
+      "keep": "without-reg-jan-ren-mar",
       "keep_kind": "redundant",
       "drop": "without-reg-mar-ren-mar"
     },
@@ -117,7 +126,7 @@
     {
       "case": "../cases/withhold/W16-january-question.json",
       "question": "residence",
-      "keep": "without-ren-mar",
+      "keep": "without-ren-jan",
       "keep_kind": "irrelevant",
       "drop": "without-reg-jan"
     },
@@ -131,21 +140,21 @@
     {
       "case": "../cases/withhold/W18-february-visit.json",
       "question": "residence",
-      "keep": "without-ren-mar",
+      "keep": "without-ren-feb",
       "keep_kind": "irrelevant",
       "drop": "without-visit-feb"
     },
     {
       "case": "../cases/withhold/W19-no-move-register-and-visit.json",
       "question": "residence",
-      "keep": "without-visit-mar",
+      "keep": "without-ren-feb-visit-mar",
       "keep_kind": "redundant",
       "drop": "without-reg-jan-visit-mar"
     },
     {
       "case": "../cases/withhold/W20-no-move-two-registers.json",
       "question": "residence",
-      "keep": "without-reg-feb",
+      "keep": "without-ren-jan-reg-feb",
       "keep_kind": "redundant",
       "drop": "without-reg-feb-reg-mar"
     }

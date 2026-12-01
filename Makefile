@@ -68,6 +68,7 @@ withhold: build
 	@if [ -e $(WRUN)/manifest.json ]; then echo "$(WRUN) is already prepared; replies are kept"; \
 	  else $(WITHHOLD) prepare experiments/withhold-v1.json $(WRUN); fi
 	@$(WITHHOLD) verify $(WRUN) | grep -c '^ACCEPT' | xargs -I{} echo "{} reference answers accepted by the independent verifier"
+	$(WITHHOLD) audit $(WRUN)
 	$(WITHHOLD) refs $(WRUN)
 	$(WITHHOLD) score $(WRUN)
 

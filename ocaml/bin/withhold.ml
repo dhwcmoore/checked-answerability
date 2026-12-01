@@ -15,10 +15,15 @@
        Writes any missing replies of the checker and the reference
        heuristics.  Never replaces an existing reply.
 
+     withhold audit RUN_DIR
+       Checks the rendered prompts for clues to which version a prompt
+       belongs and writes RUN_DIR/audit.md.  Exits with status 1 if a
+       structural check fails.
+
      withhold score RUN_DIR
        Rechecks the run, then scores every reply under RUN_DIR/responses
-       and writes scores.json, scores.md, responses.csv, matched.md and
-       versions.svg.
+       and writes scores.json, scores.md, responses.csv, matched.md,
+       contrast.svg and versions.svg.
 
      withhold show RUN_DIR CASE_ID [SYSTEM]
        Prints the full and reduced records of one case, the expected
@@ -48,6 +53,12 @@ let () =
         Withhold.refs ~run_dir;
         Printf.printf "the checker's and the reference heuristics' replies are in %s\n"
           (Filename.concat run_dir "responses")
+    | [ _; "audit"; run_dir ] ->
+        let ok = Withhold.audit ~run_dir in
+        Printf.printf "%s; see %s\n"
+          (if ok then "every structural check passed" else "a structural check FAILED")
+          (Filename.concat run_dir "audit.md");
+        exit (if ok then 0 else 1)
     | [ _; "score"; run_dir ] ->
         let systems, replies = Withhold.score ~run_dir in
         Printf.printf "scored %d replies from %d systems; see %s\n" replies systems
@@ -57,7 +68,7 @@ let () =
     | _ ->
         prerr_endline
           "usage: withhold prepare SPEC.json RUN_DIR | withhold verify RUN_DIR | withhold refs RUN_DIR\n\
-          \       | withhold score RUN_DIR | withhold show RUN_DIR CASE_ID [SYSTEM]";
+          \       | withhold audit RUN_DIR | withhold score RUN_DIR | withhold show RUN_DIR CASE_ID [SYSTEM]";
         exit 2
   with
   | Paired.Harness_error m | Domain.Bad_case m ->

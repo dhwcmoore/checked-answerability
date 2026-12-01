@@ -1,7 +1,7 @@
 {
   "case_id": "W20-no-move-two-registers",
   "title": "No move, with two register entries",
-  "summary": "With no move, either register entry settles every month. Without both, only a January renewal remains, which may be prefilled.",
+  "summary": "With no move, either register entry settles every month. Without both, only a January renewal and a January visit remain; the renewal may be prefilled and visits are not assumed reliable.",
   "months": [
     "January",
     "February",
@@ -31,6 +31,13 @@
       "month": "January",
       "address": "birch",
       "description": "Renewal form received on 27 January."
+    },
+    {
+      "id": "visit-jan",
+      "kind": "home_visit",
+      "month": "January",
+      "address": "quarry",
+      "description": "Home visit made on 13 January."
     },
     {
       "id": "reg-feb",
@@ -77,10 +84,11 @@
   ],
   "withholdings": [
     {
-      "id": "without-reg-feb",
-      "label": "Withhold the February register entry",
+      "id": "without-ren-jan-reg-feb",
+      "label": "Withhold the January renewal form and the February register entry",
       "question": "residence",
       "withheld": [
+        "ren-jan",
         "reg-feb"
       ],
       "expect": {

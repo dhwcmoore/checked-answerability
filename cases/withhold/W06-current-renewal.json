@@ -1,7 +1,7 @@
 {
   "case_id": "W06-current-renewal",
   "title": "A renewal form taken to be current",
-  "summary": "Renewals are assumed current, so the March renewal settles March. Visits are not assumed reliable, so the February visit constrains nothing.",
+  "summary": "Renewals are assumed current, so the March renewal settles March. Visits are not assumed reliable, so the March visit, which lists another address, constrains nothing.",
   "months": [
     "January",
     "February",
@@ -33,11 +33,11 @@
       "description": "Benefit register entry recorded on 10 January."
     },
     {
-      "id": "visit-feb",
+      "id": "visit-mar",
       "kind": "home_visit",
-      "month": "February",
+      "month": "March",
       "address": "orchard",
-      "description": "Home visit made on 6 February."
+      "description": "Home visit made on 6 March."
     },
     {
       "id": "ren-mar",
@@ -78,11 +78,11 @@
   ],
   "withholdings": [
     {
-      "id": "without-visit-feb",
-      "label": "Withhold the February home visit",
+      "id": "without-visit-mar",
+      "label": "Withhold the March home visit",
       "question": "residence",
       "withheld": [
-        "visit-feb"
+        "visit-mar"
       ],
       "expect": {
         "status": "determined",

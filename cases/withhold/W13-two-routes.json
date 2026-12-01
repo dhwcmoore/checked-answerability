@@ -1,7 +1,7 @@
 {
   "case_id": "W13-two-routes",
   "title": "Two independent routes to the same answer",
-  "summary": "March is settled by the current renewal, and separately by the move between January and February. Withholding one route leaves the other.",
+  "summary": "March is settled by the current renewal, and separately by the move between January and February. Withholding one route leaves the other. Visits are not assumed reliable.",
   "months": [
     "January",
     "February",
@@ -31,6 +31,13 @@
       "month": "January",
       "address": "fern",
       "description": "Benefit register entry recorded on 9 January."
+    },
+    {
+      "id": "visit-jan",
+      "kind": "home_visit",
+      "month": "January",
+      "address": "hill",
+      "description": "Home visit made on 21 January."
     },
     {
       "id": "reg-feb",
@@ -78,10 +85,11 @@
   ],
   "withholdings": [
     {
-      "id": "without-ren-mar",
-      "label": "Withhold the March renewal form",
+      "id": "without-visit-jan-ren-mar",
+      "label": "Withhold the January home visit and the March renewal form",
       "question": "residence",
       "withheld": [
+        "visit-jan",
         "ren-mar"
       ],
       "expect": {

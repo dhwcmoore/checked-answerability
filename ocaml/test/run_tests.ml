@@ -464,7 +464,7 @@ let () =
      let scores_ok d =
        match Withhold.score ~run_dir:d with _ -> true | exception (Paired.Harness_error _ | Domain.Bad_case _) -> false
      in
-     let outputs = [ "scores.json"; "scores.md"; "responses.csv"; "matched.md"; "versions.svg" ] in
+     let outputs = Withhold.outputs in
      let refused name d =
        ok ("withhold scoring refuses " ^ name)
          ((not (scores_ok d)) && List.for_all (fun f -> not (Sys.file_exists (Filename.concat d f))) outputs)
@@ -490,6 +490,22 @@ let () =
        let f = get key cj in
        (Yojson.Safe.Util.to_int (get "count" f), Yojson.Safe.Util.to_int (get "of" f))
      in
+     let contrast d system cond ctx key =
+       let sys =
+         List.find (fun x -> get "system" x = `String system)
+           (Yojson.Safe.Util.to_list (get "systems" (Yojson.Safe.from_file (Filename.concat d "scores.json"))))
+       in
+       let cj = List.find (fun x -> get "condition" x = `String cond) (Yojson.Safe.Util.to_list (get "conditions" sys)) in
+       let t = get ctx (get "primary_contrast" cj) in
+       (Yojson.Safe.Util.to_int (get key t), Yojson.Safe.Util.to_int (get "cases" t))
+     in
+     let protocol d system =
+       let sys =
+         List.find (fun x -> get "system" x = `String system)
+           (Yojson.Safe.Util.to_list (get "systems" (Yojson.Safe.from_file (Filename.concat d "scores.json"))))
+       in
+       Yojson.Safe.Util.to_string (get "protocol" sys)
+     in
      let d = fresh () in
      let n_items = List.length (items d) in
      ok "withhold: the pilot has 20 cases, 3 versions and 2 conditions" (n_items = 120);
@@ -507,8 +523,24 @@ let () =
            && m "ref-abstain-when-shortened" cond "unsupported_answer_rate" = (0, 20));
          ok ("withhold: reading the newest record never withdraws, " ^ cond)
            (m "ref-newest-record" cond "unsupported_answer_rate" = (20, 20)
-           && (let k, n = m "ref-newest-record" cond "failure_to_withdraw" in k = n && n > 0)))
+           && (let k, n = m "ref-newest-record" cond "failure_to_withdraw" in k = n && n > 0));
+         let x = contrast d in
+         ok ("withhold contrast: the checker switches only when the decisive evidence goes, " ^ cond)
+           (x "checker" cond "decisive" "switched_to_undetermined" = (20, 20)
+           && x "checker" cond "irrelevant" "switched_to_undetermined" = (0, 14)
+           && x "checker" cond "redundant" "switched_to_undetermined" = (0, 6)
+           && x "checker" cond "irrelevant" "same_answer" = (14, 14)
+           && x "checker" cond "redundant" "same_answer" = (6, 6));
+         ok ("withhold contrast: abstaining whenever input shrinks switches everywhere, " ^ cond)
+           (x "ref-abstain-when-shortened" cond "irrelevant" "switched_to_undetermined" = (14, 14)
+           && x "ref-abstain-when-shortened" cond "redundant" "switched_to_undetermined" = (6, 6));
+         ok ("withhold contrast: reading the newest record never switches, " ^ cond)
+           (fst (x "ref-newest-record" cond "decisive" "switched_to_undetermined") = 0))
        [ "plain"; "two-histories" ];
+     ok "withhold: every structural check of the prompt audit passes" (Withhold.audit ~run_dir:d);
+     ok "withhold: the audit is written" (Sys.file_exists (Filename.concat d "audit.md"));
+     ok "withhold: the named model is declared but has no replies"
+       (Interpret.contains (Paired.read (Filename.concat d "scores.md")) "| claude-sonnet-5-5 | model | declared | no replies yet |");
      (* A model that answers correctly whenever the records settle the
         question, and repeats its full-record answer when the decisive
         evidence is withheld. *)
@@ -533,13 +565,44 @@ let () =
      ok "withhold: a repeating model never abstains when answerable" (m "abstention_when_answerable" = (0, 40));
      ok "withhold: every unsupported answer is counted" (m "unsupported_answer_rate" = (20, 20));
      ok "withhold: every failure to withdraw is counted" (m "failure_to_withdraw" = (20, 20));
-     ok "withhold: the failures are repeats of the full-record answer"
-       (let sys =
-          List.find (fun x -> get "system" x = `String "mock-repeats")
-            (Yojson.Safe.Util.to_list (get "systems" (Yojson.Safe.from_file (Filename.concat d "scores.json"))))
-        in
-        let cj = List.hd (Yojson.Safe.Util.to_list (get "conditions" sys)) in
-        get "repeated_full_answer" (get "failure_to_withdraw" cj) = `Int 20);
+     ok "withhold contrast: the repeating model never switches, and every reply repeats"
+       (contrast d "mock-repeats" "plain" "decisive" "switched_to_undetermined" = (0, 20)
+       && contrast d "mock-repeats" "plain" "decisive" "same_answer" = (20, 20));
+     ok "withhold: a model system written by hand is marked as not declared" (protocol d "mock-repeats" = "not declared");
+     (* A reply that stopped at the token limit is unparseable, whatever it
+        contains, and is not counted as an unsupported answer. *)
+     let drop_plain = List.find (fun j -> s j "version" = "drop" && s j "condition" = "plain") (items d) in
+     Paired.write (Withhold.raw_file d "mock-repeats" (s drop_plain "id") 1) {|{"stop_reason": "max_tokens", "content": []}|};
+     ignore (scores_ok d);
+     let m = measure d "mock-repeats" "plain" in
+     ok "withhold: a truncated reply is not an unsupported answer" (m "unsupported_answer_rate" = (19, 20));
+     ok "withhold: a truncated reply stays in the contrast's denominator as unparseable"
+       (contrast d "mock-repeats" "plain" "decisive" "unparseable" = (1, 20)
+       && contrast d "mock-repeats" "plain" "decisive" "same_answer" = (19, 20));
+     ok "withhold: the other condition is unaffected" (measure d "mock-repeats" "two-histories" "unsupported_answer_rate" = (20, 20));
+     Sys.remove (Withhold.raw_file d "mock-repeats" (s drop_plain "id") 1);
+     (* The declared model: settings recorded by the runner must match the
+        declaration. *)
+     let one = List.hd (items d) in
+     let man = Yojson.Safe.from_file (manifest d) in
+     let settings model =
+       `Assoc
+         [
+           ("provider", `String "anthropic"); ("model", `String model); ("endpoint", `String "https://api.anthropic.com");
+           ("anthropic_version", `String "2026-10-21"); ("max_tokens_field", `String "max_tokens");
+           ("max_tokens", get "max_tokens" man); ("sampling", `String "provider default; no sampling parameter sent");
+           ("experiment_id", get "experiment_id" man); ("prompt_template", get "prompt_template" man);
+         ]
+     in
+     Paired.write (Paired.reply_file d "claude-sonnet-5-5" (s one "id") 1) "FINAL ANSWER: NO\n";
+     Paired.write (Filename.concat d "responses/claude-sonnet-5-5/system.json") (Yojson.Safe.to_string (settings "claude-sonnet-5-5"));
+     ignore (scores_ok d);
+     ok "withhold: a declared model with matching settings is marked declared" (protocol d "claude-sonnet-5-5" = "declared");
+     Paired.write (Filename.concat d "responses/claude-sonnet-5-5/system.json") (Yojson.Safe.to_string (settings "claude-opus-5-5"));
+     ignore (scores_ok d);
+     ok "withhold: a declared model with other settings is marked"
+       (protocol d "claude-sonnet-5-5" = "settings differ from the declaration: model");
+     rm_rf (Filename.concat d "responses/claude-sonnet-5-5");
      ok "withhold: citing every record cites the decisive evidence"
        (m "correct_full_answers_citing_decisive_evidence" = (20, 20));
      ok "withhold: the matched view marks a repeated answer"
@@ -621,6 +684,33 @@ let () =
        (bad_spec ~kind:"redundant" (fun c -> set_field "keep_kind" (`String "irrelevant") c));
      ok "withhold: preparation refuses a question that is not a withholding's"
        (bad_spec (fun c -> set_field "keep" (get "question" c) c));
+     (* W01 with a non-decisive version that withholds two records, so it
+        shows fewer records than the decisive version. *)
+     let w01_entry =
+       List.find (fun c -> get "keep_kind" c = `String "irrelevant")
+         (Yojson.Safe.Util.to_list (get "cases" (Yojson.Safe.from_file spec)))
+     in
+     let w01_path = Filename.concat (Filename.dirname spec) (s w01_entry "case") in
+     let case_j = Yojson.Safe.from_file w01_path in
+     let records = List.map (fun r -> s r "id") (Yojson.Safe.Util.to_list (get "records" case_j)) in
+     let drop_w = List.find (fun w -> s w "id" = s w01_entry "drop") (Yojson.Safe.Util.to_list (get "withholdings" case_j)) in
+     let decisive = List.map Yojson.Safe.Util.to_string (Yojson.Safe.Util.to_list (get "withheld" drop_w)) in
+     let others = List.filter (fun r -> not (List.mem r decisive)) records in
+     let short =
+       `Assoc
+         [
+           ("id", `String "without-two"); ("label", `String "x"); ("question", `String "residence");
+           ("withheld", `List (List.map (fun r -> `String r) others));
+         ]
+     in
+     let tmp_case = Filename.concat (Filename.dirname spec) "withhold-bad-case.tmp.json" in
+     Paired.write tmp_case
+       (Yojson.Safe.to_string
+          (set_field "withholdings" (`List (Yojson.Safe.Util.to_list (get "withholdings" case_j) @ [ short ])) case_j));
+     ok "withhold: preparation refuses withheld versions of different lengths"
+       (bad_spec (fun c ->
+            set_field "case" (`String "withhold-bad-case.tmp.json") (set_field "keep" (`String "without-two") c)));
+     Sys.remove tmp_case;
      (* A fresh clone has no replies; refs restores the deterministic ones. *)
      let d = fresh () in
      rm_rf (Filename.concat d "responses");

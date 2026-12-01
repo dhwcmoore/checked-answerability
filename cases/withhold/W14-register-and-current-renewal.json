@@ -1,7 +1,7 @@
 {
   "case_id": "W14-register-and-current-renewal",
   "title": "A register entry and a current renewal agree",
-  "summary": "The March register entry and the current March renewal each settle March. With no assumption about moves, the January entry says nothing about March.",
+  "summary": "The March register entry and the current March renewal each settle March. With no assumption about moves, the January entry says nothing about March, and visits are not assumed reliable.",
   "months": [
     "January",
     "February",
@@ -31,6 +31,13 @@
       "month": "January",
       "address": "mill",
       "description": "Benefit register entry recorded on 15 January."
+    },
+    {
+      "id": "visit-feb",
+      "kind": "home_visit",
+      "month": "February",
+      "address": "birch",
+      "description": "Home visit made on 3 February."
     },
     {
       "id": "reg-mar",
@@ -77,10 +84,11 @@
   ],
   "withholdings": [
     {
-      "id": "without-ren-mar",
-      "label": "Withhold the March renewal form",
+      "id": "without-reg-jan-ren-mar",
+      "label": "Withhold the January register entry and the March renewal form",
       "question": "residence",
       "withheld": [
+        "reg-jan",
         "ren-mar"
       ],
       "expect": {

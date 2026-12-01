@@ -18,6 +18,11 @@ be resumed.  RUN_DIR/responses/NAME/system.json records the provider,
 model, endpoint and settings, and the script refuses to add replies under
 a system name that was recorded with different settings.
 
+If the manifest declares its model systems, as a frozen protocol does, the
+script refuses a system name the manifest does not declare and settings that
+differ from the declaration (provider, model, endpoint, API version, token
+limit field), before anything is sent or written.
+
 Every item is sent as a single user message in a fresh conversation.  No
 sampling parameter is sent.  The current Anthropic API version
 (2026-10-21) rejects temperature, top_p and top_k on every model, and the
@@ -160,8 +165,6 @@ def main():
             fail(f"{prompt_path} differs from the prompt recorded in the manifest")
         prompts[item["id"]] = prompt_bytes.decode("utf-8")
 
-    out_dir = os.path.join(args.run_dir, "responses", args.system)
-    os.makedirs(os.path.join(out_dir, "raw"), exist_ok=True)
     settings = {
         "provider": args.provider,
         "model": args.model,
@@ -173,6 +176,19 @@ def main():
         "experiment_id": manifest["experiment_id"],
         "prompt_template": manifest["prompt_template"],
     }
+    declared = manifest.get("systems")
+    if declared is not None:
+        decl = next((d for d in declared if d.get("name") == args.system), None)
+        if decl is None:
+            names = ", ".join(d.get("name", "?") for d in declared) or "none"
+            fail(f"system {args.system} is not declared in this run's frozen protocol (declared: {names}); "
+                 "a model not declared there needs a new specification and run")
+        for k in ("provider", "model", "endpoint", "anthropic_version", "max_tokens_field"):
+            if settings[k] != decl.get(k):
+                fail(f"{k} {settings[k]!r} differs from the declaration of {args.system} ({decl.get(k)!r})")
+
+    out_dir = os.path.join(args.run_dir, "responses", args.system)
+    os.makedirs(os.path.join(out_dir, "raw"), exist_ok=True)
     sys_path = os.path.join(out_dir, "system.json")
     if os.path.exists(sys_path):
         with open(sys_path, encoding="utf-8") as f:

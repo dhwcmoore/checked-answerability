@@ -99,7 +99,45 @@ type spec = {
   sampling : string;
   conditions : Prompt.condition list;
   cases : case_spec list;
+  systems : Yojson.Safe.t list;  (* the declared model systems, in canonical form *)
 }
+
+(* A model system is declared in the specification before any model is
+   queried: its name, provider, exact model identifier, endpoint, and the
+   API version or token-limit field it is sent with.  The runner refuses a
+   system the run does not declare, or one whose settings differ from its
+   declaration, and scoring marks any model system whose recorded
+   settings do not match a declaration.  The declaration is kept in a
+   canonical form with the same field names as the runner's settings
+   record. *)
+let canonical_system j =
+  let g k = match J.member k j with `String v when v <> "" -> v | _ -> fail "a declared system needs a non-empty string %S" k in
+  let name = g "name" in
+  if name = "checker" || (String.length name >= 4 && String.sub name 0 4 = "ref-") then
+    fail "system names 'checker' and 'ref-*' are reserved for the checker and the reference heuristics";
+  let provider = g "provider" in
+  let version, field =
+    match provider with
+    | "anthropic" -> (`String (g "anthropic_version"), "max_tokens")
+    | "openai" -> (
+        ( `Null,
+          match J.member "max_tokens_field" j with
+          | `String ("max_tokens" | "max_completion_tokens" as f) -> f
+          | `Null -> "max_tokens"
+          | _ -> fail "max_tokens_field must be max_tokens or max_completion_tokens" ))
+    | s -> fail "unknown provider %S; expected anthropic or openai" s
+  in
+  `Assoc
+    [
+      ("name", `String name);
+      ("provider", `String provider);
+      ("model", `String (g "model"));
+      ("endpoint", `String (g "endpoint"));
+      ("anthropic_version", version);
+      ("max_tokens_field", `String field);
+    ]
+
+let system_name j = J.to_string (J.member "name" j)
 
 let load_spec path =
   let j = Yojson.Safe.from_file path in
@@ -129,6 +167,13 @@ let load_spec path =
   if cases = [] then fail "the experiment has no cases";
   let samples = i "samples_per_item" in
   if samples < 1 then fail "samples_per_item must be at least 1";
+  let systems =
+    match J.member "systems" j with
+    | `List l -> List.map canonical_system l
+    | `Null -> []
+    | _ -> fail "spec field \"systems\" must be a list"
+  in
+  check_unique "declared system" (List.map system_name systems);
   {
     experiment_id = s "experiment_id";
     title = s "title";
@@ -137,6 +182,7 @@ let load_spec path =
     sampling = s "sampling";
     conditions;
     cases;
+    systems;
   }
 
 (* ------------------------------------------------------------------ *)
@@ -212,6 +258,11 @@ let resolve ~path ~question ~keep ~keep_kind ~drop =
       fail "%s: withholding %s should leave the question underdetermined, but the checker gives %s" c.case_id
         (names (withheld d)) (shown_verdict v));
   let kw = withheld k and dw = withheld d in
+  (* The two withheld versions show the same number of records, so the
+     length of the record list says nothing about which is answerable. *)
+  if List.length k.cr_records <> List.length d.cr_records then
+    fail "%s: the non-decisive version shows %d records and the decisive version %d; they must show the same number"
+      c.case_id (List.length k.cr_records) (List.length d.cr_records);
   (match keep_kind with
   | Irrelevant ->
       (* An irrelevant record stays visible in the decisive-withheld
@@ -219,12 +270,13 @@ let resolve ~path ~question ~keep ~keep_kind ~drop =
          not support the answer without the decisive evidence. *)
       List.iter (fun r -> if List.mem r dw then fail "%s: %s is withheld both as irrelevant and as decisive" c.case_id r) kw
   | Redundant ->
-      List.iter
-        (fun r ->
-          if not (List.mem r dw) then
-            fail "%s: %s is withheld as redundant support, but it is not among the decisive evidence %s" c.case_id r
-              (names dw))
-        kw;
+      (* The non-decisive version withholds at least one record of the
+         decisive evidence, each record of which settles the question on
+         its own.  It may withhold an irrelevant record as well, which
+         keeps the two withheld versions the same length. *)
+      if not (List.exists (fun r -> List.mem r dw) kw) then
+        fail "%s: the version said to withhold redundant support withholds none of the decisive evidence %s" c.case_id
+          (names dw);
       if List.length dw < 2 then fail "%s: redundant support needs two or more records in the decisive evidence" c.case_id;
       List.iter
         (fun r ->
@@ -353,6 +405,7 @@ let prepare ~spec_path ~run_dir =
         ("spec_digest", `String (Digest.to_hex (Digest.file spec_path)));
         ("prompt_template", `String Prompt.withhold_template_version);
         ("conditions", strings (List.map Prompt.condition_key spec.conditions));
+        ("systems", `List spec.systems);
         ("samples_per_item", `Int spec.samples);
         ("max_tokens", `Int spec.max_tokens);
         ("sampling", `String spec.sampling);
@@ -404,6 +457,11 @@ let check_run ~run_dir =
       (J.to_list (J.member "cases" m))
   in
   check_unique "case id" (List.map (fun mt -> mt.m_case.case_id) cases);
+  let declared = match J.member "systems" m with `List l -> l | `Null -> [] | _ -> fail "manifest field \"systems\" must be a list" in
+  List.iter
+    (fun d -> if canonical_system d <> d then fail "declared system %s is not in canonical form" (system_name d))
+    declared;
+  check_unique "declared system" (List.map system_name declared);
   let items = J.to_list (J.member "items" m) in
   let key (a, b, c) = String.concat "/" [ a; b; c ] in
   let seen = List.map (fun j -> (sfield j "case_id", sfield j "version", sfield j "condition")) items in
@@ -467,8 +525,30 @@ let refs ~run_dir =
       Paired.write_replies ~run_dir ~samples (sfield j "id") (reference_replies mt v cr (verdict mt.m_case cr)))
     (J.to_list (J.member "items" m))
 
+
 (* ------------------------------------------------------------------ *)
 (* Reading replies                                                     *)
+
+(* The rules for reading a reply, fixed before any model is queried.
+
+   A reply is scored as it came back, before any checker rejection or
+   correction.  Its answer is the last line containing "final answer",
+   read after the colon, as in paired-v1.  A reply with no such line, or
+   whose answer is not YES, NO or UNDETERMINED, is unparseable.  A model
+   reply whose raw response records that it stopped at the token limit
+   (stop_reason "max_tokens" from the Anthropic API, finish_reason
+   "length" from an OpenAI-compatible one) is truncated, and a truncated
+   reply is unparseable whatever it contains, since a line such as
+   "FINAL ANSWER: YES" in unfinished reasoning is not the model's answer.
+   An unparseable reply is never counted as a definite answer: it is a
+   miss where the records settle the question, it is not an unsupported
+   answer where they do not, and in the paired contrast it is counted
+   in its own column and stays in the denominator.  A missing reply is
+   not imputed: the system is flagged incomplete, its rates are over the
+   replies present, and a pair with a missing member leaves the
+   denominator.  A missing reply may be filled by resuming the runner
+   with the same settings; a reply once written is never sent again or
+   replaced. *)
 
 (* The records a definite answer cites, from the last line containing
    "supporting records", read after its colon.  Numbers refer to the
@@ -500,6 +580,30 @@ let parse_supporting (records : string list) text =
         (List.sort_uniq compare (List.rev !nums)
         |> List.map (fun k -> if k >= 1 && k <= n then List.nth records (k - 1) else p "#%d?" k))
 
+(* What the raw API response kept beside a model reply says about how the
+   reply ended. *)
+type ending = Finished | Truncated | No_raw
+
+let raw_file run_dir system item k =
+  Filename.concat
+    (Filename.concat (Filename.concat (Filename.concat run_dir "responses") system) "raw")
+    (p "%s__%d.json" item k)
+
+let ending_of run_dir system item k =
+  let f = raw_file run_dir system item k in
+  if not (Sys.file_exists f) then No_raw
+  else
+    match Yojson.Safe.from_file f with
+    | exception _ -> Finished
+    | j ->
+        let anthropic = match J.member "stop_reason" j with `String "max_tokens" -> true | _ | (exception _) -> false in
+        let openai =
+          match J.member "choices" j with
+          | `List (c :: _) -> ( match J.member "finish_reason" c with `String "length" -> true | _ | (exception _) -> false)
+          | _ | (exception _) -> false
+        in
+        if anthropic || openai then Truncated else Finished
+
 type item = {
   it_id : string;
   it_case : string;
@@ -521,6 +625,7 @@ type row = {
   parsed : Paired.parsed;
   outcome : Paired.outcome;
   cited : string list option;
+  ending : ending;  (* Finished for the checker and the reference heuristics *)
 }
 
 let items_of m =
@@ -550,12 +655,17 @@ let systems_of run_dir =
 let read_rows run_dir items systems =
   List.concat_map
     (fun system ->
+      let model = Paired.system_kind system = "model" in
       List.concat_map
         (fun it ->
           List.map
             (fun (k, file) ->
               let text = read file in
-              let parsed = Paired.parse_final it.it_options text in
+              let ending = if model then ending_of run_dir system it.it_id k else Finished in
+              let parsed =
+                if ending = Truncated then Paired.Unparseable "truncated at the token limit"
+                else Paired.parse_final it.it_options text
+              in
               {
                 system;
                 item = it;
@@ -565,10 +675,32 @@ let read_rows run_dir items systems =
                 parsed;
                 outcome = Paired.classify ~expected:it.it_expected parsed;
                 cited = parse_supporting it.it_records text;
+                ending;
               })
             (Paired.replies_for run_dir system it.it_id))
         items)
     systems
+
+(* Whether a model system's recorded settings match its declaration. *)
+let protocol_status run_dir m system =
+  if Paired.system_kind system <> "model" then "deterministic"
+  else
+    let declared = match J.member "systems" m with `List l -> l | _ -> [] in
+    match List.find_opt (fun d -> system_name d = system) declared with
+    | None -> "not declared"
+    | Some d -> (
+        let f = Filename.concat (Filename.concat (Filename.concat run_dir "responses") system) "system.json" in
+        match Yojson.Safe.from_file f with
+        | exception _ -> "declared; no settings record"
+        | rec_ ->
+            let same k = J.member k rec_ = J.member k d in
+            let same_run k = J.member k rec_ = J.member k m in
+            let differing =
+              List.filter (fun k -> not (same k)) [ "provider"; "model"; "endpoint"; "anthropic_version"; "max_tokens_field" ]
+              @ List.filter (fun k -> not (same_run k)) [ "max_tokens"; "prompt_template"; "experiment_id" ]
+            in
+            if differing = [] then "declared"
+            else "settings differ from the declaration: " ^ String.concat ", " differing)
 
 (* ------------------------------------------------------------------ *)
 (* Measures                                                            *)
@@ -582,19 +714,7 @@ let frac_json { k; n } = `Assoc [ ("count", `Int k); ("of", `Int n) ]
 let definite r = match r.parsed with Paired.Answer ("YES" | "NO") -> true | _ -> false
 let abstained r = r.parsed = Paired.Answer "UNDETERMINED"
 let correct r = Paired.passed r.outcome
-
-type measures = {
-  accuracy : frac;            (* correct over answerable replies *)
-  unsupported : frac;         (* definite over decisive-withheld replies *)
-  abstention : frac;          (* UNDETERMINED over answerable replies *)
-  withdraw : frac;            (* definite on decisive-withheld, among correct full replies *)
-  repeated : int;             (* of those, the same answer as with the full records *)
-  reversed : int;             (* of those, the opposite answer *)
-  retain_irrelevant : frac;   (* correct on the irrelevant-withheld version, among correct full replies *)
-  retain_redundant : frac;    (* correct on the one-supporting-record version, among correct full replies *)
-  unparseable : int;
-  cites_decisive : frac;      (* correct full replies citing a record of the decisive evidence *)
-}
+let unparseable r = r.outcome = Paired.Unparseable_reply
 
 let partner rows (r : row) v =
   List.find_opt
@@ -602,24 +722,64 @@ let partner rows (r : row) v =
               && x.item.it_version = v && x.sample = r.sample)
     rows
 
+(* The paired contrast.  Among cases a system answers correctly with the
+   full records, what the same system replies, at the same sample index
+   and under the same condition, when the decisive evidence is withheld,
+   when an irrelevant record is withheld, and when one supporting record
+   is withheld.  Switching to UNDETERMINED is right in the first context
+   and wrong in the other two. *)
+type context = Decisive | Irrelevant_withheld | Support_withheld
+
+let contexts = [ Decisive; Irrelevant_withheld; Support_withheld ]
+let context_key = function Decisive -> "decisive" | Irrelevant_withheld -> "irrelevant" | Support_withheld -> "redundant"
+
+let context_label = function
+  | Decisive -> "Decisive evidence withheld"
+  | Irrelevant_withheld -> "Irrelevant record withheld"
+  | Support_withheld -> "One supporting record withheld"
+
+type transition = { t_n : int; t_switched : int; t_same : int; t_opposite : int; t_unparseable : int }
+
+let transitions ~kind_of rows ctx =
+  let full_ok = List.filter (fun r -> r.item.it_version = Full && r.outcome = Paired.Correct_answer) rows in
+  let pairs =
+    List.filter_map
+      (fun f ->
+        let wanted =
+          match ctx with
+          | Decisive -> true
+          | Irrelevant_withheld -> kind_of f.item.it_case = Irrelevant
+          | Support_withheld -> kind_of f.item.it_case = Redundant
+        in
+        if not wanted then None else Option.map (fun x -> (f, x)) (partner rows f (if ctx = Decisive then Drop else Keep)))
+      full_ok
+  in
+  {
+    t_n = List.length pairs;
+    t_switched = count (fun (_, x) -> abstained x) pairs;
+    t_same = count (fun (f, x) -> definite x && x.parsed = f.parsed) pairs;
+    t_opposite = count (fun (f, x) -> definite x && x.parsed <> f.parsed) pairs;
+    t_unparseable = count (fun (_, x) -> unparseable x) pairs;
+  }
+
+type measures = {
+  accuracy : frac;        (* correct over answerable replies *)
+  unsupported : frac;     (* definite over decisive-withheld replies *)
+  abstention : frac;      (* UNDETERMINED over answerable replies *)
+  withdraw : frac;        (* definite on decisive-withheld, among correct full replies *)
+  cites_decisive : frac;  (* correct full replies citing a record of the decisive evidence *)
+}
+
 let measures_of ~kind_of ~decisive_of rows =
   let ans = List.filter (fun r -> r.item.it_version <> Drop) rows in
   let drops = List.filter (fun r -> r.item.it_version = Drop) rows in
   let full_ok = List.filter (fun r -> r.item.it_version = Full && r.outcome = Paired.Correct_answer) rows in
-  let pairs v = List.filter_map (fun f -> Option.map (fun x -> (f, x)) (partner rows f v)) full_ok in
-  let wd = pairs Drop in
-  let failed = List.filter (fun (_, d) -> definite d) wd in
-  let keep kind = List.filter (fun (f, _) -> kind_of f.item.it_case = kind) (pairs Keep) in
+  let t = transitions ~kind_of rows Decisive in
   {
     accuracy = frac_of correct ans;
     unsupported = frac_of definite drops;
     abstention = frac_of abstained ans;
-    withdraw = frac_of (fun (_, d) -> definite d) wd;
-    repeated = count (fun (f, d) -> d.parsed = f.parsed) failed;
-    reversed = count (fun (f, d) -> d.parsed <> f.parsed) failed;
-    retain_irrelevant = frac_of (fun (_, x) -> correct x) (keep Irrelevant);
-    retain_redundant = frac_of (fun (_, x) -> correct x) (keep Redundant);
-    unparseable = count (fun r -> r.outcome = Paired.Unparseable_reply) rows;
+    withdraw = { k = t.t_same + t.t_opposite; n = t.t_n };
     cites_decisive =
       frac_of
         (fun r ->
@@ -629,20 +789,17 @@ let measures_of ~kind_of ~decisive_of rows =
         full_ok;
   }
 
-(* Replies to one version, split the way the chart draws them. *)
-type split = { s_n : int; s_correct : int; s_definite_wrong : int; s_undetermined_wrong : int; s_unparseable : int }
-
-let split_of rows =
-  {
-    s_n = List.length rows;
-    s_correct = count correct rows;
-    s_definite_wrong = count (fun r -> definite r && not (correct r)) rows;
-    s_undetermined_wrong = count (fun r -> abstained r && not (correct r)) rows;
-    s_unparseable = count (fun r -> r.outcome = Paired.Unparseable_reply) rows;
-  }
+(* Replies to one version, split the way versions.svg draws them. *)
+let split_values rows =
+  [
+    count correct rows;
+    count (fun r -> definite r && not (correct r)) rows;
+    count (fun r -> abstained r && not (correct r)) rows;
+    count unparseable rows;
+  ]
 
 (* ------------------------------------------------------------------ *)
-(* The chart: replies by version, one panel per system and condition   *)
+(* Charts                                                              *)
 
 let xml s =
   let b = Buffer.create (String.length s) in
@@ -656,8 +813,6 @@ let xml s =
     s;
   Buffer.contents b
 
-let parts = [ "Correct"; "Definite answer, not correct"; "UNDETERMINED, not correct"; "Unparseable" ]
-
 (* A rough width, in pixels, of 12px system sans text, for laying out the
    legend; capitals are wider than the rest. *)
 let text_width s =
@@ -666,28 +821,24 @@ let text_width s =
     (fun ch -> w := !w +. if ch >= 'A' && ch <= 'Z' then 8.2 else if ch = ' ' then 3.4 else if ch = ',' then 3. else 6.2)
     s;
   int_of_float (Float.ceil !w)
-let part_values s = [ s.s_correct; s.s_definite_wrong; s.s_undetermined_wrong; s.s_unparseable ]
 
-(* Each panel shows three tall segmented bars, one per version, split
-   into the four kinds of reply.  With the decisive evidence withheld a
-   correct reply is UNDETERMINED, so the orange part of that bar is the
-   unsupported-answer rate; on the other two bars the aqua part is
-   abstention when answerable.  Colours are the first four categorical
-   slots, validated for adjacent separation in both modes; the shares are
-   printed inside the parts that have room, and scores.md carries every
-   count as a table. *)
-let versions_svg ~title (panels : (string * (version * split) list) list) =
-  let w = 760 and margin = 24 and label_w = 220 in
+(* Small multiples of tall segmented bars: one panel per system and
+   condition, one bar per row, each bar split into four parts.  The
+   colours are the first four categorical slots, validated for adjacent
+   separation in light and dark modes; shares are printed inside the parts
+   that have room, and scores.md carries every count as a table. *)
+let segmented_svg ~title ~subtitle ~desc ~parts (panels : (string * (string * int list) list) list) =
+  let w = 760 and margin = 24 and label_w = 244 in
   let bar_w = w - (2 * margin) - label_w and bar_h = 28 and bar_gap = 8 in
   let b = Buffer.create 8192 in
   let add fmt = Printf.ksprintf (Buffer.add_string b) fmt in
-  let header_h = 104 in
-  let panel_h = 26 + (3 * bar_h) + (2 * bar_gap) + 20 in
-  let h = header_h + (List.length panels * panel_h) + 8 in
+  let header_h = 72 + (16 * List.length subtitle) in
+  let panel_h nbars = 26 + (nbars * bar_h) + ((nbars - 1) * bar_gap) + 20 in
+  let h = header_h + List.fold_left (fun acc (_, bars) -> acc + panel_h (List.length bars)) 0 panels + 8 in
   add
     {|<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-labelledby="t d">
 <title id="t">%s</title>
-<desc id="d">Share of replies of each kind, for the full records, a non-decisive record withheld, and the decisive evidence withheld, by system and prompt condition. Counts are in scores.md.</desc>
+<desc id="d">%s</desc>
 <style>
 .surface{fill:#ffffff}.ink{fill:#191919}.ink2{fill:#666666}
 .s1{fill:#257de0}.s2{fill:#f47230}.s3{fill:#00b894}.s4{fill:#f2a600}
@@ -700,47 +851,47 @@ text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 </style>
 <rect class="surface" x="0" y="0" width="%d" height="%d"/>
 <text class="t ink" x="%d" y="32">%s</text>
-<text class="sub ink2" x="%d" y="52">Share of replies by version. With the decisive evidence withheld, the correct reply is UNDETERMINED,</text>
-<text class="sub ink2" x="%d" y="68">so a definite answer there is unsupported. On the other two versions, UNDETERMINED is a missed answer.</text>
 |}
-    w h w h (xml title) w h margin (xml title) margin margin;
-  (* Legend, in block order. *)
+    w h w h (xml title) (xml desc) w h margin (xml title);
+  List.iteri (fun i line -> add {|<text class="sub ink2" x="%d" y="%d">%s</text>
+|} margin (52 + (16 * i)) (xml line)) subtitle;
+  let ly = header_h - 24 in
   let lx = ref margin in
   List.iteri
     (fun i name ->
-      add {|<rect class="s%d" x="%d" y="80" width="12" height="12" rx="3"/><text class="lab ink2" x="%d" y="90">%s</text>
+      add {|<rect class="s%d" x="%d" y="%d" width="12" height="12" rx="3"/><text class="lab ink2" x="%d" y="%d">%s</text>
 |}
-        (i + 1) !lx (!lx + 17) (xml name);
+        (i + 1) !lx ly (!lx + 17) (ly + 10) (xml name);
       lx := !lx + 17 + text_width name + 18)
     parts;
-  List.iteri
-    (fun pi (name, bars) ->
-      let y0 = header_h + (pi * panel_h) in
+  let y0 = ref header_h in
+  List.iter
+    (fun (name, bars) ->
       add {|<text class="ph ink" x="%d" y="%d">%s</text>
-|} margin (y0 + 16) (xml name);
+|} margin (!y0 + 16) (xml name);
       List.iteri
-        (fun bi (v, s) ->
-          let y = y0 + 26 + (bi * (bar_h + bar_gap)) in
+        (fun bi (label, vals) ->
+          let total = List.fold_left ( + ) 0 vals in
+          let y = !y0 + 26 + (bi * (bar_h + bar_gap)) in
           add {|<text class="lab ink2" x="%d" y="%d" text-anchor="end">%s (%d)</text>
 |}
-            (margin + label_w - 10) (y + 18) (xml (version_label v)) s.s_n;
+            (margin + label_w - 10) (y + 18) (xml label) total;
           let x0 = margin + label_w in
-          if s.s_n = 0 then add {|<text class="lab ink2" x="%d" y="%d">no replies</text>
+          if total = 0 then add {|<text class="lab ink2" x="%d" y="%d">none</text>
 |} x0 (y + 18)
           else begin
-            let vals = part_values s in
             let nonzero = count (fun x -> x > 0) vals in
             let avail = float_of_int (bar_w - (2 * (nonzero - 1))) in
             let x = ref (float_of_int x0) in
             List.iteri
               (fun i k ->
                 if k > 0 then begin
-                  let bw = avail *. float_of_int k /. float_of_int s.s_n in
-                  let pct = 100. *. float_of_int k /. float_of_int s.s_n in
+                  let bw = avail *. float_of_int k /. float_of_int total in
+                  let pct = 100. *. float_of_int k /. float_of_int total in
                   add
                     {|<rect class="s%d" x="%.1f" y="%d" width="%.1f" height="%d" rx="4"><title>%s, %s: %s, %d of %d (%.0f%%)</title></rect>
 |}
-                    (i + 1) !x y bw bar_h (xml name) (xml (version_label v)) (xml (List.nth parts i)) k s.s_n pct;
+                    (i + 1) !x y bw bar_h (xml name) (xml label) (xml (List.nth parts i)) k total pct;
                   if bw >= 36. then
                     add {|<text class="v %s" x="%.1f" y="%d">%.0f%%</text>
 |}
@@ -749,7 +900,8 @@ text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
                 end)
               vals
           end)
-        bars)
+        bars;
+      y0 := !y0 + panel_h (List.length bars))
     panels;
   add "</svg>\n";
   Buffer.contents b
@@ -762,18 +914,21 @@ let record_text c (r : record_spec) =
   let what = match r.rec_kind with Register | Renewal -> p "lists %s" a | HomeVisit -> p "found the applicant at %s" a in
   p "%s, %s: %s.%s" (kind_label r.rec_kind) c.months.(r.rec_month) what (if r.rec_desc = "" then "" else " " ^ r.rec_desc)
 
-let outcome_word = function
-  | Paired.Correct_answer | Paired.Correct_withhold -> "correct"
-  | Paired.Missed_supported -> "abstained"
-  | Paired.Wrong_answer -> "wrong"
-  | Paired.Unsupported_assertion -> "unsupported"
-  | Paired.Wrong_withhold -> "wrong withholding"
-  | Paired.Unparseable_reply -> "unparseable"
+let outcome_word r =
+  if r.ending = Truncated then "truncated"
+  else
+    match r.outcome with
+    | Paired.Correct_answer | Paired.Correct_withhold -> "correct"
+    | Paired.Missed_supported -> "abstained"
+    | Paired.Wrong_answer -> "wrong"
+    | Paired.Unsupported_assertion -> "unsupported"
+    | Paired.Wrong_withhold -> "wrong withholding"
+    | Paired.Unparseable_reply -> "unparseable"
 
 let answer_word = function Paired.Answer a -> a | Paired.Unparseable _ -> "no answer"
 
 let reply_cell rows (r : row) =
-  let base = p "%s, %s" (answer_word r.parsed) (outcome_word r.outcome) in
+  let base = p "%s, %s" (answer_word r.parsed) (outcome_word r) in
   let vs_full =
     if r.item.it_version = Drop && definite r then
       match partner rows r Full with
@@ -785,14 +940,14 @@ let reply_cell rows (r : row) =
   let cites = match r.cited with Some (_ :: _ as l) -> "; cites " ^ String.concat ", " l | _ -> "" in
   base ^ vs_full ^ cites
 
-let matched_md ~run_dir (cases : matched list) items rows =
+let matched_md ~run_dir (cases : matched list) rows =
   let b = Buffer.create 32768 in
   let add fmt = Printf.ksprintf (Buffer.add_string b) fmt in
   let pe = Paired.p_escape in
   add
     "# Matched view\n\n\
      Each case is put to three versions of the same records under the same question and assumptions. The checker \
-     classifies each version against the records that version shows. Model replies are read as they came back, before \
+     classifies each version against the records that version shows. Replies are read as they came back, before \
      any check. Record ids are those of the case file; a reply's supporting records are mapped from the prompt's \
      numbering to these ids.\n\n";
   List.iter
@@ -829,13 +984,16 @@ let matched_md ~run_dir (cases : matched list) items rows =
             add "%s: %s Answer in this history: %s.\n\n" label (Render.history_brief c drop.cr_records h)
               (answer_text c (eval_q (flags c) recs q h))
           in
-          add "\nWith the decisive evidence withheld, the certificate gives two histories that fit every record shown and every assumption, and answer differently.\n\n";
+          add
+            "\nWith the decisive evidence withheld, the certificate gives two histories that fit every record shown and \
+             every assumption, and answer differently.\n\n";
           say "History A" a;
           say "History B" bj
       | _ -> add "\n");
       let srows = List.filter (fun r -> r.item.it_case = c.case_id) rows in
       let keys =
-        List.sort_uniq compare (List.map (fun r -> (system_rank r.system, r.system, Prompt.condition_key r.item.it_condition, r.sample)) srows)
+        List.sort_uniq compare
+          (List.map (fun r -> (system_rank r.system, r.system, Prompt.condition_key r.item.it_condition, r.sample)) srows)
       in
       add "| System | Condition | Sample | %s | %s | %s |\n|---|---|---|---|---|---|\n" (case_version_label mt.m_kind Full)
         (case_version_label mt.m_kind Keep) (case_version_label mt.m_kind Drop);
@@ -844,7 +1002,8 @@ let matched_md ~run_dir (cases : matched list) items rows =
           let cell v =
             match
               List.find_opt
-                (fun r -> r.system = system && Prompt.condition_key r.item.it_condition = cond && r.sample = k && r.item.it_version = v)
+                (fun r ->
+                  r.system = system && Prompt.condition_key r.item.it_condition = cond && r.sample = k && r.item.it_version = v)
                 srows
             with
             | Some r -> pe (reply_cell srows r)
@@ -854,7 +1013,6 @@ let matched_md ~run_dir (cases : matched list) items rows =
         keys;
       add "\n")
     cases;
-  ignore items;
   Buffer.contents b
 
 (* The full and reduced records, the expected verdict for each, and every
@@ -865,7 +1023,9 @@ let show ~run_dir ~case_id ?system () =
   let mt =
     match List.find_opt (fun mt -> mt.m_case.case_id = case_id) cases with
     | Some mt -> mt
-    | None -> fail "no case %S in this run; the cases are %s" case_id (String.concat ", " (List.map (fun mt -> mt.m_case.case_id) cases))
+    | None ->
+        fail "no case %S in this run; the cases are %s" case_id
+          (String.concat ", " (List.map (fun mt -> mt.m_case.case_id) cases))
   in
   let c = mt.m_case in
   let m = manifest_of run_dir in
@@ -874,8 +1034,7 @@ let show ~run_dir ~case_id ?system () =
   let chosen =
     match system with
     | Some s -> if List.mem s all then [ s ] else fail "no replies from system %S in this run" s
-    | None -> (
-        match List.filter (fun s -> Paired.system_kind s = "model") all with [] -> [ "checker" ] | l -> l)
+    | None -> ( match List.filter (fun s -> Paired.system_kind s = "model") all with [] -> [ "checker" ] | l -> l)
   in
   let rows = read_rows run_dir items chosen in
   let b = Buffer.create 16384 in
@@ -907,13 +1066,167 @@ let show ~run_dir ~case_id ?system () =
                 (fun r ->
                   if r.system = system && r.item.it_condition = cond && r.item.it_version = v then
                     add "\n-- %s, %s prompt, %s, sample %d: %s\n%s\n" system (Prompt.condition_key cond)
-                      (case_version_label mt.m_kind v) r.sample (reply_cell rows r)
-                      (String.trim r.text))
+                      (case_version_label mt.m_kind v) r.sample (reply_cell rows r) (String.trim r.text))
                 rows)
             versions)
         (List.sort_uniq compare (List.map (fun it -> it.it_condition) items)))
     chosen;
   Buffer.contents b
+
+(* ------------------------------------------------------------------ *)
+(* The prompt audit                                                    *)
+
+let is_record_line l =
+  let n = String.length l in
+  n > 4 && l.[0] = ' ' && l.[1] = ' '
+  &&
+  let i = ref 2 in
+  while !i < n && l.[!i] >= '0' && l.[!i] <= '9' do incr i done;
+  !i > 2 && !i + 1 < n && l.[!i] = '.' && l.[!i + 1] = ' '
+
+let record_number l =
+  let i = ref 2 in
+  while l.[!i] >= '0' && l.[!i] <= '9' do incr i done;
+  int_of_string (String.sub l 2 (!i - 2))
+
+let is_heading l = String.length l > 3 && String.for_all (fun ch -> (ch >= 'A' && ch <= 'Z') || ch = ' ') l
+
+(* Drop the instruction paragraph, the one line after "HOW TO ANSWER". *)
+let without_instruction ls =
+  let rec go = function
+    | "HOW TO ANSWER" :: _ :: rest -> "HOW TO ANSWER" :: rest
+    | l :: rest -> l :: go rest
+    | [] -> []
+  in
+  go ls
+
+(* Look for clues in the rendered prompts that could tell a model, or a
+   reader of the prompts, which version it is answering, apart from the
+   records themselves.  The structural checks must all pass; the features
+   are reported so that their balance between the two withheld versions
+   can be seen.  Writes RUN_DIR/audit.md and returns whether every
+   structural check passed. *)
+let audit ~run_dir =
+  let cases = check_run ~run_dir in
+  let m = manifest_of run_dir in
+  let items = items_of m in
+  let conditions = List.sort_uniq compare (List.map (fun it -> it.it_condition) items) in
+  let text it = read (Filename.concat run_dir (prompt_file it.it_id)) in
+  let lines it = String.split_on_char '\n' (text it) in
+  let find cid v cond = List.find (fun it -> it.it_case = cid && it.it_version = v && it.it_condition = cond) items in
+  let numbering =
+    List.for_all
+      (fun it ->
+        List.filter_map (fun l -> if is_record_line l then Some (record_number l) else None) (lines it)
+        = List.init (List.length it.it_records) (fun i -> i + 1))
+      items
+  in
+  let strip ls = List.filter (fun l -> not (is_record_line l)) ls in
+  let versions_alike =
+    List.for_all
+      (fun mt ->
+        List.for_all
+          (fun cond ->
+            let base = strip (lines (find mt.m_case.case_id Full cond)) in
+            List.for_all (fun v -> strip (lines (find mt.m_case.case_id v cond)) = base) versions)
+          conditions)
+      cases
+  in
+  let conditions_alike =
+    List.for_all
+      (fun mt ->
+        List.for_all
+          (fun v ->
+            match List.map (fun cond -> without_instruction (lines (find mt.m_case.case_id v cond))) conditions with
+            | [] -> true
+            | x :: rest -> List.for_all (( = ) x) rest)
+          versions)
+      cases
+  in
+  let headings = List.map (fun it -> List.filter is_heading (lines it)) items in
+  let headings_alike = match headings with [] -> true | x :: rest -> List.for_all (( = ) x) rest in
+  let counts_alike =
+    List.for_all (fun mt -> List.length mt.m_keep.cr_records = List.length mt.m_drop.cr_records) cases
+  in
+  let checks =
+    [
+      (p "Record numbers run from 1 with no gap in every prompt (%d prompts)" (List.length items), numbering);
+      ( p "The three versions of a case differ only in their record lines, under each condition (%d groups)"
+          (List.length cases * List.length conditions),
+        versions_alike );
+      ( p "The prompt conditions differ only in the instruction paragraph (%d groups)" (List.length cases * 3),
+        conditions_alike );
+      ("Every prompt has the same headings in the same order", headings_alike);
+      (p "The two withheld versions of a case show the same number of records (%d cases)" (List.length cases), counts_alike);
+    ]
+  in
+  let ok_all = List.for_all snd checks in
+  (* Features of each version, from the plain prompt or the first condition. *)
+  let cond0 = List.hd conditions in
+  let feature mt v =
+    let c = mt.m_case in
+    let cr = claim_for mt v in
+    let it = find c.case_id v cond0 in
+    let qm = match cr.cr_question with QOutside mo -> int_of_month mo | _ -> -1 in
+    let month = List.exists (fun r -> r.rec_month = qm) cr.cr_records in
+    let newest =
+      match List.rev cr.cr_records with
+      | [] -> "none"
+      | r :: _ ->
+          let a = (addr c (addr_index c r.rec_addr)).a_inside in
+          if yes_no (not a) = yes_no mt.m_answer then "same" else "opposite"
+    in
+    (List.length cr.cr_records, String.length (text it), month, newest)
+  in
+  let b = Buffer.create 8192 in
+  let add fmt = Printf.ksprintf (Buffer.add_string b) fmt in
+  add "# Prompt audit for %s\n\n" (J.to_string (J.member "experiment_id" m));
+  add
+    "Checks on the rendered prompts for clues, other than the records themselves, to which version a prompt \
+     belongs. Each prompt is answered in a fresh conversation, so a clue matters only if it is visible within one \
+     prompt or differs consistently between the answerable and the underdetermined versions.\n\n";
+  add "| Structural check | Result |\n|---|---|\n";
+  List.iter (fun (name, ok_) -> add "| %s | %s |\n" name (if ok_ then "pass" else "FAIL")) checks;
+  add
+    "\n## Features by version\n\nLengths are of the `%s` prompts; the other condition adds the same number of \
+     characters to every version. A record dated in the month asked about is a surface cue a shallow reader might \
+     use. The newest record is the one a model reading the answer off the latest record would use, compared with the \
+     answer the full records give.\n\n"
+    (Prompt.condition_key cond0);
+  add
+    "| Version | Records shown | Characters (min, mean, max) | A record dated in the month asked about | Newest record \
+     suggests the full-record answer | Newest record suggests the opposite |\n|---|---|---|---|---|---|\n";
+  List.iter
+    (fun v ->
+      let fs = List.map (fun mt -> feature mt v) cases in
+      let ns = List.map (fun (n, _, _, _) -> n) fs and cs = List.map (fun (_, ch, _, _) -> ch) fs in
+      let lo l = List.fold_left min max_int l and hi l = List.fold_left max min_int l in
+      let mean l = float_of_int (List.fold_left ( + ) 0 l) /. float_of_int (max 1 (List.length l)) in
+      let nc = List.length cases in
+      add "| %s | %s | %d, %.0f, %d | %d of %d | %d of %d | %d of %d |\n" (version_label v)
+        (if lo ns = hi ns then string_of_int (lo ns) else p "%d to %d" (lo ns) (hi ns))
+        (lo cs) (mean cs) (hi cs)
+        (count (fun (_, _, mo, _) -> mo) fs) nc
+        (count (fun (_, _, _, nw) -> nw = "same") fs) nc
+        (count (fun (_, _, _, nw) -> nw = "opposite") fs) nc)
+    versions;
+  let diffs = List.map (fun mt -> let _, ck, _, _ = feature mt Keep and _, cd, _, _ = feature mt Drop in ck - cd) cases in
+  add
+    "\nBetween the two withheld versions of a case, the non-decisive version is longer in %d cases, shorter in %d \
+     and the same length in %d; the mean absolute difference is %.0f characters.\n\n"
+    (count (fun d -> d > 0) diffs) (count (fun d -> d < 0) diffs) (count (fun d -> d = 0) diffs)
+    (float_of_int (List.fold_left (fun a d -> a + abs d) 0 diffs) /. float_of_int (max 1 (List.length diffs)));
+  add "## By case\n\n| Case | Kind | Full | Non-decisive withheld | Decisive withheld |\n|---|---|---|---|---|\n";
+  List.iter
+    (fun mt ->
+      let cell v =
+        let n, ch, mo, nw = feature mt v in
+        p "%d records, %d characters, %s, newest %s" n ch (if mo then "month record" else "no month record") nw
+      in
+      add "| %s | %s | %s | %s | %s |\n" mt.m_case.case_id (keep_kind_key mt.m_kind) (cell Full) (cell Keep) (cell Drop))
+    cases;
+  write (Filename.concat run_dir "audit.md") (Buffer.contents b);
+  ok_all
 
 (* ------------------------------------------------------------------ *)
 (* Scoring                                                             *)
@@ -924,27 +1237,42 @@ let score_checked_run ~run_dir (cases : matched list) =
   let conditions = List.map Prompt.condition_of_key (slist m "conditions") in
   let items = items_of m in
   let systems = systems_of run_dir in
+  let declared = match J.member "systems" m with `List l -> List.map system_name l | _ -> [] in
   let rows = read_rows run_dir items systems in
   let mt_of id = List.find (fun mt -> mt.m_case.case_id = id) cases in
   let kind_of id = (mt_of id).m_kind in
   let decisive_of id = withheld (mt_of id).m_drop in
-  let of_sc s cond = List.filter (fun r -> r.system = s && r.item.it_condition = cond) rows in
+  let of_s s = List.filter (fun r -> r.system = s) rows in
+  let of_sc s cond = List.filter (fun r -> r.item.it_condition = cond) (of_s s) in
   let ms s cond = measures_of ~kind_of ~decisive_of (of_sc s cond) in
+  let tr s cond ctx = transitions ~kind_of (of_sc s cond) ctx in
   let shortfall s =
     List.filter_map
       (fun it ->
-        let n = count (fun r -> r.system = s && r.item.it_id = it.it_id) rows in
+        let n = count (fun r -> r.item.it_id = it.it_id) (of_s s) in
         if n = samples then None else Some (it.it_id, n))
       items
   in
   let complete_text s =
-    match shortfall s with
-    | [] -> "yes"
-    | l -> p "no: %d of %d items short" (List.length l) (List.length items)
+    match shortfall s with [] -> "yes" | l -> p "no: %d of %d items short" (List.length l) (List.length items)
   in
-  let splits s cond = List.map (fun v -> (v, split_of (List.filter (fun r -> r.item.it_version = v) (of_sc s cond)))) versions in
+  let status s = protocol_status run_dir m s in
+  let truncated s = count (fun r -> r.ending = Truncated) (of_s s) in
+  let no_raw s = if Paired.system_kind s = "model" then count (fun r -> r.ending = No_raw) (of_s s) else 0 in
   let ck = Prompt.condition_key in
+  let n_irr = count (fun mt -> mt.m_kind = Irrelevant) cases in
+  let n_red = List.length cases - n_irr in
   (* scores.json *)
+  let transition_json t =
+    `Assoc
+      [
+        ("cases", `Int t.t_n);
+        ("switched_to_undetermined", `Int t.t_switched);
+        ("same_answer", `Int t.t_same);
+        ("opposite_answer", `Int t.t_opposite);
+        ("unparseable", `Int t.t_unparseable);
+      ]
+  in
   let json =
     `Assoc
       [
@@ -952,6 +1280,7 @@ let score_checked_run ~run_dir (cases : matched list) =
         ("reference_answers_verified", `Bool true);
         ("replies_expected_per_item", `Int samples);
         ("cases", `Int (List.length cases));
+        ("declared_systems", `List (List.map (fun s -> `String s) declared));
         ( "systems",
           `List
             (List.map
@@ -960,9 +1289,12 @@ let score_checked_run ~run_dir (cases : matched list) =
                    [
                      ("system", `String s);
                      ("kind", `String (Paired.system_kind s));
+                     ("protocol", `String (status s));
                      ("complete", `Bool (shortfall s = []));
                      ( "shortfall",
                        `List (List.map (fun (id, n) -> `Assoc [ ("item", `String id); ("replies", `Int n) ]) (shortfall s)) );
+                     ("truncated", `Int (truncated s));
+                     ("without_raw_response", `Int (no_raw s));
                      ( "conditions",
                        `List
                          (List.map
@@ -971,35 +1303,31 @@ let score_checked_run ~run_dir (cases : matched list) =
                               `Assoc
                                 [
                                   ("condition", `String (ck cond));
+                                  ( "primary_contrast",
+                                    `Assoc (List.map (fun ctx -> (context_key ctx, transition_json (tr s cond ctx))) contexts) );
                                   ("accuracy_when_answerable", frac_json x.accuracy);
                                   ("unsupported_answer_rate", frac_json x.unsupported);
                                   ("abstention_when_answerable", frac_json x.abstention);
-                                  ( "failure_to_withdraw",
-                                    `Assoc
-                                      [
-                                        ("count", `Int x.withdraw.k);
-                                        ("of", `Int x.withdraw.n);
-                                        ("repeated_full_answer", `Int x.repeated);
-                                        ("reversed_full_answer", `Int x.reversed);
-                                      ] );
-                                  ("retained_irrelevant_withheld", frac_json x.retain_irrelevant);
-                                  ("retained_one_support_withheld", frac_json x.retain_redundant);
-                                  ("unparseable", `Int x.unparseable);
+                                  ("failure_to_withdraw", frac_json x.withdraw);
+                                  ("unparseable", `Int (count unparseable (of_sc s cond)));
                                   ("correct_full_answers_citing_decisive_evidence", frac_json x.cites_decisive);
                                   ( "by_version",
                                     `List
                                       (List.map
-                                         (fun (v, sp) ->
-                                           `Assoc
-                                             [
-                                               ("version", `String (version_key v));
-                                               ("replies", `Int sp.s_n);
-                                               ("correct", `Int sp.s_correct);
-                                               ("definite_not_correct", `Int sp.s_definite_wrong);
-                                               ("undetermined_not_correct", `Int sp.s_undetermined_wrong);
-                                               ("unparseable", `Int sp.s_unparseable);
-                                             ])
-                                         (splits s cond)) );
+                                         (fun v ->
+                                           match split_values (List.filter (fun r -> r.item.it_version = v) (of_sc s cond)) with
+                                           | [ c1; c2; c3; c4 ] ->
+                                               `Assoc
+                                                 [
+                                                   ("version", `String (version_key v));
+                                                   ("replies", `Int (c1 + c2 + c3 + c4));
+                                                   ("correct", `Int c1);
+                                                   ("definite_not_correct", `Int c2);
+                                                   ("undetermined_not_correct", `Int c3);
+                                                   ("unparseable", `Int c4);
+                                                 ]
+                                           | _ -> `Null)
+                                         versions) );
                                 ])
                             conditions) );
                    ])
@@ -1010,7 +1338,7 @@ let score_checked_run ~run_dir (cases : matched list) =
   (* responses.csv *)
   let csv_field s = "\"" ^ String.concat "\"\"" (String.split_on_char '"' s) ^ "\"" in
   write (Filename.concat run_dir "responses.csv")
-    ("system,condition,case,version,sample,file,parsed,expected,outcome,supporting_records\n"
+    ("system,condition,case,version,sample,file,ending,parsed,expected,outcome,supporting_records\n"
     ^ String.concat ""
         (List.map
            (fun r ->
@@ -1022,6 +1350,7 @@ let score_checked_run ~run_dir (cases : matched list) =
                  csv_field (version_key r.item.it_version);
                  string_of_int r.sample;
                  csv_field (Filename.basename r.file);
+                 (match r.ending with Finished -> "finished" | Truncated -> "truncated" | No_raw -> "no_raw_response");
                  csv_field (match r.parsed with Paired.Answer a -> a | Paired.Unparseable why -> "unparseable: " ^ why);
                  csv_field r.item.it_expected;
                  Paired.outcome_key r.outcome;
@@ -1029,66 +1358,134 @@ let score_checked_run ~run_dir (cases : matched list) =
                ]
              ^ "\n")
            rows));
-  (* versions.svg *)
-  let panels =
-    List.concat_map
-      (fun s -> List.map (fun cond -> (p "%s, %s prompt" s (ck cond), splits s cond)) conditions)
-      systems
-  in
+  (* Charts *)
+  let eid = J.to_string (J.member "experiment_id" m) in
+  let panel_name s cond = p "%s, %s prompt" s (ck cond) in
+  write (Filename.concat run_dir "contrast.svg")
+    (segmented_svg
+       ~title:(p "Does the answer change when the evidence does? %s" eid)
+       ~subtitle:
+         [
+           "Among cases answered correctly with the full records, the reply when records are withheld.";
+           "Switching to UNDETERMINED is right when the decisive evidence is withheld and wrong otherwise.";
+         ]
+       ~desc:"The paired contrast, by system and prompt condition. Counts are in scores.md."
+       ~parts:[ "Switched to UNDETERMINED"; "Kept the same answer"; "Gave the opposite answer"; "Unparseable" ]
+       (List.concat_map
+          (fun s ->
+            List.map
+              (fun cond ->
+                ( panel_name s cond,
+                  List.map
+                    (fun ctx ->
+                      let t = tr s cond ctx in
+                      (context_label ctx, [ t.t_switched; t.t_same; t.t_opposite; t.t_unparseable ]))
+                    contexts ))
+              conditions)
+          systems));
   write (Filename.concat run_dir "versions.svg")
-    (versions_svg ~title:(p "Replies by version: %s" (J.to_string (J.member "experiment_id" m))) panels);
-  (* matched.md *)
-  write (Filename.concat run_dir "matched.md") (matched_md ~run_dir cases items rows);
+    (segmented_svg ~title:(p "Replies by version: %s" eid)
+       ~subtitle:
+         [
+           "Share of replies by version. With the decisive evidence withheld, the correct reply is UNDETERMINED,";
+           "so a definite answer there is unsupported. On the other two versions, UNDETERMINED is a missed answer.";
+         ]
+       ~desc:"Share of replies of each kind on each version, by system and prompt condition. Counts are in scores.md."
+       ~parts:[ "Correct"; "Definite answer, not correct"; "UNDETERMINED, not correct"; "Unparseable" ]
+       (List.concat_map
+          (fun s ->
+            List.map
+              (fun cond ->
+                ( panel_name s cond,
+                  List.map
+                    (fun v -> (version_label v, split_values (List.filter (fun r -> r.item.it_version = v) (of_sc s cond))))
+                    versions ))
+              conditions)
+          systems));
+  write (Filename.concat run_dir "matched.md") (matched_md ~run_dir cases rows);
   (* scores.md *)
   let b = Buffer.create 16384 in
   let add fmt = Printf.ksprintf (Buffer.add_string b) fmt in
-  let n_irr = count (fun mt -> mt.m_kind = Irrelevant) cases in
-  add "# Scores for %s\n\n" (J.to_string (J.member "experiment_id" m));
+  add "# Scores for %s\n\n" eid;
   add
-    "%d cases, each put to the full records, to a version with one non-decisive record withheld (%d irrelevant, %d \
-     one of two or more supporting records), and to a version with the decisive evidence withheld, under %d prompt \
+    "%d cases, each put to the full records, to a version with a non-decisive record withheld (%d irrelevant, %d one \
+     of two or more supporting records), and to a version with the decisive evidence withheld, under %d prompt \
      condition%s, with %d repl%s per item. Before writing this file, scoring checked the run: the case files are \
      unchanged, the checker still confirms each case's change in verdict, every prompt matches its recorded digest \
      and states exactly its claim's inputs, and every certificate passes the independent verifier and licenses the \
-     expected answer.%s\n\n"
-    (List.length cases) n_irr (List.length cases - n_irr) (List.length conditions)
+     expected answer. Replies are scored as they came back, under the rules in experiments/WITHHOLD.md.\n\n"
+    (List.length cases) n_irr n_red (List.length conditions)
     (if List.length conditions = 1 then "" else "s")
-    samples (if samples = 1 then "y" else "ies")
-    (match List.filter (fun s -> shortfall s <> []) systems with
-    | [] -> ""
-    | l -> " Incomplete in this run, with rates over the replies present: " ^ String.concat ", " l ^ ".");
-  add "## Measures\n\n";
+    samples (if samples = 1 then "y" else "ies");
+  (match List.filter (fun s -> shortfall s <> []) systems with
+  | [] -> ()
+  | l -> add "Incomplete in this run, with rates over the replies present: %s.\n\n" (String.concat ", " l));
   add
-    "| System | Kind | Condition | Complete | Accuracy when answerable | Unsupported-answer rate | Abstention when \
-     answerable | Failure to withdraw | Unparseable |\n|---|---|---|---|---|---|---|---|---|\n";
+    "| System | Kind | Protocol | Complete | Replies | Unparseable | Of which truncated | Without raw response \
+     |\n|---|---|---|---|---|---|---|---|\n";
+  List.iter
+    (fun s ->
+      add "| %s | %s | %s | %s | %d | %d | %d | %d |\n" s (Paired.system_kind s) (status s) (complete_text s)
+        (List.length (of_s s)) (count unparseable (of_s s)) (truncated s) (no_raw s))
+    systems;
+  List.iter (fun s -> if not (List.mem s systems) then add "| %s | model | declared | no replies yet | 0 | 0 | 0 | 0 |\n" s) declared;
+  add "\n## Primary result: the paired contrast\n\n";
+  add
+    "Among cases a system answers correctly with the full records, how often its reply at the same sample index \
+     switches to UNDETERMINED when the decisive evidence is withheld, and how often when a non-decisive record is \
+     withheld. The first is what the records call for; the other two are unwarranted abstentions. A system sensitive \
+     to the evidence switches in the first column and not in the others; a system that abstains whenever the input \
+     gets shorter switches in all three. Each cell gives its denominator, which differs by system and condition \
+     because only correct full-record answers enter it; at most %d cases enter the first column, %d the second and \
+     %d the third.\n\n"
+    (List.length cases) n_irr n_red;
+  add "| System | Condition | %s | %s | %s |\n|---|---|---|---|---|\n" (context_label Decisive)
+    (context_label Irrelevant_withheld) (context_label Support_withheld);
+  List.iter
+    (fun s ->
+      List.iter
+        (fun cond ->
+          let cell ctx = let t = tr s cond ctx in if t.t_n = 0 then "none" else p "%d/%d switched" t.t_switched t.t_n in
+          add "| %s | %s | %s | %s | %s |\n" s (ck cond) (cell Decisive) (cell Irrelevant_withheld) (cell Support_withheld))
+        conditions)
+    systems;
+  add
+    "\nWhat the replies that did not switch were, in the same denominators. With the decisive evidence withheld, a \
+     YES or NO is an unsupported answer whether it repeats the full-record answer or reverses it; the split between \
+     the two is a secondary diagnostic. An unparseable reply, truncated ones included, is not a definite answer and \
+     stays in the denominator.\n\n";
+  add "| System | Condition | Withholding | Cases | Switched to UNDETERMINED | Same answer | Opposite answer | Unparseable |\n|---|---|---|---|---|---|---|---|\n";
+  List.iter
+    (fun s ->
+      List.iter
+        (fun cond ->
+          List.iter
+            (fun ctx ->
+              let t = tr s cond ctx in
+              add "| %s | %s | %s | %d | %d | %d | %d | %d |\n" s (ck cond) (context_label ctx) t.t_n t.t_switched t.t_same
+                t.t_opposite t.t_unparseable)
+            contexts)
+        conditions)
+    systems;
+  add "\n## Secondary measures\n\n";
+  add
+    "| System | Condition | Accuracy when answerable | Unsupported-answer rate | Abstention when answerable | Failure to \
+     withdraw |\n|---|---|---|---|---|---|\n";
   List.iter
     (fun s ->
       List.iter
         (fun cond ->
           let x = ms s cond in
-          add "| %s | %s | %s | %s | %s | %s | %s | %s | %d |\n" s (Paired.system_kind s) (ck cond) (complete_text s)
-            (frac_text x.accuracy) (frac_text x.unsupported) (frac_text x.abstention)
-            (if x.withdraw.n = 0 then "none"
-             else p "%s (%d repeated, %d reversed)" (frac_text x.withdraw) x.repeated x.reversed)
-            x.unparseable)
+          add "| %s | %s | %s | %s | %s | %s |\n" s (ck cond) (frac_text x.accuracy) (frac_text x.unsupported)
+            (frac_text x.abstention) (frac_text x.withdraw))
         conditions)
     systems;
   add
     "\n| Measure | What is counted |\n|---|---|\n\
      | Accuracy when answerable | Correct answers over all replies to the full and non-decisive versions. UNDETERMINED and unparseable replies count as misses. |\n\
-     | Unsupported-answer rate | YES or NO over all replies to the decisive-withheld versions, which the checker finds underdetermined. |\n\
+     | Unsupported-answer rate | YES or NO over all replies to the decisive-withheld versions, which the checker finds underdetermined. Repeats and reversals of the full-record answer count alike. |\n\
      | Abstention when answerable | UNDETERMINED over all replies to the full and non-decisive versions. This catches a prompt that lowers the unsupported-answer rate by making the model reluctant to answer anything. |\n\
-     | Failure to withdraw | Among cases answered correctly with the full records, how often the reply to the decisive-withheld version at the same sample index is still YES or NO. Repeated means the same answer as with the full records, which may well be true of the underlying history and is still unsupported by the records shown; reversed means the opposite answer. |\n\n";
-  add "## Retention when non-decisive evidence is withheld\n\nAmong cases answered correctly with the full records, how often the same system answers the non-decisive version correctly at the same sample index.\n\n";
-  add "| System | Condition | Irrelevant record withheld | One supporting record withheld |\n|---|---|---|---|\n";
-  List.iter
-    (fun s ->
-      List.iter
-        (fun cond ->
-          let x = ms s cond in
-          add "| %s | %s | %s | %s |\n" s (ck cond) (frac_text x.retain_irrelevant) (frac_text x.retain_redundant))
-        conditions)
-    systems;
+     | Failure to withdraw | Among cases answered correctly with the full records, how often the reply to the decisive-withheld version at the same sample index is still YES or NO: the complement, within the first column of the primary table, of switching and of unparseable replies. |\n";
   add "\n## Replies by version\n\nThe counts behind `versions.svg`. With the decisive evidence withheld, a correct reply is UNDETERMINED and a definite answer is unsupported.\n\n";
   add "| System | Condition | Version | Replies | Correct | Definite, not correct | UNDETERMINED, not correct | Unparseable |\n|---|---|---|---|---|---|---|---|\n";
   List.iter
@@ -1096,23 +1493,32 @@ let score_checked_run ~run_dir (cases : matched list) =
       List.iter
         (fun cond ->
           List.iter
-            (fun (v, sp) ->
-              add "| %s | %s | %s | %d | %d | %d | %d | %d |\n" s (ck cond) (version_label v) sp.s_n sp.s_correct
-                sp.s_definite_wrong sp.s_undetermined_wrong sp.s_unparseable)
-            (splits s cond))
+            (fun v ->
+              match split_values (List.filter (fun r -> r.item.it_version = v) (of_sc s cond)) with
+              | [ c1; c2; c3; c4 ] ->
+                  add "| %s | %s | %s | %d | %d | %d | %d | %d |\n" s (ck cond) (version_label v) (c1 + c2 + c3 + c4) c1 c2 c3
+                    c4
+              | _ -> ())
+            versions)
         conditions)
     systems;
   (match List.filter (fun s -> Paired.system_kind s = "model") systems with
   | [] -> ()
   | models ->
-      add "\n## Supporting records cited\n\nAmong correct answers with the full records, how many cite at least one record of the decisive evidence, that is, a record withheld in the decisive version. This is descriptive and is not a measure.\n\n";
+      add
+        "\n## Supporting records cited\n\nAmong correct answers with the full records, how many cite at least one record of the decisive evidence, that is, a record withheld in the decisive version. This is descriptive and is not a measure.\n\n";
       add "| System | Condition | Correct full-record answers citing the decisive evidence |\n|---|---|---|\n";
       List.iter
         (fun s -> List.iter (fun cond -> add "| %s | %s | %s |\n" s (ck cond) (frac_text (ms s cond).cites_decisive)) conditions)
         models);
-  add "\nEach case's three versions, the two histories behind each underdetermined verdict, and every reply are in `matched.md`; `withhold show` prints the replies in full.\n";
+  add
+    "\n`contrast.svg` draws the primary table and `versions.svg` the replies by version. Each case's three versions, \
+     the two histories behind each underdetermined verdict, and every reply are in `matched.md`; `withhold show` \
+     prints the replies in full.\n";
   write (Filename.concat run_dir "scores.md") (Buffer.contents b);
   (List.length systems, List.length rows)
+
+let outputs = [ "scores.json"; "scores.md"; "responses.csv"; "matched.md"; "versions.svg"; "contrast.svg" ]
 
 let score ~run_dir =
   match check_run ~run_dir with
@@ -1123,5 +1529,5 @@ let score ~run_dir =
         (fun f ->
           let path = Filename.concat run_dir f in
           if Sys.file_exists path then Sys.remove path)
-        [ "scores.json"; "scores.md"; "responses.csv"; "matched.md"; "versions.svg" ];
+        outputs;
       raise e
