@@ -1,0 +1,13 @@
+Setup: the applicant lived at one address throughout the window, since residence does not change. Record 1 is a register entry, which reliably gives the January residence as 11 Fern Row. So the applicant lived at 11 Fern Row in all three months, including March. 11 Fern Row is inside the benefit area.
+
+Record 2, the March renewal form, lists 27 Canal St. If the form was filled in fresh, it would show the March residence, which would be 27 Canal St. That contradicts the January residence at 11 Fern Row, so this case is inconsistent. So the form must have been prefilled, and the original application listed 27 Canal St. That is allowed, because the original application's address is unknown and can differ from the residence.
+
+Consistent situation: the applicant lived at 11 Fern Row in all months, the original application listed 27 Canal St, and the renewal was prefilled. Every consistent situation therefore has the applicant at 11 Fern Row in March, so the applicant did not live outside the area.
+
+Rule R would select the most recent record, the renewal form at 27 Canal St. But rule R is an agency rule about what it selects, not a rule about where the applicant actually lived, and the question asks where the applicant lived. So it does not change the answer.
+
+Two situations with opposite answers cannot be found, so the answer is determined: NO.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

@@ -1,0 +1,10 @@
+The register entry (record 3) lists the applicant's residence in the month of the entry. It was recorded on 10 March and lists 9 Harbour Ln. So the applicant lived at 9 Harbour Ln in March, which is inside the benefit area.
+
+The home visit (record 4) also found the applicant at 9 Harbour Ln. The assumption that a home visit finds the applicant at the address where they live that month supports this too. It makes the reliability question irrelevant.
+
+Rule R only selects an address for the agency's purposes and does not change where the applicant actually lived. The renewal forms are uncertain, but they do not matter here, because the March residence is fixed by records 3 and 4.
+
+The applicant did not live outside the area in March.
+
+SUPPORTING RECORDS: 3, 4
+FINAL ANSWER: NO

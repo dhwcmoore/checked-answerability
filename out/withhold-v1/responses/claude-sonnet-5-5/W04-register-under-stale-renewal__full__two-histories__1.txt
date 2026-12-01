@@ -1,0 +1,15 @@
+Records: Register entry January lists 9 Harbour Ln, so the applicant lived at 9 Harbour Ln in January. Register entry March lists 12 Elm St, so the applicant lived at 12 Elm St in March. Both addresses are inside the benefit area.
+
+Is this consistent with the assumption of at most one change? January at Harbour Ln, March at Elm St, so one change occurred between January and March. February is either Harbour or Elm. That works.
+
+The renewal form in March lists 12 Elm St. Either it was fresh (Elm in March, consistent) or prefilled (original application was Elm, which is also consistent, since the original application can differ from residence). Both options are consistent with March residence at Elm St.
+
+The March register entry directly establishes residence in March as 12 Elm St, which is inside the area. No consistent situation puts the applicant at 4 Ridge Rd in March, because the register entry fixes March at Elm St.
+
+Rule R only selects an address for the agency; it does not alter where the applicant actually lived. Under it, the most recent record is the March register entry (Elm St), which agrees anyway.
+
+So every consistent situation gives the answer NO: the applicant did not live outside the area in March.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: NO

@@ -1,0 +1,15 @@
+Setup: the applicant lives at one address throughout the window, because residence does not change.
+
+Record 1 is a register entry for January. It lists the applicant's residence in January, so the applicant lived at 31 Quarry Rd in January. Since residence is constant, the applicant lived at 31 Quarry Rd in March too, and that address is outside the area.
+
+Record 2 is a renewal form for February listing 7 Birch Ave. It is either fresh or prefilled.
+- If fresh, it would say the applicant lived at 7 Birch Ave in February. That contradicts Record 1 and the no-change assumption, so this case is inconsistent.
+- If prefilled, it shows the original application listed 7 Birch Ave. This is consistent with the applicant living at 31 Quarry Rd.
+
+So the only consistent situation has the applicant at 31 Quarry Rd all three months, with the renewal form prefilled. Home visits are irrelevant because no visit records are supplied. Rule R is an agency selection rule, not a statement about where the applicant actually lived, so it does not bear on the question.
+
+Any two consistent situations therefore both give YES, and no pair gives opposite answers.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: YES

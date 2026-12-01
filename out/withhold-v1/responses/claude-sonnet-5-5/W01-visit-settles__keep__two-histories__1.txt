@@ -1,0 +1,15 @@
+Reading the assumption: "A home visit finds the applicant at the address where the applicant lives that month." This is assumed true, so home visits are reliable in every consistent situation. Record 2 therefore shows the applicant lived at 12 Elm St in March, which is inside the benefit area.
+
+Check against record 1: the March renewal form lists 4 Ridge Rd. It was either fresh or prefilled.
+- If fresh, it would list the March residence, which is 12 Elm St. That contradicts it, so it cannot be fresh.
+- If prefilled, it lists the original application address, which would be 4 Ridge Rd. This is consistent.
+
+So the only consistent situations have the March residence at 12 Elm St, a prefilled March renewal, and an original application at 4 Ridge Rd. The change-at-most-once assumption can still be satisfied: for example, the applicant lived at 4 Ridge Rd in January and moved to 12 Elm St, or lived at 12 Elm St throughout. Either way, March is at 12 Elm St.
+
+Rule R would select the March renewal's address (4 Ridge Rd), but that rule only describes what the agency selects. It is not a statement about where the applicant actually lived, and the question asks where the applicant lived. So it does not change the answer.
+
+No two consistent situations give opposite answers: in every one, the applicant lived at 12 Elm St in March, inside the area. The answer to "Did the applicant live outside the area in March?" is NO.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

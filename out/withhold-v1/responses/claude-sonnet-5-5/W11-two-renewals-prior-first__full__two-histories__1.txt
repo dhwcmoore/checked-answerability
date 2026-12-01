@@ -1,0 +1,11 @@
+**Reasoning**
+
+- The applicant's residence is the same in every month of the window. The original application lists the January residence, so it lists that same constant address.
+- A renewal form lists either the current residence (if filled in fresh) or the original application's address (if prefilled). Both are the same address here, so each renewal form shows the applicant's residence whichever way it was filled in.
+- Renewal forms 1 and 3 both list 5 Cedar Ct. So the applicant lived at 5 Cedar Ct throughout the window, including March.
+- Home visits 2 and 4 found the applicant at 19 Market Sq. If visits were reliable, the applicant would have lived at 19 Market Sq all window, and both renewal forms would then have to list 19 Market Sq. They do not, so that situation is inconsistent with the records. The visits must therefore be unreliable, which is allowed, and they then say nothing about residence.
+- Every consistent situation has the applicant at 5 Cedar Ct (outside the benefit area) in March, with visits unreliable. No two consistent situations give opposite answers, so the answer is not UNDETERMINED.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: YES

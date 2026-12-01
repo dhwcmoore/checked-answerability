@@ -1,0 +1,11 @@
+The assumption says a home visit finds the applicant at the address where they live that month. This is stated as true, so it overrides the uncertainty about whether visits are reliable.
+
+Record 3 is a March home visit that found the applicant at 31 Quarry Rd. So in March the applicant lived at 31 Quarry Rd, which is outside the benefit area.
+
+The other records do not conflict with this. The January register entry shows Birch Ave in January, which is consistent with a single move before March. The March renewal form also lists Quarry Rd, whether it was filled in fresh or prefilled.
+
+Rule R does not change this. It only describes how the agency selects an address and does not bear on where the applicant actually lived.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: YES

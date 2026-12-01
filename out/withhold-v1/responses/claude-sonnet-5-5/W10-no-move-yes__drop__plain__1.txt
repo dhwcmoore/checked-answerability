@@ -1,0 +1,10 @@
+The records do not settle where the applicant lived in March.
+
+- The residence is the same in all three months, so the March address is the same as the February address.
+- Record 1, the February renewal form, lists 7 Birch Ave. If the form was filled in fresh, the applicant lived at Birch Ave in February, and so in March. If it was prefilled, it only repeats the original application's address, which says nothing about where the applicant actually lived. The records do not say which applies.
+- Record 2, the March home visit, found the applicant at 7 Birch Ave. That counts as evidence of residence only if home visits are reliable. If they are not, the visit says nothing. Reliability is not recorded.
+- Rule R describes which address the agency selects, which here would be Birch Ave from the renewal form. It is not a statement about where the applicant actually lived, and it does not consult the home visit.
+
+One consistent situation: the renewal form was prefilled from an original application listing Birch Ave, home visits are unreliable, and the applicant lived at 31 Quarry Rd or 15 Mill Lane throughout. Another: the form was fresh, or visits are reliable, and the applicant lived at Birch Ave throughout. Both fit the records, so the answer is open.
+
+FINAL ANSWER: UNDETERMINED

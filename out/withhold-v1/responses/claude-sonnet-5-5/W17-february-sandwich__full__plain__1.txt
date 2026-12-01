@@ -1,0 +1,18 @@
+Facts from the records: the register entries fix January at 12 Elm St (record 1) and March at 12 Elm St (record 3). Both are inside the benefit area.
+
+The assumption is that the residence changes at most once in the window.
+
+Consider where the applicant could have lived in February:
+- If February were 4 Ridge Rd, the applicant would have moved from Elm to Ridge and then back to Elm. That is two changes, which violates the assumption.
+- If February were 9 Harbour Ln, the applicant would have moved from Elm to Harbour and then back to Elm. That is also two changes, which violates the assumption.
+- So February must be 12 Elm St, with no change at all.
+
+The renewal form (record 2) lists 4 Ridge Rd. It cannot be a fresh form, because a fresh form would show February's residence, which is Elm St. So it must be prefilled, and the original application listed Ridge Rd. That is consistent with the other facts, since the original application was filed before January and the applicant could have moved to Elm by January.
+
+The applicant therefore lived at 12 Elm St in February, which is inside the area. The answer to whether they lived outside the area is NO.
+
+Rule R is not relevant to the question, because it only describes the agency's selection and not where the applicant actually lived.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: NO

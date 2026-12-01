@@ -1,0 +1,11 @@
+The assumption says a home visit finds the applicant at the address where they live that month. Record 2 therefore shows the applicant lived at 9 Harbour Ln in March, even though reliability is not recorded. The assumption is stated as true, so it settles the reliability question for this visit. 9 Harbour Ln is inside the benefit area, so the applicant did not live outside the area in March.
+
+Checking for two consistent situations that give opposite answers: any situation consistent with the assumptions has the March residence at 9 Harbour Ln. The February renewal form lists 12 Elm St. That is consistent with fresh filling (February at Elm, then a move to Harbour by March) or with prefilling (the original application lists Elm). Either way there is at most one change, so these are consistent. Neither option makes March anything other than Harbour Ln, so no consistent situation has the applicant at 4 Ridge Rd in March.
+
+Rule R is about selecting an address from register entries and renewal forms, and it is not a record of fact. It would point to 12 Elm St, which is also inside the area. It does not change the answer.
+
+The answer is NO.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

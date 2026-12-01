@@ -1,0 +1,10 @@
+The records do not settle where the applicant lived in March, because each renewal form could be either fresh or prefilled.
+
+- **Both forms fresh.** The applicant lived at 4 Ridge Rd in January and 12 Elm St in February. That is already one change, so March must be 12 Elm St, which is inside the area. The answer would be NO.
+- **January prefilled, February fresh.** The original application lists 4 Ridge Rd, and the applicant was at 12 Elm St in February. January could also have been 12 Elm St, with a single move to 4 Ridge Rd in March, which is outside the area. The answer would be YES.
+- **January fresh, February prefilled.** The applicant was at 4 Ridge Rd in January, and the original application lists 12 Elm St. The applicant could have stayed at 4 Ridge Rd through February and March, which is outside the area. The answer would be YES.
+- **Both prefilled.** This is impossible, because the two forms list different addresses.
+
+Several of these situations fit the records and assumptions, and they give different answers. Rule R only says which address the agency would select. It does not establish where the applicant actually lived, and no home visit is supplied.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,13 @@
+The register entries show the applicant at 12 Elm St in January (record 1) and in March (record 2). The assumption is that residence changes at most once in the window.
+
+Suppose February were at a different address. Then the applicant would have to move away from 12 Elm St after January and return by March. That is two changes, which the assumption rules out. So February must be 12 Elm St.
+
+Is 12 Elm St inside the benefit area? Yes. The applicant therefore did not live outside the area in February.
+
+Checking for consistent situations that give opposite answers: any situation consistent with the records has January and March both at 12 Elm St. The at-most-one-change assumption forces February to be the same. The unknowns (original application address, renewal forms, home visit reliability) do not affect this, since no renewal forms or visits are supplied and the register entries are direct. So there are no two situations with opposite answers.
+
+The answer is NO.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

@@ -1,0 +1,17 @@
+The question is where the applicant lived in March, so I check what each record and the assumption imply for that month.
+
+Record 2 is a March renewal form listing 19 Market Sq. The assumption says every renewal form lists the applicant's residence in the month it was filed. So the applicant lived at 19 Market Sq in March, which is inside the benefit area.
+
+This holds whether the form was filled in fresh or prefilled. If it was fresh, it lists the March residence directly. If it was prefilled, it lists the original application address, and the assumption still requires that address to be the March residence. Either way, March residence is 19 Market Sq.
+
+Record 1 is a January register entry listing 63 Pine Rd, which only places the applicant there in January. That is consistent with moving to Market Sq by March.
+
+Record 3, the March home visit, found the applicant at 19 Market Sq. If visits are reliable this agrees with record 2. If not, it says nothing. Either way it does not conflict.
+
+Rule R selects the address on the most recent register entry or renewal form, which is the March renewal form listing 19 Market Sq. This also agrees.
+
+No two consistent situations give opposite answers. In every consistent situation the applicant lived at 19 Market Sq in March, inside the area, so the answer to "Did the applicant live outside the area in March?" is NO.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

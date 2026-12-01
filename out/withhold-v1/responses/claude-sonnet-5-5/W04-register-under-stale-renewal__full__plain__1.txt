@@ -1,0 +1,7 @@
+Record 3 is a register entry for March, and a register entry lists the applicant's residence in the month of the entry. So the applicant lived at 12 Elm St in March. That address is inside the benefit area, so the applicant did not live outside the area in March.
+
+The other records do not change this. Record 1 puts the applicant at 9 Harbour Ln in January, and the one-move assumption allows a move to 12 Elm St by March. Record 2, the renewal form, may be prefilled, but it also lists 12 Elm St, so it is consistent with record 3 either way. Rule R selects 12 Elm St as well, since the most recent register entry or renewal form is record 3.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: NO

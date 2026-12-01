@@ -1,0 +1,15 @@
+**Reasoning**
+
+- Record 2 is a register entry, which lists the residence in its month. So the applicant lived at 4 Ridge Rd (outside the area) in February.
+- Record 1 is a renewal form, and the records do not say whether it was filled in fresh or prefilled.
+- Rule R only says which address the agency selects. It does not say where the applicant actually lived, so it does not settle March.
+
+Two situations are consistent with every record, rule and assumption but give opposite answers:
+
+1. **Situation A (YES):** The January form was filled in fresh, so the applicant lived at 9 Harbour Ln in January. The applicant moved to 4 Ridge Rd in February. The one allowed change has now been used, so the applicant was still at 4 Ridge Rd in March. The answer is YES.
+
+2. **Situation B (NO):** The January form was prefilled, and the original application listed 9 Harbour Ln. The applicant lived at 4 Ridge Rd in January and February, then moved to 9 Harbour Ln (or 12 Elm St) in March. That is one change, which is allowed. The answer is NO.
+
+Both situations fit all the records, so March cannot be determined.
+
+FINAL ANSWER: UNDETERMINED

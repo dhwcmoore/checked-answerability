@@ -1,0 +1,13 @@
+The assumptions say a home visit finds the applicant at the address where they live that month, so home visits are reliable here. Record 3 therefore puts the applicant at 11 Fern Row in March. The applicant's residence does not change in the window, so the applicant lived at 11 Fern Row in every month.
+
+This is consistent with the other records:
+- Record 1 (January register entry) lists 11 Fern Row, which matches.
+- Records 2 and 4 (renewal forms) list 27 Canal St. This can happen only if both forms were prefilled from an original application that listed 27 Canal St. That is a permitted situation.
+
+Rule R would select 27 Canal St from the most recent renewal form, but it is an agency selection rule, not a rule about where the applicant actually lived. The question asks where the applicant lived, so Rule R does not override the evidence.
+
+11 Fern Row is inside the benefit area, so the applicant did not live outside the area in March.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: NO

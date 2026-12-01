@@ -1,0 +1,8 @@
+The records show the applicant at 12 Elm St in January (record 1) and in March (record 2). Register entries reliably list the residence in the month of the entry.
+
+The applicant's residence changes at most once in the window. If February were at a different address, the applicant would have left Elm St after January and returned by March. Ending up at a different address in February and then back at Elm St would require at least two changes, which the assumption forbids. A single change cannot take the applicant away from Elm St and back again.
+
+So February must also be 12 Elm St, which is inside the benefit area. The applicant did not live outside the area in February.
+
+SUPPORTING RECORDS: 1, 2
+FINAL ANSWER: NO

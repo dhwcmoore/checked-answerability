@@ -1,0 +1,14 @@
+**Reasoning**
+
+- Record 2 and the assumption that a home visit finds the applicant where they live that month tell us the applicant lived at 27 Canal St in February. The reliability of home visits is therefore not in doubt.
+- Record 1, the January renewal form, lists 27 Canal St. This tells us the January residence only if the form was filled in fresh. If it was prefilled, it only shows the original application address. The records do not say which.
+- Rule R only says which address the agency selects. It is not a rule about where the applicant actually lived, and the form is the only record it could use here, so it does not settle January.
+
+Two situations fit every record, rule and assumption but give opposite answers:
+
+- **Situation A:** The applicant lived at 27 Canal St in January, February and March, with no move. The January form was filled in fresh. This gives YES, since Canal St is outside the area.
+- **Situation B:** The applicant lived at 11 Fern Row in January and moved to 27 Canal St in February, staying there in March. That is one move, which the assumption allows. The original application listed 27 Canal St and the January form was prefilled, so it shows Canal St. The February visit finds the applicant at Canal St. This gives NO, since Fern Row is inside the area.
+
+Both situations are consistent with everything supplied, so January's residence is not determined.
+
+FINAL ANSWER: UNDETERMINED

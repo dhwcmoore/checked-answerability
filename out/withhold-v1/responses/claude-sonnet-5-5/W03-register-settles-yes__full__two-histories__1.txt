@@ -1,0 +1,11 @@
+**Reasoning**
+
+- Record 2 is a register entry for March. A register entry lists the applicant's residence in the month of the entry, so the applicant lived at 88 Lakeview Dr in March. That address is outside the benefit area.
+- Record 3 is a March renewal form listing 40 Orchard Way. If it had been filled in fresh, it would say the applicant lived at 40 Orchard Way in March, which contradicts record 2. So it must have been prefilled, which means the original application listed 40 Orchard Way. The records do not rule this out.
+- Record 1 says the applicant lived at 2 Station St in January. With a move to 88 Lakeview Dr by March, this is one change, which fits the assumption of at most one change in the window.
+- Rule R picks the address on the most recent register entry or renewal form, which would be 40 Orchard Way. But R is an agency procedure for choosing an address. It does not say where the applicant actually lived, so it does not override record 2.
+- Every situation consistent with the records, rules and assumption has the applicant at 88 Lakeview Dr in March. I could not find two consistent situations that give opposite answers, so the answer is not undetermined.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: YES

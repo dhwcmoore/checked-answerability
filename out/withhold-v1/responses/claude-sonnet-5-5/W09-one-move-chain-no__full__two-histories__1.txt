@@ -1,0 +1,14 @@
+**Reasoning**
+
+- Record 1 is a register entry, and a register entry lists the residence in its month. So in January the applicant lived at 88 Lakeview Dr.
+- Record 2 is a register entry for February, so in February the applicant lived at 40 Orchard Way.
+- That is already one change of residence (Lakeview to Orchard). The assumption allows at most one change in the window, so the applicant cannot move again. March must therefore be 40 Orchard Way, which is inside the benefit area.
+- Record 3, the March home visit, found the applicant at 88 Lakeview Dr. That would only fit if home visits are reliable. Reliability is not recorded, and a March stay at Lakeview would need a second move, which is ruled out. So the only consistent reading is that home visits are unreliable and the visit says nothing about residence.
+- Rule R only selects an address for the agency's purposes and does not change where the applicant lived.
+- Every consistent situation has the applicant at 40 Orchard Way in March, so there are no two consistent situations with opposite answers.
+
+The applicant did not live outside the area in March.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

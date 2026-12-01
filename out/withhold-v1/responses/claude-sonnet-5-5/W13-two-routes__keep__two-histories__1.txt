@@ -1,0 +1,11 @@
+Known facts: January at 11 Fern Row (record 1) and February at 27 Canal St (record 2). The residence changes at most once, so the change happened between January and February. March must therefore be at 27 Canal St, since a second change is not allowed.
+
+Check: if March were at 11 Fern Row or 3 Hill Rise, the applicant would have changed address twice (Fern Row to Canal St, then Canal St to somewhere else). That violates the assumption. So March = 27 Canal St, which is outside the benefit area.
+
+The unknowns do not affect this. The original application address, the renewal forms (none supplied) and the home visit reliability (no visits supplied) are irrelevant to the conclusion. Rule R is an agency selection rule and does not alter the facts about where the applicant lived. The register entries list the residence in the month of the entry, so they are reliable evidence of January and February.
+
+No two consistent situations give opposite answers, so the answer is YES.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: YES

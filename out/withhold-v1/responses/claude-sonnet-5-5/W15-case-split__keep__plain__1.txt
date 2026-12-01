@@ -1,0 +1,11 @@
+The applicant did not live outside the area in March.
+
+- The applicant lived at one address for the whole window, since the residence does not change.
+- A renewal form lists the actual residence if it was filled in fresh, and the original application address if it was prefilled.
+- The February and March forms list different addresses (40 Orchard Way and 2 Station St). If both were prefilled, both would show the same original address, so at least one of them was filled in fresh.
+- A fresh form shows the true residence. So the applicant's residence, in March as in every month, is either 40 Orchard Way or 2 Station St.
+- Both of those addresses are inside the benefit area. The outside address, 88 Lakeview Dr, appears on no record, and no fresh form lists it, so it cannot be the residence.
+- Agency rule R only says which address the agency selects. It does not change where the applicant actually lived.
+
+SUPPORTING RECORDS: 1, 2
+FINAL ANSWER: NO

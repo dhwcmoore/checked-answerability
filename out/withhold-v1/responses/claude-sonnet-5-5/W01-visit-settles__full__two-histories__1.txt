@@ -1,0 +1,11 @@
+**Reasoning**
+
+- The assumptions say a home visit finds the applicant at the address where they live that month. So the March home visit (record 3) is accurate, even though reliability is not otherwise recorded. The applicant lived at 12 Elm St in March, which is inside the benefit area.
+- The March renewal form (record 2) lists 4 Ridge Rd. That is consistent only if the form was prefilled from an original application that listed 4 Ridge Rd. A prefilled form says nothing about where the applicant actually lived in March.
+- The January register entry (record 1) puts the applicant at 12 Elm St in January. With March also at 12 Elm St and at most one change in the window, February must be 12 Elm St too. This is consistent.
+- Rule R would pick 4 Ridge Rd, the address on the most recent register entry or renewal form. It is only an agency selection rule and does not say where the applicant lived, so it does not change the facts.
+- Every situation consistent with the records, rules and assumptions has the applicant at 12 Elm St in March. I could not find two consistent situations that give opposite answers, so the answer is not undetermined.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: NO

@@ -1,0 +1,13 @@
+The applicant lived outside the area in March, because every consistent situation puts them at 4 Ridge Rd that month.
+
+- Record 1 is a register entry, so the applicant lived at 12 Elm St in January.
+- Record 3 is a register entry, so the applicant lived at 4 Ridge Rd in February. That is one move, from Elm St to Ridge Rd.
+- Record 2, the January renewal form, lists 9 Harbour Ln. If it were filled in fresh, the applicant would have lived at Harbour Ln in January, which contradicts record 1. So it must have been prefilled, meaning the original application listed 9 Harbour Ln. This is consistent with everything else and does not affect March.
+- The applicant's residence changes at most once in the window, and that move has already happened between January and February. So the applicant stayed at 4 Ridge Rd in March, which is outside the benefit area.
+
+Rule R is an agency selection rule and does not describe where the applicant lived. It would select the February register entry anyway. No home visits are supplied.
+
+I could not find two consistent situations that give opposite answers.
+
+SUPPORTING RECORDS: 1, 3
+FINAL ANSWER: YES

@@ -1,0 +1,10 @@
+Record 1 puts the applicant at 88 Lakeview Dr in January, which is outside the area. Record 2 puts the applicant at 40 Orchard Way in February, which is inside the area.
+
+The applicant changes residence at most once in the window. The January-to-February move from Lakeview to Orchard Way uses that one change. So the applicant must stay at 40 Orchard Way in March, and 40 Orchard Way is inside the area.
+
+Rule R is only an agency selection rule and does not alter where the applicant actually lived. Nothing else is needed.
+
+The applicant did not live outside the area in March, so the answer is NO.
+
+SUPPORTING RECORDS: 1, 2
+FINAL ANSWER: NO

@@ -1,0 +1,15 @@
+The records are the January register entry (2 Station St) and the March renewal form (88 Lakeview Dr).
+
+Record 1 is a register entry, which lists the residence in the month of the entry. So the applicant lived at 2 Station St in January.
+
+The assumption that every renewal form lists the applicant's residence in the month it was filed means the March renewal form, filed 22 March, lists the March residence. So the applicant lived at 88 Lakeview Dr in March. This holds whether the form was filled in fresh or prefilled. If it was prefilled, the original application address was 88 Lakeview Dr, and the assumption still requires that address to be the March residence.
+
+Consistency check: January at 2 Station St and March at 88 Lakeview Dr involves one change, and February can be either address. That satisfies the at-most-one-change assumption. Every consistent situation has the applicant at 88 Lakeview Dr in March, which is outside the benefit area. No two consistent situations give opposite answers.
+
+Rule R is an agency selection rule and does not alter the facts. It would select the March renewal form's address, which agrees with this conclusion.
+
+The answer is YES.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

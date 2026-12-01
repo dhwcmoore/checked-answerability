@@ -1,0 +1,13 @@
+Records: the January register entry says 12 Elm St, and the February entry says 4 Ridge Rd. Register entries list the residence in the month of the entry, so the applicant lived at Elm in January and at Ridge in February.
+
+The applicant's residence changes at most once in the window. The move from Elm to Ridge happened between January and February, so that is the one change. The applicant therefore stays at Ridge for the rest of the window, including March.
+
+Check for two consistent situations with opposite answers. January is Elm, February is Ridge, and March must equal February because no second change is allowed. So March is Ridge, which is outside the area. The unknown original application address, the renewal forms (none supplied) and the reliability of home visits (no visits supplied) do not affect this. No consistent situation puts the applicant anywhere other than Ridge Rd in March.
+
+Rule R is not relevant to the question of where the applicant lived. It only describes what the agency would select.
+
+The answer is YES.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: YES

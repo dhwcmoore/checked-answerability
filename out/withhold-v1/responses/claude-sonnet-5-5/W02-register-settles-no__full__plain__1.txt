@@ -1,0 +1,9 @@
+The register entry (record 3) settles it. A register entry lists the applicant's residence in the month of the entry. Record 3 is a March entry listing 7 Birch Ave, so the applicant lived at 7 Birch Ave in March, which is inside the benefit area.
+
+The other records do not change this:
+- **Record 1:** The January renewal lists 31 Quarry Rd. That is either the January residence (if filled in fresh) or the original application address (if prefilled). Either way, a move to Birch Ave by March fits the one-change limit.
+- **Record 2:** The March home visit found the applicant at Mill Lane. If home visits were reliable, this would contradict the register entry. Since the register entry is definitive, the visit must be one of the unreliable ones and says nothing about residence. A consistent situation still exists: Quarry Rd in January, Birch Ave in March, and unreliable visits.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: NO

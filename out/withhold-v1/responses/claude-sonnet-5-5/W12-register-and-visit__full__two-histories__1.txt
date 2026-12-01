@@ -1,0 +1,11 @@
+The applicant did not live outside the area in March.
+
+- The assumption states that a home visit finds the applicant at the address where they live that month. So the March home visit (record 4) shows the applicant lived at 9 Harbour Ln in March. It does not matter that reliability of visits is "not recorded", because the assumption settles it.
+- The March register entry (record 3) independently lists 9 Harbour Ln as the March residence, which agrees.
+- 9 Harbour Ln is inside the benefit area.
+- The renewal forms (records 1 and 2) do not change this. A prefilled form would just repeat the original application address. A fresh January or February form would show an earlier address, and "at most one move" allows, for example, Elm St in January and February and then a move to Harbour Ln in March.
+- At least one situation fits every record and assumption, for example Elm St, Elm St, Harbour Ln with the February form fresh and the January form prefilled with an original address of Ridge Rd. In every such situation March is Harbour Ln. I found no pair of consistent situations with opposite answers, so the answer is not undetermined.
+
+SUPPORTING RECORDS: 3, 4
+
+FINAL ANSWER: NO

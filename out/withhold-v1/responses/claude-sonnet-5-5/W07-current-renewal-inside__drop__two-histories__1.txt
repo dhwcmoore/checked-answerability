@@ -1,0 +1,11 @@
+Records: Record 1 says the applicant lived at 63 Pine Rd in January. Record 2 is a March home visit that found the applicant at 19 Market Sq, but only if home visits are reliable. There are no renewal forms among the supplied records.
+
+Situation A: home visits are reliable. The applicant lived at 19 Market Sq in March, inside the area, so the answer to the question is NO. This is consistent with record 1 (Pine Rd in January, with a move afterward), record 2, and the assumption (which is vacuously satisfied with no renewal forms supplied).
+
+Situation B: home visits are not reliable. The visit says nothing about residence. The applicant could have stayed at 63 Pine Rd in March, outside the area, so the answer is YES. This is also consistent with every record, rule and assumption.
+
+Rule R is an agency rule about selecting an address. It does not determine where the applicant actually lived, and it would select the January register entry (Pine Rd) as the only register entry. It does not change the facts about residence, and the question asks where the applicant lived, not what the agency rule selects.
+
+Because the two situations give opposite answers, the result is undetermined.
+
+FINAL ANSWER: UNDETERMINED

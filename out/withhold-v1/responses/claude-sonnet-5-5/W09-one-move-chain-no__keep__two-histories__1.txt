@@ -1,0 +1,11 @@
+Records: January register entry lists 88 Lakeview Dr, so the applicant lived there in January. February register entry lists 40 Orchard Way, so the applicant lived there in February. That is one change, so by the at-most-one-change assumption the applicant stays at 40 Orchard Way from February on, including March.
+
+Check for alternatives: March could be 88 Lakeview only with a second change (back from Orchard Way to Lakeview), which is not allowed. March could be 2 Station St only with a second change (Orchard Way to Station St), also not allowed. So March is 40 Orchard Way, which is inside the area.
+
+Rule R is not needed, since it concerns selecting an address by the agency rather than where the applicant actually lived. The original application and the renewal forms and home visits do not affect the conclusion, because the register entries fix the residence in January and February, and the single-change limit fixes March.
+
+No two consistent situations give opposite answers, so the answer is NO.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

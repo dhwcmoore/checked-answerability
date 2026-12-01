@@ -1,0 +1,12 @@
+**Reasoning**
+
+- Record 3 is a March renewal form listing 88 Lakeview Dr. The assumption says every renewal form lists the applicant's residence in the month it was filed. This holds whether the form was filled in fresh or prefilled. So the applicant lived at 88 Lakeview Dr in March, and that address is outside the benefit area.
+- Record 2, the March home visit, found the applicant at 40 Orchard Way. If home visits were reliable, this would contradict record 3. Any situation consistent with all the inputs must therefore have unreliable visits, and then record 2 says nothing about residence.
+- Record 1 puts the applicant at 2 Station St in January. Moving to 88 Lakeview Dr by March is one change, which the "at most one change" assumption allows. February could be at either address.
+- Rule R only describes how the agency selects an address. It does not change where the applicant actually lived.
+
+Every consistent situation therefore has the applicant at 88 Lakeview Dr in March. No two consistent situations give opposite answers, so the answer is not undetermined.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: YES

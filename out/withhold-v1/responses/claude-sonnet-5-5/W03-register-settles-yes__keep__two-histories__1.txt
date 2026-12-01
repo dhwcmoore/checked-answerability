@@ -1,0 +1,14 @@
+The register entry rule says an entry lists the applicant's residence in the month of the entry. Record 2 is a March entry that lists 88 Lakeview Dr. So in March the applicant lived at 88 Lakeview Dr, which is outside the benefit area.
+
+Checking consistency with the other record and the assumption:
+- Record 1 puts the applicant at 2 Station St in January.
+- Record 2 puts the applicant at 88 Lakeview Dr in March.
+- That is one move, which the at-most-one-change assumption allows. February could be either address, and it does not affect the March answer.
+
+The unknowns are the original application address, the renewal forms (none were supplied), and home visit reliability (no visits were supplied). None of these bears on March, because the March register entry directly fixes the March residence. Rule R is an agency selection rule and does not change where the applicant actually lived. Every consistent situation therefore has the applicant at 88 Lakeview Dr in March, so there are no two situations giving opposite answers.
+
+The answer is YES.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

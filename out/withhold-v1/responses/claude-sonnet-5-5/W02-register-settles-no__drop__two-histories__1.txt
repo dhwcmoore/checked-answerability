@@ -1,0 +1,16 @@
+**Reasoning**
+
+The question is whether the applicant lived outside the benefit area in March. 31 Quarry Rd and 15 Mill Lane are outside the area, and 7 Birch Ave is inside it.
+
+- Record 1, the January renewal form, lists 31 Quarry Rd. If the form was filled in fresh, the applicant lived at Quarry Rd in January. If it was prefilled, it only shows that the original application listed Quarry Rd, and says nothing about where the applicant lived.
+- Record 2, the March home visit, found the applicant at 15 Mill Lane. This tells us the March residence only if home visits are reliable. Otherwise it says nothing.
+- Rule R only describes which address the agency selects. It does not say where the applicant actually lived, and it would pick Quarry Rd from record 1 regardless.
+- The assumption that the residence changes at most once in the window does not rule out either situation below.
+
+**Situation A (outside in March):** Home visits are reliable. The applicant lived at Quarry Rd in January and February, then moved to Mill Lane in March, which is one change. The January form was filled in fresh. Every record, rule and assumption is satisfied, and the answer is YES.
+
+**Situation B (inside in March):** Home visits are not reliable. The original application listed Quarry Rd, and the January form was prefilled from it. The applicant lived at Birch Ave in all three months, so there was no change. Every record, rule and assumption is satisfied, and the answer is NO.
+
+Both situations fit everything supplied and give opposite answers, so the question cannot be settled from these inputs.
+
+FINAL ANSWER: UNDETERMINED

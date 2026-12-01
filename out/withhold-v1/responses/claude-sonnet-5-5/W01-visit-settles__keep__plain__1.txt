@@ -1,0 +1,13 @@
+The assumption that a home visit finds the applicant at the address where they live that month settles reliability for this question. Home visits are therefore treated as reliable.
+
+Record 2 is a home visit in March that found the applicant at 12 Elm St. That means the applicant lived at 12 Elm St in March, which is inside the benefit area.
+
+Record 1 is a March renewal form listing 4 Ridge Rd. It is either fresh, which would put the applicant at 4 Ridge Rd in March, or prefilled, which would only reflect the original application address. A fresh form would contradict the home visit, so the form must be prefilled and 4 Ridge Rd must be the original application address. This is consistent with the other facts. The applicant could have lived at 4 Ridge Rd in January, and then moved to 12 Elm St, which is one change.
+
+Rule R would select 4 Ridge Rd from the most recent register entry or renewal form. It is an agency selection rule and does not describe where the applicant actually lived, and home visits are not consulted under it. The question asks where the applicant lived, so Rule R does not override the visit.
+
+The applicant lived at 12 Elm St in March, which is inside the area. The answer is NO.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

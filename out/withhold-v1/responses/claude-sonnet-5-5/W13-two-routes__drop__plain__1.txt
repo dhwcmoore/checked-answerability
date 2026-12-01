@@ -1,0 +1,11 @@
+The records do not settle whether the applicant lived outside the area in March.
+
+- Record 2 is a register entry, which lists the residence in its own month. So the applicant lived at 27 Canal St in February, which is outside the area.
+- Record 1 is a home visit that found the applicant at 3 Hill Rise in January. That counts only if home visits are reliable, and the records do not say whether they are.
+- **If visits are reliable:** the applicant lived at Hill Rise in January and Canal St in February. That is already the one allowed change, so March must still be Canal St, which is outside the area. The answer would be YES.
+- **If visits are not reliable:** record 1 says nothing about January. The applicant could have been at Canal St in both January and February and then moved to Fern Row or Hill Rise in March, which is the one allowed change. March could also still be Canal St. Both are consistent with the records.
+- No renewal forms were supplied, so nothing else fixes March. Rule R only selects an address and does not establish where the applicant actually lived.
+
+The answer depends on the unrecorded reliability of home visits, so it is undetermined.
+
+FINAL ANSWER: UNDETERMINED

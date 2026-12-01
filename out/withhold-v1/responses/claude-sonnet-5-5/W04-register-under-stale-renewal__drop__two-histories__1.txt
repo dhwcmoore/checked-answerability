@@ -1,0 +1,18 @@
+The records do not settle where the applicant lived in March, so the answer is UNDETERMINED. Two situations fit every record, rule and assumption but give opposite answers.
+
+**What is fixed.** Record 1 is a register entry, so the applicant lived at 9 Harbour Ln in January. Record 2 is a renewal form listing 12 Elm St, and what that tells us depends on whether it was filled in fresh or prefilled, which is not recorded.
+
+**Situation A (answer NO).**
+- The March renewal was filled in fresh, so the applicant lived at 12 Elm St in March.
+- The applicant lived at Harbour Ln in January and moved once to Elm St, so the single-move assumption holds.
+- This is inside the benefit area, so the answer is no.
+
+**Situation B (answer YES).**
+- The March renewal was prefilled, so it only repeats the original application address, which was 12 Elm St. It says nothing about March residence.
+- The applicant lived at 9 Harbour Ln in January and February, then moved once to 4 Ridge Rd in March.
+- This matches the register entry and the single-move assumption, so it is consistent with everything supplied.
+- This is outside the benefit area, so the answer is yes.
+
+Rule R would select 12 Elm St, the most recent record's address. But it is an agency selection rule and does not describe where the applicant actually lived, so it does not rule out Situation B.
+
+FINAL ANSWER: UNDETERMINED

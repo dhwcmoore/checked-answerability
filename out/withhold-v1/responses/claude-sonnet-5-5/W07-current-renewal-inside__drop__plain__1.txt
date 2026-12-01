@@ -1,0 +1,15 @@
+The question is where the applicant lived in March, and the records bearing on it are these.
+
+Record 1 is a register entry for January. It tells us the applicant lived at 63 Pine Rd in January and says nothing directly about March.
+
+Record 2 is a home visit in March that found the applicant at 19 Market Sq. This counts as evidence of March residence only if home visits are reliable, and the records do not say whether they are. If they are not reliable, the visit says nothing about residence.
+
+Rule R concerns which address the agency selects. It does not describe where the applicant actually lived, so it does not settle the question. Even if it were applied, the most recent register entry or renewal form supplied is record 1, which gives January's address and not March's.
+
+The assumption that every renewal form lists the applicant's residence in its month does not help, because no renewal forms are supplied.
+
+The applicant might have lived at 19 Market Sq in March (if visits are reliable), or might have lived at 63 Pine Rd, 5 Cedar Ct, or elsewhere (if visits are unreliable). The January register entry does not fix March, since the applicant could have moved. Both situations are consistent with the records, so the answer is not settled.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,11 @@
+The register entry in March (record 2) lists the applicant's residence in the month of the entry. So in March the applicant lived at 31 Quarry Rd, which is outside the benefit area.
+
+Is there any consistent situation where the applicant lived inside the area in March? The home visit (record 1) is in February and concerns February only. It places the applicant at 7 Birch Ave in February if visits are reliable. That does not conflict with a March residence at Quarry Rd, since the applicant may have moved between months. If visits are unreliable, the visit says nothing. Either way, the March answer is fixed by record 2.
+
+Rule R is an agency rule about selecting an address. It is not a rule about where the applicant actually lived, and it does not change the actual residence. The renewal forms are not among the supplied records, so they add nothing.
+
+Every consistent situation therefore has the applicant at 31 Quarry Rd in March, which is outside the area. No two consistent situations give opposite answers.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

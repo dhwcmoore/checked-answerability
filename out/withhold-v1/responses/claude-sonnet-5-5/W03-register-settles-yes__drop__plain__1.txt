@@ -1,0 +1,11 @@
+The records do not settle where the applicant lived in March.
+
+- **Record 1:** The January register entry shows the applicant lived at 2 Station St in January.
+- **Record 2:** The March renewal form lists 40 Orchard Way, but it is unknown whether it was filled in fresh or prefilled.
+  - If it was fresh, the applicant lived at 40 Orchard Way in March, which is inside the area, so the answer would be NO.
+  - If it was prefilled, it only shows that the original application listed 40 Orchard Way. It says nothing about March. The applicant lived at 2 Station St in January and may have stayed there, moved to 40 Orchard Way, or moved once to 88 Lakeview Dr in February or March. All three are consistent with the one-move assumption, and the second and third are consistent with an original application listing 40 Orchard Way.
+- **Rule R:** It only selects which address the agency uses (the one on the most recent record). It does not say where the applicant actually lived, so it does not resolve the question.
+
+A March stay at 88 Lakeview Dr (outside) is therefore possible but not established, so the answer cannot be YES or NO.
+
+FINAL ANSWER: UNDETERMINED

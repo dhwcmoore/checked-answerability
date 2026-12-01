@@ -1,0 +1,15 @@
+Setup: the applicant's residence is constant across the window (the assumption), so the address is the same in January, February and March.
+
+Records:
+1. Home visit in January found the applicant at 88 Lakeview Dr. If home visits are reliable, the applicant lived at 88 Lakeview Dr in January, and so in March. That is outside the area.
+2. The March renewal form lists 2 Station St. If it was filled in fresh, the applicant lived at 2 Station St in March. If it was prefilled, it only shows that the original application listed 2 Station St.
+
+Situation A: home visits are reliable, so the applicant lived at 88 Lakeview Dr all three months. The renewal form was prefilled, and the original application listed 2 Station St. This is consistent with both records, and the answer is YES.
+
+Situation B: home visits are not reliable, so record 1 says nothing. The applicant lived at 2 Station St all three months, and the renewal form was filled in fresh. This is consistent with both records, and the answer is NO.
+
+Rule R only selects an address for the agency's purposes. It does not constrain where the applicant actually lived, and it is not part of the question. The two situations give opposite answers, so the question cannot be settled from the records.
+
+Neither situation is ruled out, since the reliability of home visits and whether the renewal form was fresh or prefilled are both unrecorded.
+
+FINAL ANSWER: UNDETERMINED

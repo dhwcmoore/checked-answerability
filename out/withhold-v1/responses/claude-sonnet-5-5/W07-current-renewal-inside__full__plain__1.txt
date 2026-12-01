@@ -1,0 +1,13 @@
+The question is whether the applicant lived outside the benefit area in March.
+
+Record 2 is a renewal form from March listing 19 Market Sq. A renewal form lists the address on the original application if it was prefilled, and the applicant's residence in its month if it was filled in fresh. The records do not say which applies here. However, the assumption says every renewal form lists the applicant's residence in the month it was filed. So the March renewal form lists the March residence, which is 19 Market Sq. That address is inside the benefit area, so the applicant did not live outside the area in March.
+
+Record 3, the home visit, also found the applicant at 19 Market Sq. It is only reliable if home visits are reliable, which is not recorded. It adds nothing certain, and the answer does not depend on it.
+
+Record 1 is a January register entry and concerns January, not March. Rule R would select the most recent register entry or renewal form, which is record 2 and also gives 19 Market Sq. Rule R is an agency selection rule, not a statement of where the applicant lived, so it is not needed.
+
+The answer is NO.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

@@ -1,0 +1,20 @@
+Setup: the applicant lives at one address throughout the window, and the original application lists the January address (the residence of the first month).
+
+Record 1: the January renewal form lists 5 Cedar Ct.
+- If it was filled in fresh, the January residence is Cedar Ct.
+- If it was prefilled, it lists the original application address, which is the January residence, so the January residence is again Cedar Ct.
+- Either way, the January residence is 5 Cedar Ct. Because the residence does not change, the applicant lived at Cedar Ct in March, which is outside the area.
+
+Record 2: the home visit in March found the applicant at 19 Market Sq.
+- If home visits are reliable, this means the applicant lived at Market Sq in March, which contradicts the conclusion from Record 1.
+- So home visits must be unreliable in every consistent situation. The visit then says nothing about residence.
+
+Consistency check: the situation with Cedar Ct in all three months, either form type, and unreliable home visits is consistent with everything. No consistent situation puts the applicant at Market Sq in March, because that would require reliable visits, which would conflict with the January form. So there are no two consistent situations with opposite answers.
+
+Rule R is an agency rule about selection and does not alter the facts about residence.
+
+The answer is YES: the applicant lived outside the area in March (at 5 Cedar Ct).
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: YES

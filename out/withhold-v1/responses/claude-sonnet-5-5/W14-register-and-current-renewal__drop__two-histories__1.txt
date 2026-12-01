@@ -1,0 +1,17 @@
+The question is where the applicant lived in March, and the records say nothing directly about March.
+
+Record 1 is a register entry for January. It lists 15 Mill Lane, so the applicant lived at Mill Lane in January.
+
+Record 2 is a home visit in February that found the applicant at 7 Birch Ave. If home visits are reliable, the applicant lived at Birch Ave in February. If they are not, the visit says nothing.
+
+No renewal forms are supplied, and no rule links February or January to March. The assumption about renewal forms only matters if a renewal form exists, and none is supplied. Rule R is an agency selection rule, not a fact about where the applicant lived. In any case, it would select the January register entry (15 Mill Lane), but that is not evidence of March residence.
+
+Two consistent situations:
+- Situation A: the applicant lived at 7 Birch Ave in February and March, and January was at Mill Lane. Home visits are reliable, and the original application is any address. All records are satisfied. The answer to the question is NO.
+- Situation B: the applicant lived at 15 Mill Lane in January and March, with Birch Ave in February (or home visits unreliable). All records are satisfied. The answer is YES.
+
+The residence in March is unconstrained by the supplied records, since the applicant could have moved between months. The two situations give opposite answers, so the question is undetermined.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

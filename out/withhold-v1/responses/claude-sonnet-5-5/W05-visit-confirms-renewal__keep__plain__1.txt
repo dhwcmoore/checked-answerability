@@ -1,0 +1,13 @@
+The question is whether the applicant lived outside the benefit area in March.
+
+The assumptions say a home visit finds the applicant at the address where they live that month. The records do not say whether home visits are reliable, but the assumption settles that: the visit is accurate. Record 2 is a March visit that found the applicant at 31 Quarry Rd. So the applicant lived at 31 Quarry Rd in March, and that address is outside the benefit area.
+
+The renewal form (record 1) is ambiguous on its own, since it may be prefilled, but the home visit decides the question without it.
+
+Rule R is an agency selection rule about which record to use and does not change the facts. It ignores home visits, but the question asks where the applicant actually lived, not what the agency would select.
+
+The answer is YES.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

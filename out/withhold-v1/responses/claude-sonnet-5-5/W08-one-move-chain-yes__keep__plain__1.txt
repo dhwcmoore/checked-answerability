@@ -1,0 +1,11 @@
+Record 1 puts the applicant at 12 Elm St in January (inside the area). Record 2 puts the applicant at 4 Ridge Rd in February (outside the area). The applicant changes residence at most once in the window, and the January-to-February move already uses that one change. So the applicant stays at 4 Ridge Rd in March.
+
+Check: could the applicant have moved back to Elm St or on to Harbour Ln in March? Either would be a second change, which the assumption rules out.
+
+Rule R is an agency selection rule, not a statement about where the applicant lived. It does not change this conclusion.
+
+So the applicant lived at 4 Ridge Rd in March, which is outside the area.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: YES

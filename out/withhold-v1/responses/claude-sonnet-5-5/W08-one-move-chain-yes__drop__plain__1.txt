@@ -1,0 +1,11 @@
+The records do not settle where the applicant lived in March.
+
+- **February:** Record 2 is a register entry, which lists the residence in its month. So the applicant lived at 4 Ridge Rd (outside the area) in February.
+- **January:** Record 1 is a renewal form listing 9 Harbour Ln, but we don't know whether it was filled in fresh or prefilled.
+  - If fresh, the applicant lived at 9 Harbour Ln in January. They then moved to Ridge Rd in February. Since the residence changes at most once, they must still be at Ridge Rd in March, so the answer would be YES.
+  - If prefilled, the form only shows the original application address and says nothing about where the applicant lived in January. They could have been at Ridge Rd in both January and February, and then moved to 9 Harbour Ln or 12 Elm St in March. That is one change and fits the assumption, so the answer would be NO.
+- **Rule R:** This is only an agency selection rule, not evidence of where the applicant actually lived. It would select Ridge Rd (the most recent record), but that does not establish March residence.
+
+Both outcomes are consistent with the records and the assumption, so the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,6 @@
+Record 2 is a register entry from March, and a register entry lists the applicant's residence in the month of the entry. So the applicant lived at 88 Lakeview Dr in March. That address is outside the benefit area.
+
+Rule R only says which address the agency selects. It does not change where the applicant actually lived, and the answer does not depend on it. The January entry (2 Station St) is consistent with a single move before March, which the assumption allows, so there is no conflict.
+
+SUPPORTING RECORDS: 2
+FINAL ANSWER: YES

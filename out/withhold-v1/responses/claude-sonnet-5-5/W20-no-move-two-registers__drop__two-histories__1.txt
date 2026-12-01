@@ -1,0 +1,21 @@
+Setup: the applicant lived at one address throughout the window (residence does not change). The question is whether that address was outside the benefit area.
+
+Record 1: the renewal form lists 7 Birch Ave. It was either fresh or prefilled.
+- If fresh, the applicant lived at 7 Birch Ave.
+- If prefilled, the original application listed 7 Birch Ave, which says nothing about where the applicant actually lived.
+
+Record 2: the home visit found the applicant at 31 Quarry Rd. It was either reliable or not.
+- If reliable, the applicant lived at 31 Quarry Rd.
+- If not reliable, it says nothing about residence.
+
+Rule R concerns which address the agency selects, not where the applicant actually lived, so it does not affect the facts of residence.
+
+Consistency check:
+- Situation A: the renewal form was prefilled, the original application listed 7 Birch Ave, home visits are reliable, and the applicant lived at 31 Quarry Rd in every month. Record 1 is consistent because the prefilled form shows the original address. Record 2 is consistent because the visit was reliable. The answer is YES, outside the area.
+- Situation B: the renewal form was fresh, and the applicant lived at 7 Birch Ave throughout. Home visits are unreliable, so record 2 says nothing. The answer is NO.
+
+Both situations are consistent with all records, rules and assumptions, and they give opposite answers. A situation where both records are informative would conflict (fresh form at Birch and reliable visit at Quarry cannot both hold), but that does not remove the two consistent situations above.
+
+The answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

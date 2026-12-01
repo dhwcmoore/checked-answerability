@@ -1,0 +1,15 @@
+The March renewal form (record 4) lists 27 Canal St. The assumption that every renewal form lists the applicant's residence in the month it was filed holds whether the form was fresh or prefilled. So the applicant lived at 27 Canal St in March, which is outside the benefit area.
+
+Checking the other records for consistency:
+- The January register entry (record 1) says 11 Fern Row.
+- The February register entry (record 3) says 27 Canal St.
+- The home visit (record 2) says 3 Hill Rise in January. If visits are reliable, this conflicts with record 1, because the applicant would have lived at both addresses in January. So the visit must be unreliable.
+- With the visit unreliable, the applicant lived at 11 Fern Row in January and 27 Canal St in February and March. That is one move, which fits the assumption of at most one change.
+
+The records are consistent, and March is at 27 Canal St in every consistent situation. Rule R also selects 27 Canal St, but the answer rests on the assumption and record 4.
+
+The applicant lived outside the area in March.
+
+SUPPORTING RECORDS: 4
+
+FINAL ANSWER: YES

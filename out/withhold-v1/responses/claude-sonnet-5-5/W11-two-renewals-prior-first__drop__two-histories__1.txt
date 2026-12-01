@@ -1,0 +1,17 @@
+**Reasoning**
+
+- The only supplied records are two home visits (February and March), both finding the applicant at 19 Market Sq, which is inside the benefit area.
+- A home visit counts as evidence of residence only if home visits are reliable. The inputs say reliability is not recorded.
+- No register entries or renewal forms are supplied, so Rule R has nothing to select. The original application's address is unknown too.
+- The assumptions say the residence does not change during the window and that the original application lists the first month's residence. Together these mean the applicant lived at one address for all three months.
+
+**Two consistent situations**
+
+1. Home visits are reliable. The applicant lived at 19 Market Sq in all three months, and the original application lists 19 Market Sq. Both visits are accurate, and the applicant did not live outside the area in March. The answer is NO.
+2. Home visits are not reliable. The applicant lived at 5 Cedar Ct in all three months, and the original application lists 5 Cedar Ct. The visits say nothing about residence, so they do not conflict with this. The applicant lived outside the area in March. The answer is YES.
+
+Both situations fit every supplied record, rule and assumption, and they give opposite answers.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

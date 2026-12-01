@@ -1,0 +1,9 @@
+The assumption that every renewal form lists the applicant's residence in the month it was filed settles the question. The March renewal form (record 2) lists 88 Lakeview Dr, so the applicant lived there in March. Whether the form was filled in fresh or prefilled does not matter, because the assumption fixes what it shows. 88 Lakeview Dr is outside the benefit area.
+
+The January register entry (record 1) shows the applicant at 2 Station St in January. That is consistent with a single move before March, so it creates no conflict.
+
+Rule R also selects the most recent entry or form, which is record 2, and it gives the same address.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

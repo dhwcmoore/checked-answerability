@@ -1,0 +1,15 @@
+Whether the applicant lived outside the area in March depends on facts the records do not settle.
+
+- The applicant lived at one address for the whole window, since residence does not change. So the January and March addresses are the same.
+- Record 1 (January home visit, 88 Lakeview Dr) shows the applicant lived there only if home visits are reliable. That is not recorded.
+- Record 2 (March renewal form, 2 Station St) shows the March residence only if the form was filled in fresh. If it was prefilled, it just repeats the original application address, which is unknown. Which of the two applies is also not recorded.
+
+Two situations are consistent with the records:
+1. **Visits reliable, form prefilled, original application at 2 Station St.** The applicant lived at 88 Lakeview Dr throughout, which is outside the area, so the answer would be YES.
+2. **Visits unreliable, form filled in fresh.** The applicant lived at 2 Station St, which is inside the area, so the answer would be NO.
+
+Rule R would pick 2 Station St, because the renewal form is the most recent register entry or renewal form. But R is only an agency selection rule and does not establish where the applicant actually lived. So it does not settle the question.
+
+Since both outcomes are possible, the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

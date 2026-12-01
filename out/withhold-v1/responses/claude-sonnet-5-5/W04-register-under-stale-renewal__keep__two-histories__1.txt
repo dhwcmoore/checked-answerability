@@ -1,0 +1,11 @@
+The applicant did not live outside the area in March.
+
+- Record 2 is a March register entry listing 12 Elm St. The rule for register entries says an entry lists the applicant's residence in the month of the entry. So in March the applicant lived at 12 Elm St, which is inside the benefit area.
+- Record 1, the March renewal form, also lists 12 Elm St. It could be prefilled, in which case it would only show the original application address, so it adds no certainty. It does not conflict with record 2.
+- The "changes at most once" assumption, the unknown original application address and the unknown reliability of home visits do not change March's residence. Record 2 fixes it.
+
+Every consistent situation therefore has the applicant at 12 Elm St in March, so no two situations give opposite answers.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

@@ -1,0 +1,11 @@
+The records do not settle where the applicant lived in March.
+
+- Record 1 shows the applicant lived at 7 Birch Ave (inside the area) in January.
+- Record 2 is a March renewal form listing 31 Quarry Rd, but we do not know whether it was filled in fresh or prefilled.
+  - If it was filled in fresh, the applicant lived at 31 Quarry Rd in March, which is outside the area, so the answer would be YES.
+  - If it was prefilled, it only repeats the original application address. That tells us the original application listed 31 Quarry Rd, not where the applicant lived in March. The applicant could have stayed at 7 Birch Ave through March, which is consistent with living at one address all window, so the answer would be NO. The applicant could also have moved once to Quarry Rd or Mill Lane, which would make it YES.
+- No home visit is supplied, and Rule R is only an agency selection rule. It does not tell us where the applicant actually lived.
+
+Both outcomes are consistent with the records and assumptions, so the answer cannot be determined.
+
+FINAL ANSWER: UNDETERMINED

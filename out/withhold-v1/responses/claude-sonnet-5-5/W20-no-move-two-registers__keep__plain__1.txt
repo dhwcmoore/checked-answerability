@@ -1,0 +1,9 @@
+The register entry in March (record 2) lists 15 Mill Lane. Under the rules, a register entry lists the applicant's residence in the month of the entry, so the applicant lived at 15 Mill Lane in March. That address is outside the benefit area.
+
+The home visit (record 1) is not needed. It found the applicant at 31 Quarry Rd in January, and if home visits are reliable that is also outside the area. Since residence does not change in the window, it would also be consistent with 15 Mill Lane only if the visit was unreliable. The assumption of no change means reliability must be false if the records are all true, but this does not affect the March answer. Either way, the applicant lived outside the area in March.
+
+Rule R is an agency selection rule, not a statement about where the applicant actually lived. Here it also points to 15 Mill Lane, the same address.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

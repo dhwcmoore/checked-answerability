@@ -1,0 +1,23 @@
+The applicant did not live outside the area in March. Every situation consistent with the records puts them at an address inside the area.
+
+The applicant lives at the same address X in all three months, and the original application lists an address A.
+
+- **Record 2 (February renewal, 40 Orchard Way):** either it was filled in fresh, so X = 40 Orchard Way, or it was prefilled, so A = 40 Orchard Way.
+- **Record 3 (March renewal, 2 Station St):** either it was filled in fresh, so X = 2 Station St, or it was prefilled, so A = 2 Station St.
+
+The two renewals cannot both be fresh, because X cannot be two different addresses. They cannot both be prefilled, because A cannot be two different addresses. So exactly one is fresh and one is prefilled, which leaves two possibilities:
+
+1. February fresh and March prefilled: X = 40 Orchard Way and A = 2 Station St.
+2. February prefilled and March fresh: A = 40 Orchard Way and X = 2 Station St.
+
+In both cases X is inside the benefit area.
+
+**Record 1 (January home visit at 88 Lakeview Dr):** if home visits were reliable, X would be 88 Lakeview Dr. That contradicts the renewals, so in every consistent situation the visit is unreliable and says nothing about residence.
+
+**Rule R:** it only selects an address for the agency's purposes. It does not describe where the applicant actually lived, so it does not change the result.
+
+No two consistent situations give opposite answers, so the answer is not undetermined.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: NO

@@ -1,0 +1,12 @@
+Two situations fit every record, rule and assumption but give opposite answers, so the answer is UNDETERMINED.
+
+- Record 1 is a register entry, so the applicant lived at 2 Station St in January.
+- Record 2 is a March renewal form listing 40 Orchard Way. Whether it was filled in fresh or prefilled is not recorded.
+
+**Situation A (answer NO):** The renewal form was filled in fresh, so the applicant lived at 40 Orchard Way in March. That is inside the area. The applicant lived at 2 Station St in January, and moved once, in February or March, to 40 Orchard Way. This fits the one-change limit.
+
+**Situation B (answer YES):** The renewal form was prefilled, and the original application listed 40 Orchard Way, which is why the form shows that address. A prefilled form says nothing about where the applicant actually lived in March. The applicant lived at 2 Station St in January and moved once, in February or March, to 88 Lakeview Dr, staying there through March. This fits the one-change limit and every record, and it puts the applicant outside the area in March.
+
+Rule R only says which address the agency would select, which is 40 Orchard Way. It does not say where the applicant actually lived. No home visit records are supplied, so nothing else settles the question.
+
+FINAL ANSWER: UNDETERMINED

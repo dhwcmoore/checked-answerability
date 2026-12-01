@@ -1,0 +1,11 @@
+The assumption says a home visit finds the applicant at the address where they live that month. Record 3 is a February home visit that found the applicant at 63 Pine Rd, so the applicant lived at 63 Pine Rd in February. That address is outside the benefit area.
+
+Record 2, the February renewal form, lists 19 Market Sq. This does not conflict with record 3. If the form was prefilled, it shows the original application address, which can differ from where the applicant lived. Record 1 is a January entry and concerns January only.
+
+Rule R is an agency selection rule, not a rule about where the applicant actually lived. It would pick 19 Market Sq from record 2, but the question asks where the applicant lived, so the rule does not apply.
+
+The answer is YES.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: YES

@@ -1,0 +1,11 @@
+The applicant did not live outside the area in January.
+
+- Record 1 is a register entry for January. Register entries list the applicant's residence in the month of the entry, so the applicant lived at 3 Hill Rise in January. That address is inside the benefit area.
+- Record 2, the January renewal form, lists 27 Canal St. If it had been filled in fresh, it would conflict with record 1, so it must have been prefilled from the original application. That is allowed, since the original application's address is unknown.
+- Record 3, together with the assumption that a home visit finds the applicant at their address that month, puts the applicant at 27 Canal St in February. That means one move, from Hill Rise to Canal St, which fits the rule that residence changes at most once.
+- Rule R only says which address the agency selects. It does not say where the applicant actually lived, so it does not change the result.
+
+The records are consistent, and January is settled as 3 Hill Rise, inside the area.
+
+SUPPORTING RECORDS: 1
+FINAL ANSWER: NO

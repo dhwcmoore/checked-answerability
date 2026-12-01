@@ -1,0 +1,11 @@
+**Reasoning**
+
+- Record 1 is a register entry, so the applicant lived at 12 Elm St (inside the area) in January.
+- Record 2 is a renewal form listing 4 Ridge Rd, and the records do not say whether it was filled in fresh or prefilled.
+  - If it was fresh, the applicant lived at 4 Ridge Rd (outside) in February. This is consistent with one move after January, so the answer would be YES.
+  - If it was prefilled, it only shows that the original application listed 4 Ridge Rd, which says nothing about February. The applicant could have stayed at 12 Elm St in February, with Elm St in January, February and March and Ridge Rd on the original application. That is consistent with every record and with the at-most-one-move assumption, so the answer would be NO.
+- Rule R only describes which address the agency selects. It does not establish where the applicant actually lived. No home visits are supplied.
+
+Both outcomes fit the records and rules, so the answer is not settled.
+
+FINAL ANSWER: UNDETERMINED

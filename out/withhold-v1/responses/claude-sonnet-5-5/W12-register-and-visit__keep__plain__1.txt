@@ -1,0 +1,7 @@
+The assumption that a home visit finds the applicant at the address where they live that month is stated as true. So the March home visit (record 2) shows the applicant lived at 9 Harbour Ln in March. That address is inside the benefit area, so the applicant did not live outside the area in March.
+
+The other facts do not change this. The February renewal form may be fresh or prefilled, so it may or may not show where the applicant lived. Even if it did, the applicant's residence changes at most once, and a move from 12 Elm St to 9 Harbour Ln is consistent with that. Rule R is only an agency selection rule and does not override the facts.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

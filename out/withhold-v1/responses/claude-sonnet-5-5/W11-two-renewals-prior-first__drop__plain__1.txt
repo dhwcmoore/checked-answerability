@@ -1,0 +1,10 @@
+The records do not settle where the applicant lived in March.
+
+- Records 1 and 2 are the only records supplied, and both are home visits that found the applicant at 19 Market Sq, which is inside the benefit area.
+- A home visit only tells us about residence if home visits are reliable. The inputs say that reliability is not recorded. If visits are unreliable, they say nothing about where the applicant lived.
+- No register entries or renewal forms are supplied, so there is nothing else to show the residence. Rule R has nothing to select from and does not help.
+- The assumptions say the residence does not change during the window and that the original application lists the January address. These only link the months to each other. They do not say which address it was.
+
+One possible situation has unreliable visits and the applicant living at 63 Pine Rd or 5 Cedar Ct all three months. Another has reliable visits and the applicant at 19 Market Sq all three months. Both fit the records, and they give opposite answers for March.
+
+FINAL ANSWER: UNDETERMINED

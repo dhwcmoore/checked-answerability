@@ -1,0 +1,16 @@
+Reasoning: the applicant's residence is the same in every month of the window, so the January address is also the March address.
+
+Record 1, the renewal form, lists 7 Birch Ave. If it was filled in fresh, the applicant lived at 7 Birch Ave. If it was prefilled, it only repeats the original application's address, which is unknown. So the form alone does not fix the residence.
+
+Record 2, the home visit, found the applicant at 31 Quarry Rd. If home visits are reliable, the applicant lived at 31 Quarry Rd. If they are not, the visit says nothing. Reliability is not recorded.
+
+Consider the possible situations:
+- Visit reliable: the residence is 31 Quarry Rd. Record 1 must then be prefilled, with 7 Birch Ave on the original application. The applicant lived outside the area, so the answer is YES.
+- Visit unreliable, form fresh: the residence is 7 Birch Ave, so the answer is NO.
+- Visit unreliable, form prefilled: the residence could be any of the three addresses. The original application says 7 Birch Ave, but the applicant could have lived at any address, so the answer is open.
+
+Both YES and NO are consistent with the records. Agency rule R would select 7 Birch Ave, but it is only an agency selection rule and does not say where the applicant actually lived. The question asks where the applicant lived, so rule R does not settle it.
+
+The answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

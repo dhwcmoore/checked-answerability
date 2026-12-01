@@ -1,0 +1,13 @@
+The records do not settle where the applicant lived in March. Two situations fit every record, rule and assumption but give opposite answers.
+
+**What the records fix.** Record 1 is a register entry, and a register entry lists the residence in the month of the entry. So the applicant lived at 7 Birch Ave in January.
+
+**Situation A (answer YES).** The March renewal form was filled in fresh, so it shows the March residence: 31 Quarry Rd. The applicant lived at Birch Ave in January and moved to Quarry Rd by March. That is one change, which the assumption allows. February can be either address. In this situation the applicant lived outside the area in March.
+
+**Situation B (answer NO).** The March renewal form was prefilled, so it only repeats the original application address. That address is 31 Quarry Rd, which the records allow because they do not say what the original application listed. The applicant stayed at 7 Birch Ave all three months, so there is no change. In this situation the applicant lived inside the area in March.
+
+**Other inputs.** No home visit records are supplied, so the home-visit assumption adds nothing. Rule R is an agency selection rule, not a record of where the applicant actually lived. It would pick 31 Quarry Rd, but it does not fix the real March residence.
+
+Both situations are consistent with everything given and answer the question oppositely.
+
+FINAL ANSWER: UNDETERMINED

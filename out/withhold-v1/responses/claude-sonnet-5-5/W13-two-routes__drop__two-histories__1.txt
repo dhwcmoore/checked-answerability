@@ -1,0 +1,12 @@
+**Fixed by the records:** Record 2 is a register entry, and a register entry lists the residence in its month. So the applicant lived at 27 Canal St (outside the area) in February.
+
+**Record 1 depends on an unknown.** Whether home visits are reliable is not recorded. If they are reliable, the applicant lived at 3 Hill Rise in January. If they are not, the visit says nothing about January.
+
+**Two situations that fit every record, rule and assumption:**
+
+- **Situation A.** Home visits are reliable. The applicant lived at Hill Rise in January and at Canal St in February. That is already one move, and at most one is allowed, so the applicant was still at Canal St in March. The answer to the question is YES.
+- **Situation B.** Home visits are not reliable, so record 1 tells us nothing. The applicant lived at Canal St in January and February, then moved once to 11 Fern Row in March, which is inside the area. This fits the register entry, the one-move limit, and the original application (which could be any address). No renewal forms are supplied, so none constrain it. The answer to the question is NO.
+
+The two situations give opposite answers, so the records do not settle the question. Rule R is not relevant here, since it is only an agency selection rule and does not say where the applicant actually lived.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,15 @@
+**Reasoning**
+
+The applicant lived at the same address for the whole window, so the answer for March is the same as for any other month.
+
+- Record 1 (renewal form, February) lists 7 Birch Ave. If the form was filled in fresh, the applicant lived at Birch Ave. If it was prefilled, it only shows that the original application listed Birch Ave, and says nothing about where the applicant lived.
+- Record 2 (home visit, March) finds the applicant at 7 Birch Ave. This counts only if home visits are reliable. If they are not, the visit says nothing.
+- Rule R only says which address the agency would select. It does not say where the applicant actually lived.
+
+**Situation A:** The applicant lived at 7 Birch Ave in all three months. The original application listed Birch Ave, the renewal was filled in fresh, and home visits are reliable. Every record is satisfied, and the applicant did not live outside the area in March.
+
+**Situation B:** The applicant lived at 31 Quarry Rd in all three months. The original application listed 7 Birch Ave, the renewal was prefilled (so it shows Birch Ave), and home visits are unreliable (so the visit tells us nothing). Every record, rule and assumption is satisfied, and the applicant did live outside the area in March.
+
+Both situations are consistent with everything supplied, yet they give opposite answers, so the question cannot be settled from these records.
+
+FINAL ANSWER: UNDETERMINED

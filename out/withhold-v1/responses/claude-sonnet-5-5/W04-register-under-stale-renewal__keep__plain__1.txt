@@ -1,0 +1,11 @@
+The March register entry (record 2) lists the applicant's residence in the month of the entry. It lists 12 Elm St, so the applicant lived at 12 Elm St in March. That address is inside the benefit area.
+
+The renewal form (record 1) is consistent with this but is not needed. If it was filled in fresh, it also gives 12 Elm St. If it was prefilled, it only shows the original application address.
+
+Rule R is a rule about which address the agency selects. It does not change the facts about where the applicant lived, so it does not affect the answer.
+
+The applicant did not live outside the area in March.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

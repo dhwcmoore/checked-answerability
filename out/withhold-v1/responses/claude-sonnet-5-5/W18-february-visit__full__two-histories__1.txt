@@ -1,0 +1,13 @@
+The assumption says a home visit finds the applicant at the address where they live that month. Record 3 is a February home visit that found the applicant at 63 Pine Rd. So in February the applicant lived at 63 Pine Rd, which is outside the benefit area.
+
+Now check whether any consistent situation gives the opposite answer.
+
+- Record 1 says the applicant lived at 19 Market Sq in January. This concerns January, not February, so it does not conflict.
+- Record 2 is a February renewal form listing 19 Market Sq. If it was filled in fresh, it would say the applicant lived at 19 Market Sq in February, which contradicts record 3. So it must have been prefilled, with the original application listing 19 Market Sq. That is consistent, because the original application address is unknown.
+- Rule R selects an address for the agency's purposes. It is an agency procedure and does not say where the applicant actually lived. The question asks where the applicant lived, so R does not override the assumption.
+
+Every consistent situation therefore has the applicant at 63 Pine Rd in February, which is outside the area. No situation gives the opposite answer.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: YES

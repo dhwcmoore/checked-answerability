@@ -1,0 +1,12 @@
+The applicant did not live outside the area in March. The records settle this because the applicant lived at one address throughout the window.
+
+- Records 2 and 3 list different addresses (40 Orchard Way and 2 Station St). A prefilled form shows the original application address, so two prefilled forms would show the same address. At least one form must therefore be filled in fresh.
+- Two fresh forms would put the applicant at two different addresses, which the no-change assumption rules out. So exactly one form is fresh and the other is prefilled.
+- If the February form is fresh, the applicant lived at 40 Orchard Way. If the March form is fresh, the applicant lived at 2 Station St. Both addresses are inside the benefit area.
+- Either way, the applicant lived inside the area in every month, including March.
+- The January home visit (record 1) found the applicant at 88 Lakeview Dr. That would conflict with the above, so under these records home visits must be unreliable. This does not change the result.
+- Rule R is only an agency selection rule. It does not change where the applicant actually lived.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: NO

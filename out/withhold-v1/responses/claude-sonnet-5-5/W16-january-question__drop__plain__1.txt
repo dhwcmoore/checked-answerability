@@ -1,0 +1,10 @@
+The records do not settle where the applicant lived in January.
+
+- **Record 2:** The assumption that a home visit finds the applicant at their address for that month is taken as true. So the applicant lived at 27 Canal St in February.
+- **Record 1:** The January renewal form lists 27 Canal St. If it was filled in fresh, the applicant lived at Canal St in January, which would be outside the area. If it was prefilled, it only repeats the original application address, which says nothing about where the applicant actually lived in January. The records do not say which kind of form this was.
+- **Prefilled case:** Suppose the original application listed 27 Canal St and the form was prefilled. The applicant could have lived at 11 Fern Row (inside the area) in January and moved to Canal St in February. That is one move, which the at-most-one-change assumption allows. The same facts also fit the case where the applicant lived at Canal St all three months.
+- **Rule R:** This is only an agency selection procedure. It does not say where the applicant actually lived.
+
+Both an outside-the-area January and an inside-the-area January are consistent with the records and assumptions, so the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

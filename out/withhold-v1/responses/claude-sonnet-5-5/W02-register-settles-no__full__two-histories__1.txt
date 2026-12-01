@@ -1,0 +1,14 @@
+The register entry settles the question, so the answer is NO.
+
+- **Record 3** is a register entry for March listing 7 Birch Ave. Under the stated rule, a register entry lists the applicant's residence in the month of the entry. So in every consistent situation the applicant lived at 7 Birch Ave, inside the area, in March.
+- **Record 2** (home visit, March, 15 Mill Lane) would conflict with this if home visits were reliable. Reliability is not recorded, so the consistent situations are those where visits are unreliable and the visit says nothing about residence.
+- **Record 1** (January renewal, 31 Quarry Rd) fits either way:
+  - If the form was filled in fresh, the applicant lived at 31 Quarry Rd in January.
+  - If it was prefilled, the original application listed 31 Quarry Rd.
+  - Either way the applicant could have moved to 7 Birch Ave once, between January and March, which respects the at-most-one-change assumption.
+- **Rule R** describes how the agency picks an address, not where the applicant actually lived. It also selects 7 Birch Ave, so it adds no conflict.
+
+At least one situation fits all the records, rules and assumptions: January at 31 Quarry Rd, February and March at 7 Birch Ave, and home visits unreliable. No consistent situation puts the applicant outside the area in March, so there are no two situations with opposite answers.
+
+SUPPORTING RECORDS: 3
+FINAL ANSWER: NO

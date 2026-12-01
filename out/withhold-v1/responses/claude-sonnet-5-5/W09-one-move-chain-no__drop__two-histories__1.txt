@@ -1,0 +1,9 @@
+Records: the February register entry lists 40 Orchard Way, so the applicant lived at 40 Orchard Way in February. The March home visit found the applicant at 88 Lakeview Dr, but that is only informative if home visits are reliable.
+
+Situation A: home visits are reliable. The applicant lived at 40 Orchard Way in February and moved to 88 Lakeview Dr in March, which is one change. January was either address, since there is no conflict. This is consistent with every record and assumption, and March is outside the area, so the answer would be YES.
+
+Situation B: home visits are not reliable, so the visit says nothing. The applicant lived at 40 Orchard Way in January, February and March, with no change. This is consistent with the register entry, and March is inside the area, so the answer would be NO.
+
+Both situations fit every record, rule and assumption, and they give opposite answers. Rule R does not affect this, since it only describes what the agency selects and there are no renewal forms. The answer is therefore UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

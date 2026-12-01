@@ -1,0 +1,17 @@
+The register entry for January lists 11 Fern Row. A register entry lists the applicant's residence in the month of the entry, so the applicant lived at 11 Fern Row in January.
+
+The assumption that the residence does not change in the window means the applicant lived at 11 Fern Row in March as well. That address is inside the benefit area.
+
+The March renewal form lists 27 Canal St. Under the rules, this means one of two things:
+- The form was filled in fresh, so the applicant lived at 27 Canal St in March. This contradicts the January register entry together with the no-change assumption.
+- The form was prefilled, so 27 Canal St is the address on the original application. This is consistent with the other records.
+
+Only the prefilled reading is consistent, so the form was prefilled and tells us nothing about March residence. The applicant lived at 11 Fern Row in March, which is inside the area.
+
+Rule R would select 27 Canal St, the most recent record. However, Rule R is an agency rule about which address to select. It is not a rule about where the applicant actually lived, so it does not change the answer.
+
+The answer is NO.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

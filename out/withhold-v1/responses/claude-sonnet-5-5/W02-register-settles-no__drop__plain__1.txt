@@ -1,0 +1,11 @@
+The records do not settle whether the applicant lived outside the area in March.
+
+- **Record 2 (March home visit, Mill Lane):** This only counts if home visits are reliable, and that is not recorded. If the visits are unreliable, the record says nothing about where the applicant lived.
+- **Record 1 (January renewal, Quarry Rd):** If the form was filled in fresh, it shows the applicant at Quarry Rd in January. If it was prefilled, it shows only the address on the original application. It does not say where the applicant lived in March either way.
+- **Rule R:** This is an agency selection rule, not a rule about where the applicant actually lived. It does not turn the January renewal into evidence about March.
+- **A consistent situation with a March residence inside the area:** The applicant lived at 7 Birch Ave in all three months, which is no change and so meets the at-most-one-change assumption. The original application listed 31 Quarry Rd, so the January renewal was prefilled. Home visits are unreliable, so the Mill Lane finding tells us nothing. Every record fits this situation.
+- **A consistent situation with a March residence outside the area:** Home visits are reliable and the applicant was at Mill Lane in March. This also fits every record.
+
+Since both outcomes are possible, the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

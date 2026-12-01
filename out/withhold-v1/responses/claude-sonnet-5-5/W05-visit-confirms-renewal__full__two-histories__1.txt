@@ -1,0 +1,14 @@
+The assumption that a home visit finds the applicant at the address where they live that month is accepted as true. So home visits are reliable in every consistent situation, and record 3 shows the applicant lived at 31 Quarry Rd in March. That address is outside the benefit area.
+
+Next I check that this fits the other records and assumptions.
+- Record 1 puts the applicant at 7 Birch Ave in January.
+- The applicant therefore moved once, between January and March, from Birch Ave to Quarry Rd. This is allowed, since at most one change is permitted.
+- Record 2, the renewal form, lists 31 Quarry Rd. This is consistent if the form was filled in fresh. It is also consistent if it was prefilled and the original application listed Quarry Rd. Either way it does not conflict with the other records.
+
+Rule R is an agency rule for selecting an address. It would pick Quarry Rd from the most recent register entry or renewal form, which is record 2. It does not change what the records say about where the applicant actually lived.
+
+Every consistent situation has the applicant at 31 Quarry Rd in March, so I cannot find two consistent situations that give opposite answers. The answer is YES.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: YES

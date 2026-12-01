@@ -1,0 +1,15 @@
+The records give two facts about residence:
+
+- Record 1, a register entry, shows the applicant lived at 40 Orchard Way (inside the area) in February.
+- Record 2, a home visit, found the applicant at 88 Lakeview Dr (outside the area) in March. This counts as evidence only if home visits are reliable, and that is not recorded.
+
+Rule R is an agency selection rule, not a rule about where the applicant actually lived. It would pick 40 Orchard Way as the address on the most recent register entry, but it does not settle the question of actual residence.
+
+Consider the two possibilities for home visits.
+
+1. If home visits are reliable, the applicant was at 88 Lakeview Dr in March, which is outside the area. This is consistent with the single-move assumption: Orchard Way in February, then Lakeview in March. The answer would be YES.
+2. If home visits are not reliable, the visit says nothing. The applicant lived at Orchard Way in February, and with at most one move the March address could be Orchard Way (stayed) or either other address (moved in March). The answer would be undetermined, and both inside and outside are possible.
+
+Both situations are consistent with the records, and they give different answers: YES in the first, and a March address that could be inside or outside in the second. So the records do not settle the answer.
+
+FINAL ANSWER: UNDETERMINED

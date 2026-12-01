@@ -1,0 +1,10 @@
+The records do not settle where the applicant lived in March.
+
+- Record 1 is a register entry, which lists the residence in its own month. So the applicant lived at 2 Station St in January.
+- Record 2 is a home visit in March that found the applicant at 40 Orchard Way. This only counts if home visits are reliable, and that is not recorded. If they are unreliable, the visit says nothing about residence.
+- If the visit is unreliable, the applicant could still have lived at 2 Station St in March (no move), at 40 Orchard Way, or at 88 Lakeview Dr. A single move from 2 Station St to 88 Lakeview Dr fits the "at most one change" assumption.
+- No renewal forms are supplied, so the renewal-form rule and the assumption about renewal forms give no information. Rule R is only an agency selection rule and does not establish where the applicant actually lived.
+
+If the visit is reliable, the answer is NO (the applicant was at 40 Orchard Way). If it is not, the answer could be YES or NO. Since reliability is unknown, the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

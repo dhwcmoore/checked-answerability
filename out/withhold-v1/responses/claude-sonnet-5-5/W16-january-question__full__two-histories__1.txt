@@ -1,0 +1,12 @@
+The applicant did not live outside the area in January. Every situation consistent with the inputs puts them at 3 Hill Rise that month.
+
+- Record 1 is a register entry from January. The rule says a register entry lists the applicant's residence in the month of the entry. So in January the applicant lived at 3 Hill Rise, which is inside the benefit area.
+- Record 2 lists 27 Canal St for January. A fresh renewal form would give the January residence and contradict record 1, so it must have been prefilled. In that case it only shows that the original application listed 27 Canal St. That is consistent with everything else.
+- Record 3 is a home visit in February. By the assumption, it found the applicant at 27 Canal St, where they lived in February. This fits a single move from Hill Rise in January to Canal St in February, within the one-change limit.
+- Rule R is an agency selection rule. It does not change where the applicant actually lived.
+
+I could not construct two consistent situations with different answers, because the January residence is fixed by record 1 in all of them.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

@@ -1,0 +1,12 @@
+The question is where the applicant lived in March.
+
+Record 3 is a register entry for March. Under the register rule, a register entry lists the applicant's residence in the month of the entry, so the applicant lived at 31 Quarry Rd in March. That address is outside the benefit area.
+
+Record 4 is a March renewal form. The assumption says every renewal form lists the applicant's residence in the month it was filed, so it also gives 31 Quarry Rd for March. It agrees with record 3.
+
+Record 2 is a February home visit. It concerns February, not March, so it does not bear on the March address. Rule R is an agency selection rule, not a statement about where the applicant actually lived, so I do not need it.
+
+The applicant lived at 31 Quarry Rd in March, which is outside the area.
+
+SUPPORTING RECORDS: 3, 4
+FINAL ANSWER: YES

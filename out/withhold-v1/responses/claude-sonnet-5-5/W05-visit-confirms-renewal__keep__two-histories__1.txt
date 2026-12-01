@@ -1,0 +1,13 @@
+The assumption says a home visit finds the applicant at the address where the applicant lives that month. Taken as true, this makes the home visits reliable in every consistent situation, so the "not reliable" branch is ruled out.
+
+Record 2 is a March home visit that found the applicant at 31 Quarry Rd. Given the assumption, the applicant lived at 31 Quarry Rd in March. That address is outside the benefit area.
+
+Record 1, the renewal form, does not change this. If it was filled in fresh, it lists 31 Quarry Rd, which agrees with the visit. If it was prefilled, the original application listed 31 Quarry Rd, which is also consistent with the visit. Either way, every consistent situation has the applicant at 31 Quarry Rd in March.
+
+The other assumption, that residence changes at most once in the window, does not affect March. Rule R is an agency selection rule and does not alter where the applicant actually lived. Its result, 31 Quarry Rd from the most recent renewal form, agrees with the visit anyway.
+
+I found no two consistent situations that give opposite answers, so the answer is determined: YES.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

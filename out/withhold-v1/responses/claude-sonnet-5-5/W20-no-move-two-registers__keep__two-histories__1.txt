@@ -1,0 +1,13 @@
+Reasoning: The assumption says the applicant's residence does not change in the window, so the applicant lived at one address in all three months.
+
+Record 2 is a register entry for March listing 15 Mill Lane. A register entry lists the residence in the month of the entry, so the applicant lived at 15 Mill Lane in March. Because residence is constant, that was also the address in January.
+
+Record 1 is a home visit in January that found the applicant at 31 Quarry Rd. If home visits are reliable, this would mean the applicant lived at 31 Quarry Rd in January, which contradicts 15 Mill Lane. So that situation is inconsistent with the records, and home visits must be unreliable. That is allowed, since reliability is not recorded, and an unreliable visit says nothing.
+
+In every consistent situation, then, the applicant lived at 15 Mill Lane in March. That address is outside the benefit area. Rule R is not needed to answer this, since the question concerns where the applicant lived, not what the agency selects.
+
+Two situations giving opposite answers cannot be found: the March residence is fixed by the register entry at 15 Mill Lane, which is outside the area.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

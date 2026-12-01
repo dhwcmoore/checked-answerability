@@ -1,0 +1,13 @@
+Both renewal forms point to 5 Cedar Ct, whichever way they were filled in.
+
+- **Assumptions:** The original application lists the January residence, and the applicant does not move during the window. So the applicant lived at the same address in all three months, and that address is the one on the original application.
+- **Record 1 (January renewal, 5 Cedar Ct):** If it was filled in fresh, the January residence is 5 Cedar Ct. If it was prefilled, it shows the original application address, which is the January residence, so again 5 Cedar Ct. Either way the applicant lived at 5 Cedar Ct in January, and therefore in March.
+- **Record 3 (March renewal, 5 Cedar Ct):** If it was filled in fresh, it gives the March residence directly. If it was prefilled, it gives the original application address, which is the constant residence. It gives the same result.
+- **Records 2 and 4 (home visits, 19 Market Sq):** These count only if visits are reliable. A reliable visit would contradict the renewal forms, so the only consistent situations are those where visits are unreliable. In those, the visits say nothing about residence.
+- **Rule R:** It describes how the agency selects an address, not where the applicant lived. It does not change the conclusion.
+
+The applicant lived at 5 Cedar Ct in March, which is outside the benefit area.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: YES

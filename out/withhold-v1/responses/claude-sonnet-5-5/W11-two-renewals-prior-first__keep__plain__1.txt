@@ -1,0 +1,10 @@
+The applicant lived outside the benefit area in March.
+
+- **Record 1:** The January renewal form lists 5 Cedar Ct. Either way it was completed, it shows the January residence. If it was filled in fresh, it lists the January residence directly. If it was prefilled, it lists the original application address, and we are told that address is the January residence. So the applicant lived at 5 Cedar Ct in January.
+- **No change in the window:** The applicant's residence does not change across January to March, so the March residence is also 5 Cedar Ct, which is outside the benefit area.
+- **Record 2:** The March home visit found the applicant at 19 Market Sq. That would be true only if home visits were reliable, and then it would contradict the conclusion above. Since the assumptions and Record 1 fix the March residence at 5 Cedar Ct, home visits must be unreliable in any situation that fits the facts. The visit therefore tells us nothing.
+- **Rule R:** This is an agency selection rule, not a statement about where the applicant actually lived, so it does not change the answer.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: YES

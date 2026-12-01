@@ -1,0 +1,9 @@
+Record 2 is a register entry for March, and a register entry lists the applicant's residence in the month of the entry. So the applicant lived at 31 Quarry Rd in March. That address is outside the benefit area.
+
+Record 1 is a February home visit. It says nothing about March, and it may not be reliable anyway. Even if it is reliable, it only places the applicant at 7 Birch Ave in February, and the applicant could have moved between February and March.
+
+Rule R is not needed. The register entry settles March directly.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

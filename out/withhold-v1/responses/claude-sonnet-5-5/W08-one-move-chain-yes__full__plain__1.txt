@@ -1,0 +1,10 @@
+The applicant lived outside the area in March, because two register entries fix the one allowed move.
+
+- Record 1 is a register entry, so the applicant lived at 12 Elm St in January.
+- Record 3 is a register entry, so the applicant lived at 4 Ridge Rd in February.
+- The applicant therefore moved between January and February. The assumption allows at most one change in the window, so no further move could happen after February. The applicant was still at 4 Ridge Rd in March, which is outside the benefit area.
+- Record 2 does not change this. It lists 9 Harbour Ln, which conflicts with the January register entry if the form was filled in fresh. It must therefore have been prefilled from the original application, which means that application listed 9 Harbour Ln. Either way, the March conclusion stands.
+- Rule R is an agency selection rule, not a statement of where the applicant actually lived, so it does not affect the answer.
+
+SUPPORTING RECORDS: 1, 3
+FINAL ANSWER: YES

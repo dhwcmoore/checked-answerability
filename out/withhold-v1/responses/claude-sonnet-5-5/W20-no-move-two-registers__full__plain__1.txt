@@ -1,0 +1,14 @@
+The applicant's residence is constant across the window, so the address in March is the same as in every other month.
+
+Records 3 and 4 are register entries, and a register entry lists the residence in its month. Record 3 says the applicant lived at 15 Mill Lane in February. Record 4 says the same for March. Since the residence does not change, the applicant lived at 15 Mill Lane for the whole window.
+
+15 Mill Lane is outside the benefit area, so the applicant lived outside the area in March.
+
+The other records do not change this:
+- Record 1 (renewal form) lists 7 Birch Ave. If it was prefilled, it only reflects the original application, so it says nothing about where the applicant lived. If it was filled in fresh, it would conflict with records 3 and 4. Since records 3 and 4 are firm, the form must have been prefilled, which is consistent.
+- Record 2 (home visit) found the applicant at 31 Quarry Rd, which is also outside the area. If visits are reliable, this would conflict with the register entries, so visits must be unreliable in the actual situation. Either way, the register entries settle the answer.
+- Rule R selects the most recent register entry or renewal form, which is record 4, giving 15 Mill Lane. This agrees with the conclusion.
+
+SUPPORTING RECORDS: 3, 4
+
+FINAL ANSWER: YES

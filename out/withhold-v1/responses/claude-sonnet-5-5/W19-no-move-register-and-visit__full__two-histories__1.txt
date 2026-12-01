@@ -1,0 +1,16 @@
+The assumptions say a home visit finds the applicant at the address where they live that month, so record 3 is accurate: the applicant lived at 11 Fern Row in March. The residence does not change across the window, so the applicant lived at 11 Fern Row in every month.
+
+Checking consistency with the other records:
+- Record 1 (register entry, January) lists 11 Fern Row, which matches.
+- Record 2 (renewal form, February) lists 27 Canal St. This is consistent only if the form was prefilled and the original application listed 27 Canal St.
+- Record 4 (renewal form, March) lists 27 Canal St. This is also consistent with a prefilled form showing the original application address, 27 Canal St.
+
+So a consistent situation exists: the applicant lived at 11 Fern Row throughout, the original application listed 27 Canal St, and both renewals were prefilled. In every consistent situation the March residence is 11 Fern Row, which is inside the area.
+
+Rule R would select 27 Canal St, the most recent register entry or renewal form. But R is an agency rule about which address to select, not a rule about where the applicant actually lived. It does not change the facts, and the question asks where the applicant lived.
+
+The answer is therefore NO: the applicant did not live outside the area in March. There are no two consistent situations with opposite answers.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: NO

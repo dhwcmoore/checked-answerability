@@ -1,0 +1,33 @@
+{
+  "model": "claude-sonnet-5-5",
+  "id": "msg_011ChbjTCkjrC89ZywPySuPm",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "The records show the applicant at 12 Elm St in January (record 1) and in March (record 2). Register entries reliably list the residence in the month of the entry.\n\nThe applicant's residence changes at most once in the window. If February were at a different address, the applicant would have left Elm St after January and returned by March. Ending up at a different address in February and then back at Elm St would require at least two changes, which the assumption forbids. A single change cannot take the applicant away from Elm St and back again.\n\nSo February must also be 12 Elm St, which is inside the benefit area. The applicant did not live outside the area in February.\n\nSUPPORTING RECORDS: 1, 2\nFINAL ANSWER: NO"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 955,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 221,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

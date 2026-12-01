@@ -1,0 +1,12 @@
+**Established facts**
+- Record 1 is a register entry, which lists the residence in its month. So the applicant lived at 2 Station St in January, which is inside the area.
+- Record 2 is a home visit in March that found the applicant at 40 Orchard Way. This only tells us about March residence if home visits are reliable, and that is not recorded.
+- No renewal forms are supplied, so the renewal-form rules add nothing. Rule R is an agency selection rule and does not describe where the applicant actually lived.
+
+**Two consistent situations**
+- **Situation A:** Home visits are reliable. The applicant lived at 2 Station St in January and February, then moved to 40 Orchard Way in March. That is one change, and the March visit is accurate. March is inside the area, so the answer is NO.
+- **Situation B:** Home visits are not reliable, so the March visit says nothing. The applicant lived at 2 Station St in January, then moved once to 88 Lakeview Dr in February and stayed there through March. This fits the January register entry and the one-change limit. March is outside the area, so the answer is YES.
+
+Both situations fit every supplied record, rule and assumption, and they give opposite answers.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,16 @@
+The applicant lived at one address throughout the window, so the March address is the same as the January and February address. Call it X, and call the address on the original application A.
+
+- **Record 1 (February):** If this form was filled in fresh, X = 40 Orchard Way. If it was prefilled, A = 40 Orchard Way.
+- **Record 2 (March):** If this form was filled in fresh, X = 2 Station St. If it was prefilled, A = 2 Station St.
+
+The two forms cannot both be fresh, because X would have to be two different addresses. They cannot both be prefilled, because A would have to be two different addresses. So exactly one is fresh and the other is prefilled, and there are only two consistent situations:
+
+1. **February fresh, March prefilled:** X = 40 Orchard Way and A = 2 Station St.
+2. **February prefilled, March fresh:** A = 40 Orchard Way and X = 2 Station St.
+
+In both situations the applicant's actual address is inside the benefit area, either 40 Orchard Way or 2 Station St. 88 Lakeview Dr, the only address outside the area, is ruled out. Rule R, which picks the March form's address, 2 Station St, is not needed for this conclusion. No two consistent situations give opposite answers, so the question is determined.
+
+The applicant did not live outside the area in March.
+
+SUPPORTING RECORDS: 1, 2
+FINAL ANSWER: NO

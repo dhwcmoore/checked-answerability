@@ -1,0 +1,12 @@
+Whether the applicant lived outside the area in March cannot be settled from these records, because two situations fit everything supplied and give opposite answers.
+
+- Record 1, the January register entry, shows the applicant lived at 12 Elm St in January.
+- Record 2, the March renewal form, lists 4 Ridge Rd. If the form was filled in fresh, the applicant lived at Ridge Rd in March. If it was prefilled, it only repeats the address on the original application, which tells us nothing about March.
+
+**Situation A:** The renewal form was filled in fresh. The applicant lived at Elm St in January and moved to Ridge Rd, outside the area, by March. That is one change, so it fits the assumption. The answer is YES.
+
+**Situation B:** The renewal form was prefilled, and the original application listed Ridge Rd. The applicant had already moved to Elm St by January and stayed there through March. The move from Ridge Rd happened before the window, so no change falls inside it. This also fits every record and assumption, and no home visits are supplied to contradict it. The answer is NO.
+
+Agency rule R would select Ridge Rd, the address on the most recent record. It is only a selection rule for the agency, not a statement of where the applicant actually lived, so it does not resolve the question.
+
+FINAL ANSWER: UNDETERMINED

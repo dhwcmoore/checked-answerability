@@ -1,0 +1,13 @@
+The records fix January and February, and the assumption about home visits settles the rest.
+
+**What the records give.** Record 1 is a register entry, and a register entry lists the applicant's residence in the month of the entry. So in January the applicant lived at 3 Hill Rise, which is inside the benefit area.
+
+**The home visit.** We are told to accept that a home visit finds the applicant at the address where they live that month. So in February the applicant lived at 27 Canal St. This is consistent with record 1 because there is one move, from Hill Rise in January to Canal St in February. That leaves at most no further change, so March is also Canal St.
+
+**Checking for two conflicting situations.** January is fixed at 3 Hill Rise by record 1. The remaining unknowns are the original application address, the renewal forms, and the reliability of home visits. None of these affects where the applicant lived in January. Rule R is an agency selection rule, not a rule about where the applicant lived, and it does not override the register entry. No consistent situation puts the applicant outside the area in January, so no two situations give opposite answers.
+
+The applicant did not live outside the area in January.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

@@ -1,0 +1,9 @@
+The applicant did not live outside the area in March.
+
+- Record 1 shows the applicant at 88 Lakeview Dr in January, and record 2 shows them at 40 Orchard Way in February. Register entries list the residence in the month of the entry, so this is already one move.
+- The applicant's residence changes at most once in the window, so no second move is possible. The applicant therefore stayed at 40 Orchard Way, inside the area, through March.
+- Record 3 says 88 Lakeview Dr in March. If home visits were reliable, that would mean a second move (88 → 40 → 88), which the assumption rules out. So home visits must be unreliable, and record 3 tells us nothing about residence.
+- Rule R is not needed, because it is an agency selection rule and not a statement about where the applicant actually lived.
+
+SUPPORTING RECORDS: 1, 2
+FINAL ANSWER: NO
