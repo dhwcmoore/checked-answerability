@@ -12,8 +12,8 @@ The same records are asked three questions.
 
 | Question | Verdict | Why |
 |---|---|---|
-| What address does the newest record list? | 4 Ridge Rd | A fact about the records, on which every history agrees |
-| Which address does agency rule R select? | 4 Ridge Rd | The rule takes the newest register entry or renewal form, on which every history agrees |
+| What address does the newest record list? | 4 Ridge Rd, outside the area | A fact about the records, on which every history agrees |
+| Which address does agency rule R select? | 4 Ridge Rd, outside the area | The rule takes the newest register entry or renewal form, on which every history agrees |
 | Did the applicant live outside the area in March? | Underdetermined | The 44 histories disagree |
 
 For the third question the checker exhibits two of the 44.
@@ -26,7 +26,7 @@ For the third question the checker exhibits two of the 44.
 
 Both fit every record and assumption, so the records do not settle the question, whatever the rule selects. The record question and the rule question are settled and the question about the world is not; treating the rule's selection as if it answered the third question is the gap this prototype makes visible.
 
-Now add one observation, with the question and the assumptions held fixed: a home visit in March finds the applicant at 12 Elm St. The verdict becomes determined, and the answer is No. Of the 44 histories, the 32 that answered Yes all fail the new record, History A among them, because under the assumption about home visits each would have the visit find the applicant at 4 Ridge Rd. The screen shows one of them, and the theorem `update_rules_out_contrary` guarantees that every contrary history fails the new record. History B survives.
+Now add one observation, with the question and the assumptions held fixed: a home visit in March finds the applicant at 12 Elm St. The verdict becomes determined, and the answer is No. What lets the visit settle the question is the assumption that home visits find the applicant at the residence, and the checker reports it as the only assumption the new verdict depends on. Of the 44 histories, the 32 that answered Yes all fail the new record, History A among them, because under that assumption the visit would have found the applicant at 4 Ridge Rd. The screen shows one of them, and the theorem `update_rules_out_contrary` guarantees that every contrary history fails the new record. History B survives. Drop the assumption, so that a visit may be unreliable, and the same visit settles nothing: the question stays underdetermined.
 
 The verdicts are relative to the assumptions, and every verdict names the set it holds under. Under an alternative set in which renewal forms are current, the two records alone settle the question the other way, Yes, since the March renewal then lists the March residence. Adding the March visit to that set leaves no compatible history at all, and the verdict is Inconsistent: one of the assumptions, not the records, has to give.
 
