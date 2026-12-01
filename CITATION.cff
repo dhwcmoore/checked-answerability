@@ -3,6 +3,7 @@ message: "If you use this software, please cite it as below."
 type: software
 title: "Checked answerability: a prototype for showing whether evidence settles a question"
 version: 0.1.0
+license: Apache-2.0
 date-released: 2026-12-01
 authors:
   - family-names: Moore

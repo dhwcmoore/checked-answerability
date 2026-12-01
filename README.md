@@ -106,8 +106,8 @@ The current suite runs 1,150 checks. It checks 41 recorded expectations and the 
 
 The case set is six hand-written cases, not the few dozen the scope calls for; a generator that varies records, addresses and observation months over the same model is the next step, and the expectations format is ready for it. The language-model hook is a scripted proposal and a keyword matcher; the interface in `interpret.ml` is where a real proposal would plug in, and the evaluation should score its mismatches against an annotated question set rather than trust it. The harness for the model comparison is built, but no model has been run through it yet, and the plain-language fidelity measurements are designed in the outline but not implemented. Dependence is computed by removing one assumption or record at a time, so the screen can miss a verdict that depends on two assumptions jointly. The digest should move to SHA-256, and the sources should move to `From Stdlib` when the toolchain moves to Rocq 9.
 
-## Author and copyright
+## Author, copyright and licence
 
 Duston Moore, VeriBound, Edmonton, Alberta. ORCID [0009-0008-1103-9652](https://orcid.org/0009-0008-1103-9652).
 
-Copyright © 2026 Duston Moore. Citation details are in `CITATION.cff`.
+Copyright © 2026 Duston Moore. Licensed under the Apache License, Version 2.0; see `LICENSE` and `NOTICE`. Licences of third-party dependencies are listed in `THIRD_PARTY_NOTICES.md`. Citation details are in `CITATION.cff`.
