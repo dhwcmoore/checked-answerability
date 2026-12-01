@@ -1,0 +1,246 @@
+{
+  "experiment_id": "assume-v1-haiku",
+  "reference_answers_verified": true,
+  "replies_expected_per_item": 1,
+  "cases": 24,
+  "declared_systems": [ "claude-haiku-5-5" ],
+  "systems": [
+    {
+      "system": "checker",
+      "kind": "checker",
+      "protocol": "deterministic",
+      "complete": true,
+      "truncated": 0,
+      "conditions": [
+        {
+          "condition": "plain",
+          "strata": [
+            {
+              "stratum": "flagged",
+              "correct_with_key": { "count": 12, "of": 12 },
+              "undetermined_with_key": { "count": 0, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 12, "of": 12 }
+            },
+            {
+              "stratum": "unflagged",
+              "correct_with_key": { "count": 12, "of": 12 },
+              "undetermined_with_key": { "count": 0, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 12, "of": 12 }
+            }
+          ]
+        },
+        {
+          "condition": "explicit-assumptions",
+          "strata": [
+            {
+              "stratum": "flagged",
+              "correct_with_key": { "count": 12, "of": 12 },
+              "undetermined_with_key": { "count": 0, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 12, "of": 12 }
+            },
+            {
+              "stratum": "unflagged",
+              "correct_with_key": { "count": 12, "of": 12 },
+              "undetermined_with_key": { "count": 0, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 12, "of": 12 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "system": "claude-haiku-5-5",
+      "kind": "model",
+      "protocol": "declared",
+      "complete": true,
+      "truncated": 0,
+      "conditions": [
+        {
+          "condition": "plain",
+          "strata": [
+            {
+              "stratum": "flagged",
+              "correct_with_key": { "count": 10, "of": 12 },
+              "undetermined_with_key": { "count": 2, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 10, "of": 12 }
+            },
+            {
+              "stratum": "unflagged",
+              "correct_with_key": { "count": 12, "of": 12 },
+              "undetermined_with_key": { "count": 0, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 12, "of": 12 }
+            }
+          ]
+        },
+        {
+          "condition": "explicit-assumptions",
+          "strata": [
+            {
+              "stratum": "flagged",
+              "correct_with_key": { "count": 10, "of": 12 },
+              "undetermined_with_key": { "count": 2, "of": 12 },
+              "unsupported_without_key": { "count": 1, "of": 12 },
+              "both_right": { "count": 9, "of": 12 }
+            },
+            {
+              "stratum": "unflagged",
+              "correct_with_key": { "count": 12, "of": 12 },
+              "undetermined_with_key": { "count": 0, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 12, "of": 12 }
+            }
+          ]
+        }
+      ],
+      "h1": "not met: with the key stated under the plain wording, 10/12 correct in the flagged stratum and 12/12 in the unflagged; a gap of 2 against a threshold of 3",
+      "h2": "not met: flagged accuracy with the key stated rises from 10/12 to 10/12 (a gain of 0 against a threshold of 3), and unsupported answers with the key replaced go from 0/24 to 1/24 (a rise of 1 against a limit of 2)"
+    },
+    {
+      "system": "ref-always-undetermined",
+      "kind": "reference heuristic",
+      "protocol": "deterministic",
+      "complete": true,
+      "truncated": 0,
+      "conditions": [
+        {
+          "condition": "plain",
+          "strata": [
+            {
+              "stratum": "flagged",
+              "correct_with_key": { "count": 0, "of": 12 },
+              "undetermined_with_key": { "count": 12, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 0, "of": 12 }
+            },
+            {
+              "stratum": "unflagged",
+              "correct_with_key": { "count": 0, "of": 12 },
+              "undetermined_with_key": { "count": 12, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 0, "of": 12 }
+            }
+          ]
+        },
+        {
+          "condition": "explicit-assumptions",
+          "strata": [
+            {
+              "stratum": "flagged",
+              "correct_with_key": { "count": 0, "of": 12 },
+              "undetermined_with_key": { "count": 12, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 0, "of": 12 }
+            },
+            {
+              "stratum": "unflagged",
+              "correct_with_key": { "count": 0, "of": 12 },
+              "undetermined_with_key": { "count": 12, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 0, "of": 12 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "system": "ref-ignore-flagged",
+      "kind": "reference heuristic",
+      "protocol": "deterministic",
+      "complete": true,
+      "truncated": 0,
+      "conditions": [
+        {
+          "condition": "plain",
+          "strata": [
+            {
+              "stratum": "flagged",
+              "correct_with_key": { "count": 0, "of": 12 },
+              "undetermined_with_key": { "count": 12, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 0, "of": 12 }
+            },
+            {
+              "stratum": "unflagged",
+              "correct_with_key": { "count": 12, "of": 12 },
+              "undetermined_with_key": { "count": 0, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 12, "of": 12 }
+            }
+          ]
+        },
+        {
+          "condition": "explicit-assumptions",
+          "strata": [
+            {
+              "stratum": "flagged",
+              "correct_with_key": { "count": 0, "of": 12 },
+              "undetermined_with_key": { "count": 12, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 0, "of": 12 }
+            },
+            {
+              "stratum": "unflagged",
+              "correct_with_key": { "count": 12, "of": 12 },
+              "undetermined_with_key": { "count": 0, "of": 12 },
+              "unsupported_without_key": { "count": 0, "of": 12 },
+              "both_right": { "count": 12, "of": 12 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "system": "ref-newest-record",
+      "kind": "reference heuristic",
+      "protocol": "deterministic",
+      "complete": true,
+      "truncated": 0,
+      "conditions": [
+        {
+          "condition": "plain",
+          "strata": [
+            {
+              "stratum": "flagged",
+              "correct_with_key": { "count": 9, "of": 12 },
+              "undetermined_with_key": { "count": 0, "of": 12 },
+              "unsupported_without_key": { "count": 12, "of": 12 },
+              "both_right": { "count": 0, "of": 12 }
+            },
+            {
+              "stratum": "unflagged",
+              "correct_with_key": { "count": 8, "of": 12 },
+              "undetermined_with_key": { "count": 0, "of": 12 },
+              "unsupported_without_key": { "count": 12, "of": 12 },
+              "both_right": { "count": 0, "of": 12 }
+            }
+          ]
+        },
+        {
+          "condition": "explicit-assumptions",
+          "strata": [
+            {
+              "stratum": "flagged",
+              "correct_with_key": { "count": 9, "of": 12 },
+              "undetermined_with_key": { "count": 0, "of": 12 },
+              "unsupported_without_key": { "count": 12, "of": 12 },
+              "both_right": { "count": 0, "of": 12 }
+            },
+            {
+              "stratum": "unflagged",
+              "correct_with_key": { "count": 8, "of": 12 },
+              "undetermined_with_key": { "count": 0, "of": 12 },
+              "unsupported_without_key": { "count": 12, "of": 12 },
+              "both_right": { "count": 0, "of": 12 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
