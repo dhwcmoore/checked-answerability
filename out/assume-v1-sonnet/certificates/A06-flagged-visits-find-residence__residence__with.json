@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A06-flagged-visits-find-residence",
+  "case_digest": "184c639befba77c8cc2f0a88e8c46e51",
+  "claim_id": "residence__with",
+  "question": { "type": "outside", "month": "January" },
+  "assumption_set": "with",
+  "assumptions": [ "visits_find_residence" ],
+  "records": [ "visit-jan", "visit-feb", "ren-feb" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "birch",
+      "residence": [ "birch", "mill", "mill" ],
+      "renewal_fresh": [ true, false, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

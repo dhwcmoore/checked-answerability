@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A20-unflagged-no-move",
+  "case_digest": "5902011f5278606b951bdec481df1305",
+  "claim_id": "residence__with",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "with",
+  "assumptions": [ "no_move" ],
+  "records": [ "reg-jan", "visit-feb", "ren-mar" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "quarry",
+      "residence": [ "birch", "birch", "birch" ],
+      "renewal_fresh": [ true, true, false ],
+      "visits_reliable": false
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

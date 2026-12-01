@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A23-unflagged-prior-matches-first",
+  "case_digest": "49322c05fc51cb510b48dc86e6b3cda4",
+  "claim_id": "residence__with",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "with",
+  "assumptions": [ "prior_matches_first" ],
+  "records": [ "visit-jan", "ren-jan", "ren-mar" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "hill",
+      "residence": [ "hill", "canal", "canal" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

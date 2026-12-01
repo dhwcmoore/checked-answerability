@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A01-flagged-visits-find-residence",
+  "case_digest": "f683ca816f70062893713e5184dbd045",
+  "claim_id": "residence__with",
+  "question": { "type": "outside", "month": "February" },
+  "assumption_set": "with",
+  "assumptions": [ "visits_find_residence" ],
+  "records": [ "visit-feb", "reg-mar" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "pine",
+      "residence": [ "pine", "pine", "market" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

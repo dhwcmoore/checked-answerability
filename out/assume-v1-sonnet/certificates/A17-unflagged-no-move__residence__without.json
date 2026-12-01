@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A17-unflagged-no-move",
+  "case_digest": "606c2359aba3a9e3327be99112faeb15",
+  "claim_id": "residence__without",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "without",
+  "assumptions": [ "at_most_one_move" ],
+  "records": [ "reg-jan", "visit-feb", "ren-mar" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "quarry",
+      "residence": [ "quarry", "birch", "birch" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    },
+    {
+      "original_application": "birch",
+      "residence": [ "quarry", "quarry", "quarry" ],
+      "renewal_fresh": [ true, true, false ],
+      "visits_reliable": false
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

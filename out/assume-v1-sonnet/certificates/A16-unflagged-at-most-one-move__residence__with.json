@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A16-unflagged-at-most-one-move",
+  "case_digest": "966c3bf643c6d004f017570f35d690e0",
+  "claim_id": "residence__with",
+  "question": { "type": "outside", "month": "February" },
+  "assumption_set": "with",
+  "assumptions": [ "at_most_one_move" ],
+  "records": [ "reg-jan", "visit-feb", "reg-mar" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "hill",
+      "residence": [ "hill", "fern", "fern" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

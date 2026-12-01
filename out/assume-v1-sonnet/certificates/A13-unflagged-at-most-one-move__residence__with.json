@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A13-unflagged-at-most-one-move",
+  "case_digest": "594a45a065edc1bafa447046e2921b69",
+  "claim_id": "residence__with",
+  "question": { "type": "outside", "month": "January" },
+  "assumption_set": "with",
+  "assumptions": [ "at_most_one_move" ],
+  "records": [ "ren-jan", "reg-feb", "reg-mar" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "market",
+      "residence": [ "cedar", "cedar", "market" ],
+      "renewal_fresh": [ false, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

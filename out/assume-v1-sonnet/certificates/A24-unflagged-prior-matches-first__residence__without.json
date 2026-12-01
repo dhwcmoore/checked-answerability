@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A24-unflagged-prior-matches-first",
+  "case_digest": "bc199682ac37c3666bca2060739404c3",
+  "claim_id": "residence__without",
+  "question": { "type": "outside", "month": "January" },
+  "assumption_set": "without",
+  "assumptions": [ "no_move" ],
+  "records": [ "visit-jan", "ren-jan" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "station",
+      "residence": [ "station", "station", "station" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    },
+    {
+      "original_application": "station",
+      "residence": [ "lakeview", "lakeview", "lakeview" ],
+      "renewal_fresh": [ false, true, true ],
+      "visits_reliable": false
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

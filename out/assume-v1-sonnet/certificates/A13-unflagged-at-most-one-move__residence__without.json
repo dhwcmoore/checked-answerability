@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A13-unflagged-at-most-one-move",
+  "case_digest": "594a45a065edc1bafa447046e2921b69",
+  "claim_id": "residence__without",
+  "question": { "type": "outside", "month": "January" },
+  "assumption_set": "without",
+  "assumptions": [ "moved_in_window" ],
+  "records": [ "ren-jan", "reg-feb", "reg-mar" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "market",
+      "residence": [ "market", "cedar", "market" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    },
+    {
+      "original_application": "market",
+      "residence": [ "cedar", "cedar", "market" ],
+      "renewal_fresh": [ false, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}
