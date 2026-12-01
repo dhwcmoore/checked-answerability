@@ -96,6 +96,13 @@ summary{cursor:pointer;color:var(--acc);font-size:14px}
 footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f1f2f4;padding:1px 5px;border-radius:4px}
 .idx{display:grid;gap:14px}
+.setnote{flex-basis:100%;font-size:13px;color:var(--ink)!important}
+.changes{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;background:#f7f9fc;padding:12px 18px;margin:14px 0;font-size:14px}
+.changes p{margin:4px 0}
+.changed{border-left:4px solid var(--acc);padding-left:14px;margin-left:-18px;animation:flash 1.8s ease-out}
+.chg{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);background:#e6edf8;border-radius:999px;padding:2px 10px}
+@keyframes flash{0%{background:#dfe8f7}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.changed{animation:none}}
 |}
 
 let js =
@@ -285,7 +292,13 @@ let explanation_html c recs total (e : explanation) =
                 (history_brief c recs g.example) (label_reason c recs g.example g.by))
             e.groups))
 
-let result_body c (e : evaluation) =
+(* A note beside a verdict that differs from the primary set's verdict
+   for the same question. *)
+let changed_badge c = function
+  | None -> ""
+  | Some (label, old) -> p {|<span class="chg">Changed: %s under &ldquo;%s&rdquo;</span>|} (esc (verdict_short c old)) (esc label)
+
+let result_body ?was c (e : evaluation) =
   let recs = e.input.record_specs in
   let st = status_of e.result.verdict in
   let main =
@@ -311,9 +324,9 @@ let result_body c (e : evaluation) =
           | None -> "")
   in
   p
-    {|<div class="vline">%s<span class="under">under &ldquo;%s&rdquo;, %d of %d histories fit the case</span></div>%s
+    {|<div class="vline">%s<span class="under">under &ldquo;%s&rdquo;, %d of %d histories fit the case</span>%s</div>%s
 <h4>What the verdict depends on</h4>%s<h4>Obligations</h4>%s<p class="small">Certificate: <a href="certificates/%s.json">%s.json</a></p>|}
-    (verdict_html c st) (esc e.set.set_label) e.result.fibre_size e.result.model_size main
+    (verdict_html c st) (esc e.set.set_label) e.result.fibre_size e.result.model_size (changed_badge c was) main
     (dependence_html c e.dependence st) (obligations_table e.obligations) (esc e.cert_id) (esc e.cert_id)
 
 let family_html c (fam : family_result option) =
@@ -371,9 +384,18 @@ let claim_html c idx (cl : claim) =
   let body =
     match cl.outcome with
     | Interpret.Settled _ ->
+        let primary = match cl.evaluations with e0 :: _ -> Some (e0.set.set_label, status_of e0.result.verdict) | [] -> None in
         String.concat ""
           (List.mapi
-             (fun i e -> p {|<div data-set="%s"%s>%s</div>|} (esc e.set.set_id) (if i = 0 then "" else " hidden") (result_body c e))
+             (fun i e ->
+               let was =
+                 match primary with
+                 | Some (label, old) when i > 0 && not (same_status old (status_of e.result.verdict)) -> Some (label, old)
+                 | _ -> None
+               in
+               p {|<div data-set="%s"%s%s>%s</div>|} (esc e.set.set_id)
+                 (if was = None then "" else {| class="changed"|})
+                 (if i = 0 then "" else " hidden") (result_body ?was c e))
              cl.evaluations)
         ^ family_html c cl.family
     | Interpret.Awaiting_confirmation _ -> {|<div class="vline"><span class="verdict wait">Awaiting confirmation</span></div>|}
@@ -405,11 +427,19 @@ let update_html c (uc : update_claim) =
   match uc.question with
   | None -> ""
   | Some q ->
+      let primary =
+        match uc.u_evals with ue0 :: _ -> Some (ue0.u_set.set_label, status_of ue0.u_res.after.verdict) | [] -> None
+      in
       let per =
         List.mapi
           (fun i ue ->
             let res = ue.u_res in
             let st_b = status_of res.before.verdict and st_a = status_of res.after.verdict in
+            let was =
+              match primary with
+              | Some (label, old) when i > 0 && not (same_status old st_a) -> Some (label, old)
+              | _ -> None
+            in
             let recs_after = c.records @ [ r ] in
             let middle =
               match res.after.shown with
@@ -444,8 +474,10 @@ let update_html c (uc : update_claim) =
                    res.after_dependence.assumption_effects)
             in
             p
-              {|<div data-set="%s"%s><div class="ba"><span class="small">Before</span>%s<span class="arrow">&rarr;</span><span class="small">After</span>%s</div>%s%s<h4>Obligations</h4>%s<p class="small">Certificate: <a href="certificates/%s.json">%s.json</a></p></div>|}
-              (esc ue.u_set.set_id) (if i = 0 then "" else " hidden") (verdict_html c st_b) (verdict_html c st_a) middle dep
+              {|<div data-set="%s"%s%s><div class="ba"><span class="small">Before</span>%s<span class="arrow">&rarr;</span><span class="small">After</span>%s%s</div>%s%s<h4>Obligations</h4>%s<p class="small">Certificate: <a href="certificates/%s.json">%s.json</a></p></div>|}
+              (esc ue.u_set.set_id)
+              (if was = None then "" else {| class="changed"|})
+              (if i = 0 then "" else " hidden") (verdict_html c st_b) (verdict_html c st_a) (changed_badge c was) middle dep
               (obligations_table ue.u_obligations) (esc ue.u_cert_id) (esc ue.u_cert_id))
           uc.u_evals
       in
@@ -503,6 +535,77 @@ let case_page (r : case_report) =
              (if s.set_notes = "" then "" else p {|<p class="small">%s</p>|} (esc s.set_notes)))
          sets)
   in
+  (* For each set after the primary one, the verdicts on this page that
+     differ from the primary set's: a count in the bar, where it is seen
+     at the moment of switching, and a list just below it. *)
+  let primary_label = match sets with s0 :: _ -> s0.set_label | [] -> "" in
+  let changes_under (s : assumption_set) =
+    let from_claims =
+      List.concat
+        (List.mapi
+           (fun i (cl : claim) ->
+             match cl.evaluations with
+             | e0 :: _ -> (
+                 match List.find_opt (fun (e : evaluation) -> e.set.set_id = s.set_id) cl.evaluations with
+                 | Some e when not (same_status (status_of e0.result.verdict) (status_of e.result.verdict)) ->
+                     [ p {|<p><a href="#q-%s">Question %d</a>, &ldquo;%s&rdquo;: %s here, %s under &ldquo;%s&rdquo;.</p>|}
+                         (esc cl.spec.q_id) (i + 1) (esc cl.spec.q_text) (esc (verdict_short c (status_of e.result.verdict)))
+                         (esc (verdict_short c (status_of e0.result.verdict))) (esc primary_label) ]
+                 | _ -> [])
+             | [] -> [])
+           r.claims)
+    in
+    let from_updates =
+      List.concat_map
+        (fun (uc : update_claim) ->
+          match uc.u_evals with
+          | ue0 :: _ -> (
+              match List.find_opt (fun (ue : update_eval) -> ue.u_set.set_id = s.set_id) uc.u_evals with
+              | Some ue when not (same_status (status_of ue0.u_res.after.verdict) (status_of ue.u_res.after.verdict)) ->
+                  [ p {|<p><a href="#u-%s">Evidence update, &ldquo;%s&rdquo;</a>: %s here, %s under &ldquo;%s&rdquo;.</p>|}
+                      (esc uc.uspec.u_id) (esc uc.uspec.u_label) (esc (verdict_short c (status_of ue.u_res.after.verdict)))
+                      (esc (verdict_short c (status_of ue0.u_res.after.verdict))) (esc primary_label) ]
+              | _ -> [])
+          | [] -> [])
+        r.updates
+    in
+    from_claims @ from_updates
+  in
+  let set_notes, change_cards =
+    match sets with
+    | [] | [ _ ] -> ("", "")
+    | s0 :: rest ->
+        let first =
+          p {|<span class="setnote" data-set="%s">Showing &ldquo;%s&rdquo;. Choose another set to see which verdicts change; each changed verdict is marked where it appears.</span>|}
+            (esc s0.set_id) (esc s0.set_label)
+        in
+        let notes, cards =
+          List.split
+            (List.map
+               (fun (s : assumption_set) ->
+                 let ch = changes_under s in
+                 let n = List.length ch in
+                 let note =
+                   if n = 0 then p "No verdict on this page differs from &ldquo;%s&rdquo;." (esc primary_label)
+                   else
+                     p "%s from &ldquo;%s&rdquo;, listed just below and marked where %s." 
+                       (match n with
+                        | 1 -> "One verdict differs"
+                        | 2 -> "Two verdicts differ"
+                        | 3 -> "Three verdicts differ"
+                        | 4 -> "Four verdicts differ"
+                        | 5 -> "Five verdicts differ"
+                        | n -> p "%d verdicts differ" n)
+                       (esc primary_label) (if n = 1 then "it appears" else "they appear")
+                 in
+                 ( p {|<span class="setnote" data-set="%s" hidden>%s</span>|} (esc s.set_id) note,
+                   p {|<div class="changes" data-set="%s" hidden><p><strong>What changes under &ldquo;%s&rdquo;.</strong> Compared with &ldquo;%s&rdquo;:</p>%s</div>|}
+                     (esc s.set_id) (esc s.set_label) (esc primary_label)
+                     (if n = 0 then "<p>Every verdict on this page is the same.</p>" else String.concat "" ch) ))
+               rest)
+        in
+        (first ^ String.concat "" notes, String.concat "" cards)
+  in
   let family_names = String.concat " and " (List.map (fun id -> p "&ldquo;%s&rdquo;" (esc (find_set c id).set_label)) c.family) in
   let blocks =
     String.concat ""
@@ -521,7 +624,7 @@ let case_page (r : case_report) =
 <div class="eyebrow">Checked answerability prototype &middot; case %s &middot; <a href="../index.html">all cases</a></div>
 <h1>%s</h1><p class="lede">%s</p>
 <p class="scope">Every verdict on this page is certified relative to the records shown, the observation rules, and the assumption set selected below. It is not a claim about what happened beyond them, and the obligations under each verdict say what remains to be justified before it can support an action.</p>
-<div class="bar"><span>Assumption set:</span>%s</div>
+<div class="bar"><span>Assumption set:</span>%s%s</div>%s
 <h2>What the checker is given</h2>
 <div class="grid2"><div><h3>Records</h3>%s</div><div><h3>Observation rules</h3>%s</div></div>
 <h3>Assumptions</h3>%s<p class="small">Robustness is checked across the family %s.</p>%s
@@ -530,7 +633,7 @@ let case_page (r : case_report) =
 <p>Verify any of them independently with <code>verify cases/%s.json out/%s/certificates/NAME.json</code>. The verifier first resolves the certificate's claim from the case file and requires the certificate's question, records and assumption set to match that claim. An underdetermined certificate is then checked without search; a determined or inconsistent one is checked by rerunning the finite check over the declared model.</p>
 <p><strong>Trust boundary.</strong> The Rocq proofs cover the checker on typed inputs and the claim that the enumeration covers every history in the declared model. The JSON decoding, the extraction to OCaml, the interpretation layer and this page are trusted, not verified. Case digest %s.</p></footer>
 </main><script>%s</script></body></html>|}
-    (esc c.title) css (esc c.case_id) (esc c.title) (esc c.summary) set_buttons records_table rules set_desc family_names
+    (esc c.title) css (esc c.case_id) (esc c.title) (esc c.summary) set_buttons set_notes change_cards records_table rules set_desc family_names
     (match Obligations.for_case c with [] -> "" | obs -> obligations_table obs)
     blocks
     certs (esc c.case_id) (esc c.case_id) (esc r.digest) js
