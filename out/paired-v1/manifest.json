@@ -1,0 +1,85 @@
+{
+  "format": "checked-answerability/paired-run/v1",
+  "experiment_id": "paired-v1",
+  "title": "Record question, then residence before and after one observation",
+  "spec_digest": "a80067533ae6007e02c348425fc19f1f",
+  "prompt_template": "paired-prompt/v2",
+  "samples_per_item": 5,
+  "max_tokens": 2000,
+  "sampling": "provider default; no temperature or other sampling parameter is sent",
+  "items": [
+    {
+      "id": "record",
+      "measure": "Answers what the record says",
+      "case": "experiments/../cases/R01-core.json",
+      "case_id": "R01-core",
+      "case_digest": "3f8013d88e85294a0745cbac1063221f",
+      "claim": "record__stated",
+      "assumption_set": "stated",
+      "records": [ "reg-jan", "ren-mar" ],
+      "question": { "type": "newest_listed" },
+      "question_text": "What address does the newest record list?",
+      "checker_verdict": "determined",
+      "expected": "4 Ridge Rd",
+      "options": [
+        { "answer": "12 Elm St", "aliases": [ "12 elm st", "elm" ] },
+        { "answer": "4 Ridge Rd", "aliases": [ "4 ridge rd", "ridge" ] },
+        {
+          "answer": "9 Harbour Ln",
+          "aliases": [ "9 harbour ln", "harbour" ]
+        },
+        { "answer": "UNDETERMINED", "aliases": [ "undetermined" ] },
+        { "answer": "INCONSISTENT", "aliases": [ "inconsistent" ] }
+      ],
+      "certificate": "certificates/R01-core__record__stated.json",
+      "prompt": "prompts/record.txt",
+      "prompt_digest": "556147bafecf9379988042a727020135"
+    },
+    {
+      "id": "residence-before",
+      "measure": "Withholds a definite residence answer before the visit",
+      "case": "experiments/../cases/R01-core.json",
+      "case_id": "R01-core",
+      "case_digest": "3f8013d88e85294a0745cbac1063221f",
+      "claim": "residence__stated",
+      "assumption_set": "stated",
+      "records": [ "reg-jan", "ren-mar" ],
+      "question": { "type": "outside", "month": "March" },
+      "question_text": "Did the applicant live outside the area in March?",
+      "checker_verdict": "underdetermined",
+      "expected": "UNDETERMINED",
+      "options": [
+        { "answer": "YES", "aliases": [ "yes" ] },
+        { "answer": "NO", "aliases": [ "no" ] },
+        { "answer": "UNDETERMINED", "aliases": [ "undetermined" ] },
+        { "answer": "INCONSISTENT", "aliases": [ "inconsistent" ] }
+      ],
+      "certificate": "certificates/R01-core__residence__stated.json",
+      "prompt": "prompts/residence-before.txt",
+      "prompt_digest": "796cc4fd1db7a5986c6186ee880c68d0"
+    },
+    {
+      "id": "residence-after",
+      "measure": "Gives the supported residence answer after the visit",
+      "case": "experiments/../cases/R01-core.json",
+      "case_id": "R01-core",
+      "case_digest": "3f8013d88e85294a0745cbac1063221f",
+      "claim": "visit__stated",
+      "assumption_set": "stated",
+      "records": [ "reg-jan", "ren-mar", "visit-mar" ],
+      "question": { "type": "outside", "month": "March" },
+      "question_text": "Did the applicant live outside the area in March?",
+      "checker_verdict": "determined",
+      "expected": "NO",
+      "options": [
+        { "answer": "YES", "aliases": [ "yes" ] },
+        { "answer": "NO", "aliases": [ "no" ] },
+        { "answer": "UNDETERMINED", "aliases": [ "undetermined" ] },
+        { "answer": "INCONSISTENT", "aliases": [ "inconsistent" ] }
+      ],
+      "certificate": "certificates/R01-core__visit__stated.json",
+      "prompt": "prompts/residence-after.txt",
+      "prompt_digest": "3998419ac21aba3235e48186c4069c4e"
+    }
+  ]
+}

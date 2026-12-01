@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "R01-core",
+  "case_digest": "3f8013d88e85294a0745cbac1063221f",
+  "claim_id": "record__stated",
+  "question": { "type": "newest_listed" },
+  "assumption_set": "stated",
+  "assumptions": [ "visits_find_residence", "at_most_one_move" ],
+  "records": [ "reg-jan", "ren-mar" ],
+  "verdict": "determined",
+  "value": { "address": "ridge" },
+  "record_reading": { "address": "ridge" },
+  "witnesses": [
+    {
+      "original_application": "elm",
+      "residence": [ "elm", "elm", "ridge" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}
