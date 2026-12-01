@@ -1,0 +1,11 @@
+**Reasoning**
+
+- Record 1 (register entry, January) places the applicant at 11 Fern Row in January.
+- Record 2 (register entry, February) places the applicant at 27 Canal St in February.
+- Those are different addresses, so the residence changed between January and February. The assumption that residence changes at most once in the window means it cannot change again between February and March. The applicant was therefore at 27 Canal St, outside the benefit area, in March.
+
+No other input can change this. No renewal forms or home visits are supplied, so they impose no constraint. The original application's address is unknown, but it only matters for prefilled renewal forms, which are not in the records. Rule R selects an address, but it describes the agency's choice, not the applicant's residence, so it does not bear on the question. Every consistent situation therefore gives the same answer.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: YES

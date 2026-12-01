@@ -1,0 +1,12 @@
+The records don't settle where the applicant lived in March.
+
+- **Record 1** (register entry, February) places the applicant at 40 Orchard Way, inside the area, but only for February. It says nothing about March.
+- **Record 2** (home visit, March) found the applicant at 88 Lakeview Dr, outside the area. Under the rules, this counts as evidence of March residence only if home visits are reliable, and the records do not say whether they are. If they are reliable, March was outside the area. If they are not, the visit tells us nothing.
+- **Rule R** selects an address for agency purposes. It does not establish where the applicant actually lived, so it cannot settle the question.
+- No renewal forms are supplied, so no other record bears on March.
+
+The assumption that residence changes at most once is consistent with either outcome. Orchard Way in February followed by Lakeview Dr in March is one change, and Orchard Way in both months is no change. So March could be either inside or outside the area.
+
+UNDETERMINED
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,7 @@
+The applicant lived at 11 Fern Row in January, and the assumptions say the residence does not change during the window. So the applicant was at 11 Fern Row in March too, which is inside the benefit area. The answer is NO.
+
+The March renewal form (record 2) lists 27 Canal St, but it cannot reflect March's residence. A fresh form would have listed the March address, which would contradict the constant residence. So the form must have been prefilled, copying the original application's address, which is Canal St. That is consistent with the facts and does not change the conclusion. Agency Rule R would select record 2 as the most recent record, but the question asks where the applicant actually lived, not what the agency's rule selects.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

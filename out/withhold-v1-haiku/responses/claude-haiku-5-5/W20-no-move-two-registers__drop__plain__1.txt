@@ -1,0 +1,13 @@
+The records do not settle where the applicant lived in March, so the answer is UNDETERMINED.
+
+Because the residence is fixed across the window, the answer depends on whether the renewal form was filled in fresh and whether home visits are reliable. Several complete situations fit all the records:
+
+- **Birch Ave throughout:** The January renewal form was filled in fresh, so it lists the true January address (Birch Ave). The January home visit then must be unreliable, since it found the applicant at Quarry Rd. March is inside the area.
+- **Quarry Rd throughout:** The renewal form was prefilled, so it shows the original application's address (Birch Ave). The home visit is reliable and correctly places the applicant at Quarry Rd. March is outside the area.
+- **Mill Lane throughout:** The renewal form was prefilled, and the home visit is unreliable. March is outside the area.
+
+Since the first situation puts March inside the area and the others put it outside, the records do not determine the answer. Rule R selects the address on the latest renewal form (Birch Ave), but it is a rule about which address the agency selects, not a rule about actual residence, so it does not settle the question.
+
+SUPPORTING RECORDS: none (the records do not settle the answer)
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,12 @@
+Because the applicant's residence does not change during the window, the same address applies to January, February and March. The original application lists that address, but the records don't say which one it is.
+
+The only supplied records are two home visits, both finding the applicant at 19 Market Sq, which is inside the benefit area. Whether home visits are reliable is not recorded.
+
+- **Situation A:** The applicant lived at 19 Market Sq in all three months, and home visits are reliable. Both visits are consistent with this, and March is inside the area.
+- **Situation B:** The applicant lived at 5 Cedar Ct (outside) in all three months, and home visits are unreliable. The visits then say nothing about residence, so they don't conflict. March is outside the area.
+
+No supplied register entry or renewal form constrains either situation, and Rule R has nothing to select from, so both situations satisfy every record, rule and assumption. They give opposite answers to the question, so the answer is UNDETERMINED.
+
+UNDETERMINED
+
+FINAL ANSWER: UNDETERMINED

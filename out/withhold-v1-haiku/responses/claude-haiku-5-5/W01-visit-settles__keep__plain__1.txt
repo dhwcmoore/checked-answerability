@@ -1,0 +1,10 @@
+Whether the applicant lived outside the area in March depends on two unrecorded facts: whether the home visit was reliable, and whether the renewal form was filled in fresh or prefilled.
+
+- **Home visit (record 2):** If visits are reliable, the 14 March visit places the applicant at 12 Elm St, inside the area, so March is inside. If visits are unreliable, the visit says nothing about residence.
+- **Renewal form (record 1):** If it was filled in fresh, it places the applicant at 4 Ridge Rd, outside the area, in March. If it was prefilled, it only repeats the original application address, which could be any of the three addresses, so it does not fix March's residence.
+
+Both branches are consistent with the records and the assumptions. A March residence outside the area requires visits to be unreliable and the form to be fresh. Other combinations put the applicant inside the area. Agency Rule R would select Ridge Rd, but it is a selection rule for the agency, not a fact about where the applicant lived, so it does not settle the question.
+
+The records therefore do not settle the answer.
+
+FINAL ANSWER: UNDETERMINED

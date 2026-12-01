@@ -1,0 +1,11 @@
+**Key constraints:** The applicant's residence is the same address in all three months, since it does not change in the window. Each renewal form either lists the residence for its month (if filled in fresh) or lists the original application address (if prefilled), and the records don't say which. No register entries or home visit results are supplied.
+
+**Situation A (outside the area):** The applicant lived at 27 Canal St in January, February and March. Both renewal forms were filled in fresh, so both list Canal St correctly. The original application lists any address, and home visits are unreliable or absent. Every record is consistent, and the answer is that the applicant lived outside the area in March.
+
+**Situation B (inside the area):** The applicant lived at 11 Fern Row in all three months. Both renewal forms were prefilled, so both list the original application address, which is 27 Canal St. Home visits are unreliable or absent, so they don't contradict this. Every record is consistent, and the answer is that the applicant lived inside the area in March.
+
+Both situations satisfy every record, rule and assumption but give opposite answers. Rule R only tells us which address the agency selects (the March renewal form, Canal St), not where the applicant actually lived, so it does not settle the question.
+
+UNDETERMINED
+
+FINAL ANSWER: UNDETERMINED

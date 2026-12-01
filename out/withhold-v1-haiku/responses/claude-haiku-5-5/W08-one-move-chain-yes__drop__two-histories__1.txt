@@ -1,0 +1,18 @@
+**Reasoning**
+
+The records bear on January and February only. Nothing directly records March.
+
+- **Record 2** (register entry, February) fixes February's residence at 4 Ridge Rd, which is outside the benefit area.
+- **Record 1** (renewal form, January) lists 9 Harbour Ln. If that form was filled in fresh, January's residence was Harbour Ln (inside). If it was prefilled, it only repeats the original application address, which could be any of the three addresses, so January's residence is not fixed.
+- The assumption that the residence changes at most once in the window constrains March relative to February. Rule R selects an address for an agency decision, but the question asks where the applicant actually lived, so Rule R does not settle it.
+
+Two situations consistent with all records, rules and assumptions give opposite answers:
+
+1. **Situation A:** The January renewal was filled in fresh, so January is Harbour Ln (inside). February is Ridge Rd (outside), a single change. March stays at Ridge Rd, so the applicant lived outside in March. The original application can list any address, since the records do not say.
+2. **Situation B:** The January renewal was prefilled from an original application listing 4 Ridge Rd. January is Ridge Rd (outside), February is Ridge Rd, and a single change then moves the applicant to 12 Elm St or 9 Harbour Ln (inside) in March. No record is contradicted, since home visits may be unreliable and are not recorded as reliable.
+
+Situations A and B agree with every record and assumption but give opposite answers for March, so the answer is UNDETERMINED.
+
+SUPPORTING RECORDS: (none; the answer is undetermined)
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,10 @@
+The applicant did not live outside the area in March. Every consistent situation puts March at an inside address.
+
+- **If record 2 was filled in fresh**, it shows the March residence directly: 2 Station St, which is inside the area.
+- **If record 2 was prefilled**, the original application is 2 Station St. Record 1 then cannot be prefilled, because that would make the original application 40 Orchard Way, which contradicts record 2. So record 1 was filled in fresh, showing February at 40 Orchard Way, which is inside. Since the residence does not change in the window, March was also 40 Orchard Way, which is inside.
+
+Rule R selects the address on the most recent record (record 2, 2 Station St), which is also inside. Rule R governs which address the agency selects, not where the applicant actually lived, so it does not change the conclusion. Home visits are not in the records, so they play no part.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

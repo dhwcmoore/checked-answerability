@@ -1,0 +1,18 @@
+**Reasoning**
+
+The records give no direct evidence of the March address. There is no register entry and no March renewal form, and home visits are not supplied as records.
+
+- **Record 1 (January renewal, 4 Ridge Rd):** If filled in fresh, the applicant lived at Ridge Rd in January. If prefilled, the original application lists Ridge Rd.
+- **Record 2 (February renewal, 12 Elm St):** If filled in fresh, the applicant lived at Elm St in February. If prefilled, the original application lists Elm St.
+
+Two situations are consistent with all records, rules and assumptions:
+
+1. **Outside in March:** The January form was filled in fresh (January: Ridge Rd). The February form was prefilled, so the original application is Elm St. The applicant stays at Ridge Rd for February and March. There is no change in the window, which satisfies the at-most-one-change assumption.
+
+2. **Inside in March:** Both forms were filled in fresh. January is Ridge Rd and February is Elm St. The applicant stays at Elm St in March, which is inside the area. This uses one change, which is allowed.
+
+Situation 1 gives "outside" and situation 2 gives "inside", so the answer is undetermined. Rule R is an agency selection rule, not a fact about residence, so it does not settle the question either.
+
+SUPPORTING RECORDS: not applicable (answer is UNDETERMINED)
+
+FINAL ANSWER: UNDETERMINED

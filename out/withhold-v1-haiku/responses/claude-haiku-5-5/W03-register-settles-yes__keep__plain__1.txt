@@ -1,0 +1,7 @@
+The March register entry (record 2) lists 88 Lakeview Dr for March. A register entry lists the applicant's residence in the month of the entry, so this directly establishes the March residence. Lakeview Dr is outside the benefit area.
+
+This is consistent with the other inputs. The January entry (record 1) lists 2 Station St, inside the area, so the residence changed once, between January and March, which the assumption allows. The most recent register entry is record 2, so Rule R also selects Lakeview Dr. Nothing in the records or rules conflicts with this reading.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

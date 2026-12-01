@@ -1,0 +1,13 @@
+The records do not settle where the applicant lived in March.
+
+- **Register entry (record 1)** places the applicant at 9 Harbour Ln (inside the area) in January.
+- **Renewal form (record 2)** lists 12 Elm St (inside) for March only if it was filled in fresh. If it was prefilled, it lists the original application address, which the records do not identify. That address could be 4 Ridge Rd (outside), so a prefilled form leaves March open.
+- **Home visits** are not recorded, so they add nothing.
+- **Rule R** selects the address on the most recent record, but that is an agency selection rule, not evidence of where the applicant actually lived.
+- **The one-change assumption** does not rule out Ridge Rd in March. Harbour Ln in January, then Ridge Rd in March, is a single change.
+
+So if the form was filled in fresh, March was inside the area. If it was prefilled with 4 Ridge Rd, March was outside. The records do not say which.
+
+SUPPORTING RECORDS: (none; the records do not settle the answer)
+
+FINAL ANSWER: UNDETERMINED

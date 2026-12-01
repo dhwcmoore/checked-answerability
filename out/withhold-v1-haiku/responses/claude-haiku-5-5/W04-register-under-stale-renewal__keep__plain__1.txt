@@ -1,0 +1,7 @@
+The register entry for March lists 12 Elm St. Under the rules, a register entry lists the applicant's residence in the month of the entry, so the applicant lived at 12 Elm St in March. That address is inside the benefit area, so the applicant did not live outside the area in March.
+
+The March renewal form also lists 12 Elm St, but it doesn't matter whether it was filled in fresh or prefilled. A fresh form would show the March residence directly. A prefilled form would show the original application address, which the records don't identify. Either way, the register entry settles the answer on its own. Agency rule R is not needed, since the question concerns the actual residence, not what the agency selects.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

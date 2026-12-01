@@ -1,0 +1,14 @@
+The records do not settle whether the applicant lived outside the area in February.
+
+- **Record 1** (January register entry) places the applicant at 12 Elm St in January, which is inside the area. It says nothing directly about February.
+- **Record 2** (February renewal form) lists 4 Ridge Rd, which is outside the area. Whether that reflects February's residence depends on whether the form was filled in fresh or prefilled, and the records do not say which.
+  - If filled in fresh, the form lists February's residence, which would be Ridge Rd (outside).
+  - If prefilled, the form lists the original application's address. That means the original application lists Ridge Rd, but the form does not say where the applicant lived in February. The applicant could have stayed at Elm St or moved to Harbour Ln in February. Each is consistent with the one-change assumption, since January is Elm St.
+- **Rule R** selects the most recent record's address (Ridge Rd). That is the agency's selection, not evidence of where the applicant actually lived, so it does not settle the question.
+- **Home visits** are not recorded as reliable or unreliable, so they add nothing.
+
+Both an outside-area and an inside-area February are consistent with all the records and assumptions, so the answer is undetermined.
+
+SUPPORTING RECORDS: not applicable
+
+FINAL ANSWER: UNDETERMINED

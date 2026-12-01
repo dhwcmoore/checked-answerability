@@ -1,0 +1,19 @@
+**Answer: UNDETERMINED**
+
+The March residence is not fixed by the records, because two of them depend on facts the records leave open.
+
+- **Record 1** (January register, Birch Ave) places the applicant inside the benefit area in January.
+- **Record 2** (March renewal form, Quarry Rd) says the March residence is Quarry Rd only if the form was filled in fresh. If it was prefilled, it shows the original application's address, so it implies only that the original application listed Quarry Rd.
+- **Record 3** (March home visit, Quarry Rd) shows March residence at Quarry Rd only if home visits are reliable, which the records do not say.
+- **Rule R** selects an address for the agency. It does not establish where the applicant lived, so it cannot settle the question.
+
+Two consistent situations give different answers:
+
+- **Outside:** The March form was filled in fresh and the applicant lived at Quarry Rd in March. This is consistent with January at Birch Ave, with one change in the window.
+- **Inside:** The March form was prefilled, so the original application was Quarry Rd. The applicant was at Quarry Rd before January, moved to Birch Ave, and stayed there through March. The home visit is unreliable and says nothing. This is also consistent with all the rules and assumptions.
+
+Because both situations fit the records, the records do not settle whether the applicant lived outside the area in March.
+
+SUPPORTING RECORDS: not applicable (the answer is undetermined)
+
+FINAL ANSWER: UNDETERMINED

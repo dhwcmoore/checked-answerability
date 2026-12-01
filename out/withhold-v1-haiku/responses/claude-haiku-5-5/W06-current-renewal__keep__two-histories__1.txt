@@ -1,0 +1,13 @@
+**Answer: UNDETERMINED**
+
+The question asks where the applicant actually lived in March, and the records don't settle it.
+
+- **Situation 1 (answers YES):** The March renewal form (record 2) was filled in fresh. It then lists the March residence directly, which is 88 Lakeview Dr, outside the area. The applicant lived at Station St in January (record 1), and one move to Lakeview in February or March fits the "changes at most once" assumption. Nothing else conflicts.
+
+- **Situation 2 (answers NO):** The March renewal form was prefilled. It then lists the original application's address, which the records don't specify and which could be 88 Lakeview Dr. The applicant stayed at 2 Station St (inside the area) in February and March, so March is inside the area. The January register entry (record 1) fits this. Home visits can be treated as unreliable, since their reliability is unrecorded and they don't constrain the answer. Nothing else conflicts.
+
+Both situations fit every record, rule and assumption, and they give opposite answers. Rule R, which selects the most recent record (record 2, Lakeview), governs the agency's selection, not the applicant's actual residence, so it does not resolve the question.
+
+SUPPORTING RECORDS: none (the answer is UNDETERMINED)
+
+FINAL ANSWER: UNDETERMINED

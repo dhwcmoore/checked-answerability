@@ -1,0 +1,14 @@
+**Reasoning:**
+
+- **Record 1** (January register entry) places the applicant at 2 Station St, inside the area, in January. It says nothing about March.
+- **Record 2** (March home visit) finds the applicant at 40 Orchard Way, inside the area. This counts as evidence about March only if home visits are reliable, and the records do not say whether they are.
+- No renewal forms are supplied, so they impose no constraints. The original application's address is also unrecorded, so it is unconstrained.
+- Agency Rule R is about which address the agency selects, not where the applicant actually lived, so it does not settle the question.
+
+**Situation A (visits reliable):** Station St in January, then Orchard Way in March. The residence changes at most once (for example, Station St in January and February, then Orchard Way in March). The applicant lived inside the area in March. Answer: NO.
+
+**Situation B (visits unreliable):** Station St in January, Lakeview Dr in February and March. This has one change, is consistent with the January register entry, and the unreliable visit says nothing about March. The applicant lived outside the area in March. Answer: YES.
+
+Both situations satisfy every record, rule and assumption, and they give opposite answers. The answer is therefore UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

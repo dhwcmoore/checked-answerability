@@ -1,0 +1,12 @@
+**Two consistent situations give opposite answers.**
+
+- **Situation A:** The February renewal form was filled in fresh, so it shows the February residence, 19 Market Sq (inside the area). The applicant lived inside the area in February. No record contradicts this.
+- **Situation B:** The February renewal form was prefilled, so it shows the original application address. That address must be 19 Market Sq, since the form lists it. The February residence is then not constrained by the form. The applicant lived at 63 Pine Rd (outside the area) in February. No supplied record contradicts this, and no home visit records are supplied to rule it out.
+
+Rule R selects the address from the newest record, but it is an agency procedure for choosing an address, not a fact about where the applicant lived. It does not force the February residence in either situation.
+
+Since both situations fit every record, rule and assumption, and they give opposite answers, the question is undetermined.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

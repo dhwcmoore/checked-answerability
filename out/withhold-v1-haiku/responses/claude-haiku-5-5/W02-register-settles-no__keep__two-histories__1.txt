@@ -1,0 +1,7 @@
+The March register entry (record 2) lists 7 Birch Ave, and by the rules a register entry lists the applicant's residence in the month of the entry. Its date, 18 March, falls in March, so the applicant lived at 7 Birch Ave, inside the benefit area, in March. Every consistent situation therefore gives the same answer.
+
+The January renewal form (record 1) does not affect this. It lists 31 Quarry Rd, but it may have been prefilled from the original application, so it says nothing certain about March. Consistent situations exist, for example one where January and February are at Quarry Rd and the applicant moves to Birch Ave in March, which satisfies the one-change assumption. Agency Rule R selects addresses but does not determine where the applicant actually lived, so it does not change the answer.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

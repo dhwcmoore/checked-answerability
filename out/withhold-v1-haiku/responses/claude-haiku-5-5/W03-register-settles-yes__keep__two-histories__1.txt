@@ -1,0 +1,10 @@
+Each record is checked against the rules to see what it says about March.
+
+- **Record 2** is a register entry for March listing 88 Lakeview Dr. The rules say a register entry lists the applicant's residence in the month of the entry, so the applicant lived at 88 Lakeview Dr (outside the benefit area) in March. This holds in every consistent situation.
+- **Record 1** (January, 2 Station St) and the one-change assumption are consistent with this. February could be either Station St or Lakeview Dr, and either way there is at most one change in the window.
+- Renewal forms, home visits and Rule R are not needed. Rule R is an agency selection rule, not a statement of where the applicant lived, and no supplied renewal form or home visit bears on March.
+
+No consistent situation gives a different answer, so the answer is not UNDETERMINED.
+
+SUPPORTING RECORDS: 2
+FINAL ANSWER: YES

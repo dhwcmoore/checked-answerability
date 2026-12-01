@@ -1,0 +1,13 @@
+**Reasoning**
+
+The question turns on where the applicant lived in March, which can be Lakeview Dr (outside) or one of the two inside addresses.
+
+- **March = Lakeview (outside) is consistent.** The March renewal form lists Lakeview. If it was filled in fresh, it gives March's residence directly. Jan = Station and Mar = Lakeview is one change in the window, which the assumptions allow. The March home visit found the applicant at Orchard, so home visits must be unreliable in this situation. Nothing in the records rules that out.
+
+- **March = Orchard (inside) is also consistent.** Suppose the March renewal form was prefilled, so it lists the original application address, and the original application was for 40 Orchard Way. Jan = Station and Mar = Orchard is one change, allowed by the assumptions. The home visit found the applicant at Orchard, which fits if home visits are reliable. The register entry for January is also satisfied.
+
+Both situations fit every record, rule and assumption, and they give opposite answers. Rule R selects Lakeview, since record 3 is the latest in the list, but the question asks where the applicant lived, not what R selects. So the answer is UNDETERMINED.
+
+SUPPORTING RECORDS: not applicable (answer is UNDETERMINED)
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,20 @@
+**Reasoning**
+
+The applicant's residence is the same address in January, February and March, so the question reduces to one address for the whole window.
+
+- **Record 1** (January renewal, lists 7 Birch Ave, received 27 January): if the form was filled in fresh, the January residence is Birch. If it was prefilled, it only shows the original application address is Birch, which says nothing about the actual residence.
+- **Record 2** (January home visit found the applicant at 31 Quarry Rd): if home visits are reliable, the January residence is Quarry. If not, the visit says nothing.
+- **Rule R** selects an address for the agency. It is not a rule about where the applicant actually lived, so it does not determine the answer.
+
+Two consistent situations give opposite answers:
+
+1. **Home visits reliable.** The January residence is Quarry, so the whole window is at Quarry (outside the area). The January renewal must have been prefilled, showing the original application address of Birch. This is consistent with all records. March is outside the area: YES.
+2. **Home visits unreliable.** The visit says nothing. The residence is Birch, the January renewal was filled in fresh and correctly lists Birch. This is consistent with all records. March is inside the area: NO.
+
+Because both situations fit every record, rule and assumption, and they give opposite answers, the question is undetermined.
+
+UNDETERMINED
+
+SUPPORTING RECORDS: (not applicable)
+
+FINAL ANSWER: UNDETERMINED

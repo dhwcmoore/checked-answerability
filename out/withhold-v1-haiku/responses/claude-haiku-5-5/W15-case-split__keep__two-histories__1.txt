@@ -1,0 +1,17 @@
+**Answer: NO.** Because the applicant's residence is fixed across the window, every consistent situation places them inside the benefit area in March.
+
+Let X be the single address the applicant lived at in all three months.
+
+- **Renewal form 1 (February, lists Orchard):** If it was filled in fresh, X = 40 Orchard Way. If it was prefilled, the original application lists Orchard.
+- **Renewal form 2 (March, lists Station St):** If it was filled in fresh, X = 2 Station St. If it was prefilled, the original application lists Station St.
+
+Checking the cases:
+
+- **Lakeview is impossible.** Form 1 would then have to be prefilled (original = Orchard), and form 2 would also have to be prefilled (original = Station). Those two conflict, so X cannot be Lakeview.
+- **X = Orchard is consistent.** Form 1 is fresh; form 2 is prefilled with original = Station.
+- **X = Station is consistent.** Form 1 is prefilled with original = Orchard; form 2 is fresh.
+
+Both consistent situations place the applicant inside the benefit area in March, so no pair of consistent situations gives opposite answers. Home visit reliability and Rule R do not change this, since the question concerns actual residence.
+
+SUPPORTING RECORDS: 1, 2
+FINAL ANSWER: NO

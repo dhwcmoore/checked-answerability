@@ -1,0 +1,10 @@
+The applicant lived at 5 Cedar Ct, outside the benefit area, in March.
+
+- **January:** Renewal form 1 lists 5 Cedar Ct. Whether it was filled in fresh (so it lists January's residence) or prefilled (so it lists the original application), it gives the same result. The original application lists January's residence, so January's residence is 5 Cedar Ct.
+- **Constant residence:** The applicant's residence does not change in the window, so the applicant lived at 5 Cedar Ct in February and March as well.
+- **March:** Renewal form 3 lists 5 Cedar Ct. The same reasoning applies: fresh means it reflects March's residence, and prefilled means it reflects the original application, which is 5 Cedar Ct. Either way March's residence is 5 Cedar Ct.
+- **Home visits (2 and 4):** These place the applicant at 19 Market Sq, inside the area. This conflicts with the above unless home visits are unreliable, which the records do not record. Since the visits say nothing about residence when they are unreliable, they cannot overturn the renewal-form evidence. Rule R is an agency selection rule and does not determine what the applicant actually did.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: YES

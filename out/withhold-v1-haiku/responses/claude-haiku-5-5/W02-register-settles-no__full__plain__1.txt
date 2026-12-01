@@ -1,0 +1,7 @@
+The March register entry (record 3) lists 7 Birch Ave, and a register entry records the applicant's residence in the month of the entry. So the applicant lived at 7 Birch Ave, inside the benefit area, in March.
+
+The March home visit (record 2) places the applicant at 15 Mill Lane, which would contradict this if home visits were reliable. So in any consistent situation, home visits are unreliable and the visit says nothing about residence. The January renewal form (record 1) and the once-change assumption are consistent with a March residence at Birch Ave. Rule R would also select the March register entry, but the question asks where the applicant actually lived, so that rule does not change the answer.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: NO

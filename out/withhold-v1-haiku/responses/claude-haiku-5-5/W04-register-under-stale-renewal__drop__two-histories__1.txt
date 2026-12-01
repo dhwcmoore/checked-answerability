@@ -1,0 +1,15 @@
+**Reasoning**
+
+The only records that bear on March are the March renewal form (record 2) and, indirectly, the January register entry (record 1).
+
+- **Situation 1:** The March renewal form was filled in fresh. It then lists the March residence, 12 Elm St, which is inside the area. The applicant lived at 9 Harbour Ln in January (record 1) and could have stayed there in February or moved to Elm St then. That is at most one change, so the situation is consistent. It gives **NO**.
+
+- **Situation 2:** The March renewal form was prefilled, so it lists the original application address. If the original application lists 4 Ridge Rd, the renewal form is consistent with March at Ridge Rd. The applicant could live at Harbour Ln in January, move to Ridge Rd in February, and stay there in March. That is one change, so the situation is consistent. It gives **YES**.
+
+Home visits add no constraint, because the records contain no visits and whether visits are reliable is not recorded. Rule R selects an address for the agency's purposes, but the question asks where the applicant actually lived, so Rule R does not settle it.
+
+Since two situations consistent with all the records and assumptions give opposite answers, the question cannot be determined from the inputs.
+
+SUPPORTING RECORDS: not applicable (the answer is UNDETERMINED)
+
+FINAL ANSWER: UNDETERMINED

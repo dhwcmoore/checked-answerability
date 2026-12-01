@@ -1,0 +1,11 @@
+**Two consistent situations give opposite answers:**
+
+- **Situation A:** Home visits are reliable. The applicant lived at 40 Orchard Way in January and February, then moved to 88 Lakeview Dr in March. This is one change, which satisfies the at-most-once assumption. The February register entry (Orchard Way) and the March home visit (Lakeview Dr) both fit. March is outside the area.
+
+- **Situation B:** Home visits are not reliable, so the March visit says nothing about residence. The applicant lived at 40 Orchard Way throughout the window. The February register entry fits, and no change occurs. March is inside the area.
+
+Neither record settles March. The February register entry places the applicant inside the area, but the March visit only counts if visits are reliable, and that is not recorded. The renewal-form rule has no renewal forms to act on. Agency Rule R selects an address but does not establish where the applicant actually lived, so it cannot decide the question.
+
+Because both situations fit every record, rule and assumption while giving opposite answers, the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

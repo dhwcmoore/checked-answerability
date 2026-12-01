@@ -1,0 +1,9 @@
+The register entry (record 2) lists the applicant's residence in March, and it lists 15 Mill Lane. Mill Lane is outside the benefit area. Register entries have no reliability condition, so this record directly establishes the March address.
+
+The home visit (record 1) is not needed for this. It places the applicant at 31 Quarry Rd, also outside the area, in January. Since residence does not change during the window, that would also imply an outside address in March if home visits are reliable, but whether they are reliable is not recorded. The answer rests on record 2 alone.
+
+Agency Rule R is not relevant, since the question asks where the applicant actually lived, not which address the agency would select.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

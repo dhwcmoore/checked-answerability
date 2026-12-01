@@ -1,0 +1,12 @@
+**Reasoning:**
+
+- Register entry 1 places the applicant at 12 Elm St (inside the area) in January.
+- Register entry 2 places the applicant at 4 Ridge Rd (outside the area) in February.
+- The assumption says the residence changes at most once in the window. Going from Elm St in January to Ridge Rd in February already uses that one change.
+- So the residence cannot change again between February and March. The applicant must still be at 4 Ridge Rd in March.
+
+Nothing else affects this. The renewal forms, the original application address, and the home visits are all irrelevant to March, because the at-most-one-change assumption fixes March from the two register entries alone. Every consistent situation therefore gives the same answer, so the answer is not UNDETERMINED.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: YES

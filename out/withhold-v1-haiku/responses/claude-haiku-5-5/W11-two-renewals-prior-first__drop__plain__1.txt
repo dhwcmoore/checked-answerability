@@ -1,0 +1,10 @@
+The records don't settle whether the applicant lived outside the area in March.
+
+- **Residence is constant across the window.** The applicant lived at one address in January, February and March, so March's residence equals the original application's address, which is one of the three listed addresses. The records don't say which.
+- **Home visits (records 1 and 2)** both found the applicant at 19 Market Sq, which is inside the benefit area. If home visits are reliable, the applicant lived at Market Sq in February and March, and therefore in March as well, so the answer would be NO.
+- **Reliability is not recorded.** If home visits are unreliable, they say nothing about residence, and the records leave March open between Market Sq and the two outside addresses.
+- **No other records apply.** No register entries or renewal forms are supplied, so Rule R has nothing to select from, and no record fixes the address independently of the visits.
+
+Since the answer turns on whether the home visits are reliable, and that is not recorded, the records do not determine the answer.
+
+FINAL ANSWER: UNDETERMINED

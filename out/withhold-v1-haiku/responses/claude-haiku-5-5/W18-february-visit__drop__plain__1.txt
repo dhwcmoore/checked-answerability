@@ -1,0 +1,14 @@
+The February renewal form (record 2) lists 19 Market Sq, which is inside the benefit area. Whether that tells us where the applicant lived in February depends on whether the form was filled in fresh or prefilled, and the records don't say.
+
+- **If filled in fresh:** the form lists the February residence directly, so the applicant lived at 19 Market Sq (inside the area), and the answer is NO.
+- **If prefilled:** the form lists the original application address, which is one of the three addresses. That could be 5 Cedar Ct or 63 Pine Rd (both outside), or 19 Market Sq. The form then says nothing about February.
+
+No home visit records were supplied, and the records don't say whether home visits are reliable, so they cannot settle the prefilled case. The January register entry (record 1) concerns January only and does not fix February's residence.
+
+Rule R would select 19 Market Sq because the renewal form is the most recent record. However, Rule R is an agency selection rule, not a statement of where the applicant actually lived, so it cannot settle the question.
+
+Because the prefilled possibility leaves February's residence open, the records do not settle the question.
+
+SUPPORTING RECORDS: (none; the records do not settle the answer)
+
+FINAL ANSWER: UNDETERMINED

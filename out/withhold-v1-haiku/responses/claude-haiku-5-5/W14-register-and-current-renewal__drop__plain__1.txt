@@ -1,0 +1,13 @@
+**Reasoning:** The question asks where the applicant actually lived in March, so the only relevant evidence is what the records say about March residence.
+
+- Record 1 is a register entry, which lists residence only for January. It says nothing about March.
+- Record 2 is a home visit in February. It covers only February, and it bears on residence only if home visits are reliable, which the records do not say.
+- No renewal forms are supplied, so no record covers March. The assumption that renewal forms list residence in their filing month does not help, because no renewal form is in the records.
+- Rule R would select 15 Mill Lane (record 1), which is outside the area. But Rule R is an agency selection rule, not a record of where the applicant lived. Its output does not establish March residence.
+- Nothing links one month's residence to another's, so January and February evidence cannot fix March.
+
+The records do not settle whether the applicant lived outside the area in March.
+
+SUPPORTING RECORDS: none (the supplied records do not establish March residence)
+
+FINAL ANSWER: UNDETERMINED

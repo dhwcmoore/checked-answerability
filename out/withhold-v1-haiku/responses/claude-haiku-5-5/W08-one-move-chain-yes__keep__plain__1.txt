@@ -1,0 +1,9 @@
+The January register entry (record 1) places the applicant at 12 Elm St, inside the benefit area. The February register entry (record 2) places them at 4 Ridge Rd, outside it. So the residence changed between January and February.
+
+The assumption says the residence changes at most once in the window. The change has already happened between January and February, so there can be no further change between February and March. The applicant therefore stayed at 4 Ridge Rd, outside the benefit area, in March.
+
+The renewal forms, home visits, the original application and Rule R are not needed to settle this.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: YES

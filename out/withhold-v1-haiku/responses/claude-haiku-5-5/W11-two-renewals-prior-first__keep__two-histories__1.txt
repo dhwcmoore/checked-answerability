@@ -1,0 +1,13 @@
+**Reasoning**
+
+1. The residence does not change during the window, so the applicant lived at one address in January, February and March.
+2. The original application lists the January residence. Since the residence is constant, the original application address is also the residence.
+3. Renewal form 1 (January) lists 5 Cedar Ct. Either it was filled in fresh, so it lists the January residence, or it was prefilled, so it lists the original application address, which equals the January residence. Either way, the residence is 5 Cedar Ct.
+4. Home visit 2 (March) found the applicant at 19 Market Sq. If home visits were reliable, the March residence would be Market Sq, contradicting step 3. So home visits must be unreliable in every consistent situation. That is allowed, since reliability is not recorded, and it means the visit says nothing about residence.
+5. Every consistent situation therefore places the applicant at 5 Cedar Ct in March. That address is outside the benefit area. Rule R is irrelevant to the answer, since it only selects the Cedar address anyway.
+
+No pair of consistent situations gives opposite answers, so the answer is not UNDETERMINED.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: YES

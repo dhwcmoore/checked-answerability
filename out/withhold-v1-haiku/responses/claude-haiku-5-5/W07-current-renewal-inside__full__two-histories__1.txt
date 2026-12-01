@@ -1,0 +1,13 @@
+**Reasoning**
+
+The question asks where the applicant actually lived in March, not which address an agency rule would select. Rule R only determines what the agency selects, so it does not constrain actual residence.
+
+- The March renewal form (record 2) lists 19 Market Sq. The assumption says every renewal form lists the applicant's residence in the month it was filed. So the applicant lived at 19 Market Sq in March, whether the form was filled in fresh or prefilled. The prefilled case would only apply if the assumption were false, and the assumption is stated as true.
+- The March home visit (record 3) also places the applicant at 19 Market Sq. If home visits are reliable, this agrees with the renewal form. If they are not, the visit says nothing. Either way it does not conflict.
+- The January register entry (record 1) concerns January only and does not bear on March.
+
+Every consistent situation therefore places the applicant at 19 Market Sq, which is inside the benefit area, in March. No two consistent situations give opposite answers, so the answer is not UNDETERMINED.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: NO

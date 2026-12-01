@@ -1,0 +1,7 @@
+**Reasoning:** The register entry rule says a register entry lists the applicant's residence in the month of the entry. Record 4 is the March register entry and lists 15 Mill Lane, which is outside the benefit area. The assumption that residence does not change during the window means the applicant lived at Mill Lane in every month, including March.
+
+Rule R and the home visit do not affect this. The question asks where the applicant actually lived, not which address the agency selects. A consistent situation exists: home visits are unreliable, so the January visit (record 2) says nothing about residence. The January renewal form (record 1) then must have been prefilled, so it lists the original application address, Birch Ave. That is allowed, since the original application need not match where the applicant lived. Every consistent situation puts the applicant at Mill Lane in March, so no two consistent situations can give opposite answers.
+
+SUPPORTING RECORDS: 4
+
+FINAL ANSWER: YES

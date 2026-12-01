@@ -1,0 +1,18 @@
+**Answer: UNDETERMINED**
+
+**Records that constrain March:**
+- Record 1 (January register entry) places the applicant at 7 Birch Ave (inside) in January.
+- Record 2 (March renewal form) lists 31 Quarry Rd (outside). If the form was filled in fresh, that is the March residence. If it was prefilled, it shows the original application's address instead.
+- Rule R selects the most recent record, which is record 2, but it only describes what the agency uses. It does not establish where the applicant lived, so it does not settle the question.
+
+**Two consistent situations with opposite answers:**
+
+1. **Fresh renewal form.** The March form was filled in fresh and lists Quarry Rd, so the applicant lived outside the area in March. The residence moves from Birch to Quarry in February or March, which respects the one-change limit. Nothing contradicts this.
+
+2. **Prefilled renewal form.** The original application lists 31 Quarry Rd, so the March form shows Quarry Rd even though the applicant did not live there in March. The applicant stays at 7 Birch Ave throughout, so March is inside the area. The original application's address is not otherwise constrained, and no home visit records are supplied, so nothing contradicts this.
+
+Both situations satisfy every record, rule and assumption, yet one gives "outside" and the other "inside." The records therefore do not determine the answer.
+
+SUPPORTING RECORDS: not applicable, since the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

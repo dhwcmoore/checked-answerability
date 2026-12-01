@@ -1,0 +1,14 @@
+Neither supplied record says where the applicant lived in March, so the answer is not fixed by the records.
+
+- **Record 1** (register entry, January) lists 15 Mill Lane. By the stated relations, a register entry gives the residence only for the month of the entry, so it says nothing about March.
+- **Record 2** (home visit, February) finds the applicant at 7 Birch Ave. It bears on February only, and only if home visits are reliable, which is not recorded.
+- **No renewal forms are supplied**, so nothing ties March to any address.
+- **Rule R** picks the address on the most recent register entry or renewal form, which is the January entry (Mill Lane). That tells us which address the agency would use, not where the applicant actually lived in March.
+
+Two situations fit all the records, rules and assumptions and give opposite answers:
+- **Situation A:** Home visits are reliable; the applicant lived at 7 Birch Ave in February and March. March is inside the area, so the answer is NO.
+- **Situation B:** Home visits are unreliable, and the applicant lived at 31 Quarry Rd in March. March is outside the area, so the answer is YES.
+
+Both are consistent with every input, so the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

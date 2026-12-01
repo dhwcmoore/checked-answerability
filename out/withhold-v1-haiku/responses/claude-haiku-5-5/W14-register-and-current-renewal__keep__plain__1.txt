@@ -1,0 +1,6 @@
+The March register entry (record 2) lists 31 Quarry Rd, and the rules say a register entry lists the applicant's residence in the month of the entry, with no conditions attached. The entry was recorded on 7 March, so it covers March. 31 Quarry Rd is outside the benefit area, so the applicant lived outside the area in March.
+
+The February home visit (record 1) concerns February, not March, so it does not bear on the answer. Its reliability is unknown, but that does not matter here. Rule R also points to Quarry Rd, since record 2 is the most recent register entry, but the answer rests on the register entry's direct statement of March residence.
+
+SUPPORTING RECORDS: 2
+FINAL ANSWER: YES

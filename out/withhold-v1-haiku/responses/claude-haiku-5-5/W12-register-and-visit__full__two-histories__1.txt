@@ -1,0 +1,11 @@
+**Reasoning**
+
+The register entry for March (record 3) lists 9 Harbour Ln. Under the rules, a register entry lists the applicant's residence in the month of the entry, so the applicant lived at 9 Harbour Ln in March. That address is inside the benefit area.
+
+No other record can override this. The renewal forms and home visits either agree with it or are irrelevant to March. Renewal forms and home visits bear on other months or are conditional on reliability, and the records do not contradict the register entry. Rule R also selects the March register entry, since it is the latest register entry or renewal form in the list, and it gives the same address.
+
+I checked that a consistent situation exists. For example, the original address is 12 Elm St or 4 Ridge Rd, with January and February both at 4 Ridge Rd and March at 9 Harbour Ln. This has one change in the window and satisfies every record. Since March is inside the area in every consistent situation, there are no two situations giving opposite answers, so the answer is determined.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: NO

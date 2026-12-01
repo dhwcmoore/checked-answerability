@@ -1,0 +1,12 @@
+The records do not settle where the applicant lived in March, so the answer is UNDETERMINED.
+
+- **February:** The register entry (record 2) lists 4 Ridge Rd, which is outside the area, so the applicant lived there in February.
+- **January:** The renewal form (record 1) lists 9 Harbour Ln. If it was filled in fresh, January was at Harbour Ln. Then the one permitted change happened between January and February, so March is also at Ridge Rd (outside). If it was prefilled, it only shows the original application address, which is Harbour Ln, and says nothing about January residence. January could then have been Ridge Rd, with a change to Harbour Ln or 12 Elm St (both inside) in March. That is consistent with every record and assumption.
+- **Rule R:** It selects the most recent record's address (4 Ridge Rd). That is an agency selection rule, not evidence of where the applicant actually lived in March.
+- **Home visits:** None are supplied, so they add nothing.
+
+Because the fresh-versus-prefilled question for the January renewal is unresolved, March could be either outside or inside.
+
+UNDETERMINED
+
+FINAL ANSWER: UNDETERMINED

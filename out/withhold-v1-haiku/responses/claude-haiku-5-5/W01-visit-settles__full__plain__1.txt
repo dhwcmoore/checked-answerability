@@ -1,0 +1,15 @@
+The records do not settle where the applicant lived in March, so the answer is UNDETERMINED.
+
+- **Register entry (record 1)** shows 12 Elm St in January only. It says nothing about March.
+- **Renewal form (record 2)** points to 4 Ridge Rd (outside) for March only if it was filled in fresh. If it was prefilled, it shows the original application address, which the records do not identify. So it does not settle March.
+- **Home visit (record 3)** places the applicant at 12 Elm St (inside) in March only if home visits are reliable, which is not recorded.
+
+Both answers remain consistent with all the rules and assumptions:
+- If the renewal was filled in fresh, March was Ridge Rd (outside). That requires the home visit to be unreliable, and the one change of residence can occur in February or March.
+- If the renewal was prefilled with Elm St as the original address, and visits are reliable, March was Elm St (inside), which is consistent with the visit.
+
+Agency Rule R selects addresses from the latest register entry or renewal form and ignores home visits. That governs what the agency would select, not where the applicant actually lived, so it does not settle the question.
+
+SUPPORTING RECORDS: not applicable, since the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

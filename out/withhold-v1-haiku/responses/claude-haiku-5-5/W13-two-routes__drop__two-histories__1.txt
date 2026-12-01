@@ -1,0 +1,9 @@
+**Two consistent situations give opposite answers:**
+
+- **Situation 1 (home visits reliable):** The January home visit is reliable, so the applicant was at 3 Hill Rise (inside) in January. The February register entry puts them at 27 Canal St (outside). That is one change, between January and February, so March must stay at 27 Canal St. March is **outside**. No renewal forms are supplied, so the original application address and the renewal-form choices don't affect this.
+
+- **Situation 2 (home visits unreliable):** The January visit says nothing about residence. Take January at 27 Canal St, February at 27 Canal St (matching the register entry), and March at 3 Hill Rise. There is one change, between February and March, which the assumption allows. March is **inside**. The visit is ignored, and the records don't constrain the original application address.
+
+Both situations satisfy every record, rule and assumption, and they give opposite answers about March. The records do not settle whether home visits are reliable, so the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

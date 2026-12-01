@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011ChbkUCJMDFfsWJ84hz2ae",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSuQsKEAgUGAI4AUIIdGhpbmtpbmcSDDiqdAFEOgWCWaxaUxoMmSOlWp66kXATCHK2IjDPwPtKyfnAX/22orPG+fd4pCvxX7pdrEzQ7t/C3ByGovpt7F5st0aYtaMXoPld28Mq1grIGF/5K2aF61TXttdxYYJ+bJ87DyaJsiBOfr39XxLLgL9SDk42TVJaxswSxAPvlTrcf2lyy2J93pHQ6EntGlMW4Yuy9bqmKEPN0AT9wcYYyHup2Q3PJsjyigTdujHhLuJYVOoCwHkiFIwOdOZswxu2ElcokZruHP9OTs0kj28SMRMtXrPXfiUoWBpKEdzmp6X0W7kWSzTQe2BS4bg/Iy+NzGXbSXw8vzVHJpdj7Ny1sYkgt7HhPhGNu0BJVu4VXVRjIX8kyYxzjLwOCSK5Z80vcP+I4XkDF0YUML8r/oLCWmOhEfy4olMSmd6lDxtcqrSz5QRGeaYLLRZu+VrpIkW5UNxe2TJULve0pFBdV4PN0b7Tla4dMLc6L1HfG2/I2ZVQFhd+qdZMWeHqyZCjD7B9OG5WrsDNib8kc8IOflFjQ5eQhsWChuuVoJgYu+T7fvlUCyRI0Vv3MxMVhwh/ieGbNvZNb4PNR8VtH0c9leF4w/i60iDbLzvGTjxSyZFQarsxYXhVLIEwGNyyVLtlv/bZrXotY1P+m8SCHfARGvLUxudyEcqyJkQ6tMv9MwyRiMCNpSaqjzLqUGblsd/Qjdqi4sl1G0KXEiEtgKJ96OTnkI5StYywHgQvp2DuAllRlZbpa8kRHO7f5+fji378AoNwfvfsPFN73QClXMbm3Pca3BaLdN6R6UdQt87xJg+DwyZVydZZ0a3qv/UHGWFoqiTvqrHDAymmMMVN57bvcP138v+3mYLIQGzAwcmS4mWljqEX3Y5MrOWxuVsvJmvj7OIZMoOA2kPNm0+u20mEtKUWCe6jkJhnF+/psCO8xDHSc/CZ9D3w/clph9UfCaDfALpLCDMv7vAHPVBUL8sBS7hCMWJu7TD2vQCM35c7uT7GfZ89Fyx4qgEz+jdccd6MRlZwW3ONJXwUplIxed+7uff3HY+64CRtQHchz6vFhOFWDa1keWV9t26iYcIsbdozK8Og/0oI+NLmHA60BgLYhJ2DZfU+hibQlVWAkxGlUMFLYA3vSi9jS8z398hvrzw9S2S7MTEvvq3IlIbSE94C8fpOM5fwcSDdx+dggBEMmW/FseKK6+n+VOpnKITjqxCoJGl0NVdn4R0F7mZQ8PVpzRKPQZlwstDgZfb1QC/QQYjkNxLlhJDth4fiAex4iRGC1VhP/5iWlSWBJhlcso+WGodMEVYyoSHhC7FzrRuDVGYXrEIfDO1wxwLLK6KBQaAvzxKa8d1pSf3IsAJYSEuirk5dgGXY6lW4D+VHZlcLS6BWJJcegv2YeXEFaabyYWtzalrNiZZcYf8tDAi2xHr8M1jswTPVcgUgpKiQD/mMZia1asWbrRBmsG/hIJ5WPOeQze56u+NoWDPAUPXoEFvGnI03fjg4lECMlHF3WUK7xg/OBmSGwqzOyjiMBLFRGo52Pkq6pc1mZbsoduLLZn++hyf7b1heiBTwuT5cSx9QW5IwvFm1LdLZSNDj4DjlhXeRWayDwOsMAUDd98uY8ewbFAhU0a4uKNUNPDFuwZ2Q1qUmDMpgbEmzTIDREPX6bjRu42GjuPf8JkKNsM2UdG4nl9qI3vb/21iD8jerTp0Xfv3sSKElG/JsZbqdgjqLVGK5QVd2fZiNXPlpqgUwQ9GEvpnSEGw9HLxcUiah18KLvxER59gDhm4BUyNFYDrMpxva1tD/pO9/OLWaPcpRh3ygcEeLLNuNG7hpZQSmlOAsK/cdlm2D1fD0R4+5EIpAhSKPt+0vnNPwxr8CoZihxpKAZCAXzeOGl/mgEoPjlBB1PPRNUJyN7ep66JQHEi8A+8e8g4HpoA4HDnY/GAE="
+    },
+    {
+      "type": "text",
+      "text": "The January register entry (record 1) places the applicant at 12 Elm St, inside the benefit area. The February register entry (record 2) places them at 4 Ridge Rd, outside it. So the residence changed between January and February.\n\nThe assumption says the residence changes at most once in the window. The change has already happened between January and February, so there can be no further change between February and March. The applicant therefore stayed at 4 Ridge Rd, outside the benefit area, in March.\n\nThe renewal forms, home visits, the original application and Rule R are not needed to settle this.\n\nSUPPORTING RECORDS: 1, 2\n\nFINAL ANSWER: YES"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 958,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 548,
+    "output_tokens_details": {
+      "thinking_tokens": 340
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

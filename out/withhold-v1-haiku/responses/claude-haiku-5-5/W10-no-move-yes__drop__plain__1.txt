@@ -1,0 +1,17 @@
+The records don't settle whether the applicant lived outside the area in March, so the answer is UNDETERMINED.
+
+- **Record 1 (February renewal, lists 7 Birch Ave):** If the form was filled in fresh, the applicant lived at Birch Ave in February. If it was prefilled, it only shows the original application's address, which is Birch Ave. The records don't say which, so this doesn't fix February's residence.
+- **Record 2 (March home visit at 7 Birch Ave):** If home visits are reliable, the applicant was at Birch Ave in March. If they are not reliable, the visit says nothing. Reliability is not recorded.
+- **Residence is constant across the window** (the stated assumption), so March matches February.
+- **Rule R** picks the most recent register entry or renewal form, which points to Birch Ave. But it answers which address the agency selects, not where the applicant actually lived, so it doesn't settle the question.
+
+Consistent scenarios:
+- Fresh renewal: Birch Ave in February and March, so inside the area.
+- Prefilled renewal with reliable visits: Birch Ave in March, so inside the area.
+- Prefilled renewal with unreliable visits: the records are silent on residence, and Quarry Rd or Mill Lane (outside) is still possible.
+
+The last scenario is consistent with the records, so March is not settled.
+
+SUPPORTING RECORDS: (none; the records do not settle the answer)
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,11 @@
+The records settle the answer without needing the renewal form or the home-visit rule.
+
+- **January:** The January register entry (record 1) lists 12 Elm St, which is inside the benefit area. A register entry reflects the residence in its own month, so January's residence is Elm St.
+- **February:** The February register entry (record 3) lists 4 Ridge Rd, which is outside the benefit area. So the applicant's residence was Ridge Rd in February.
+- **March:** The assumption says the residence changes at most once in the window. The January-to-February move to Ridge Rd already uses that one change, so March must still be Ridge Rd.
+
+The renewal form (record 2) lists Harbour Ln, but it does not affect March. Whether it was filled in fresh or prefilled, it cannot overturn the register entries without making the account inconsistent. Rule R also points to record 3 as the most recent entry, giving Ridge Rd, which agrees.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: YES

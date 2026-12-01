@@ -1,0 +1,7 @@
+The March register entry (record 3) lists 31 Quarry Rd. The register rule says a register entry lists the applicant's residence in the month of the entry, so the applicant lived at 31 Quarry Rd in March. That address is outside the benefit area.
+
+No consistent situation gives a different answer. The rule for the register entry holds in every situation, so March's residence is fixed at Quarry Rd. Record 4 (the March renewal form, also Quarry Rd) agrees whether it was filled in fresh or prefilled, so it adds no conflict. The home visit (record 2) cannot override the register rule, and Rule R only determines which record the agency selects, not where the applicant actually lived.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: YES

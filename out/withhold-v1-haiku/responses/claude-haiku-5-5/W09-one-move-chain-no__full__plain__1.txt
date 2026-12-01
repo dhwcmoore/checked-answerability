@@ -1,0 +1,9 @@
+The January register entry (record 1) places the applicant at 88 Lakeview Dr, outside the area. The February register entry (record 2) places them at 40 Orchard Way, inside the area. Register entries state residence for their month, so January and February are settled, and the residence changed between them.
+
+The assumption says the residence changes at most once in the window. That single change has already happened between January and February, so March must match February: 40 Orchard Way, inside the area.
+
+The March home visit (record 3) found the applicant at Lakeview, but that would require a second change. So the visit cannot be reliable in any situation consistent with the records and the assumption. It does not alter the answer.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

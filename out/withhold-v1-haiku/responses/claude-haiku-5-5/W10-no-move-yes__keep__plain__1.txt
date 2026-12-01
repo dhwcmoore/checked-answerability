@@ -1,0 +1,6 @@
+The assumption says the applicant's residence does not change during January, February and March. Record 1, the January register entry, places the applicant at 31 Quarry Rd in January. Quarry Rd is outside the benefit area, so the applicant lived there in every month of the window, including March.
+
+Record 2 does not change this. If it had been filled in fresh, it would place the applicant at 7 Birch Ave in February, contradicting the constant residence. So it must have been prefilled, which means the original application lists 7 Birch Ave. That is consistent with the answer: a prefilled form reflects the original application, not the actual residence. Rule R governs which address the agency selects, not where the applicant lived, so it does not affect the answer.
+
+SUPPORTING RECORDS: 1
+FINAL ANSWER: YES

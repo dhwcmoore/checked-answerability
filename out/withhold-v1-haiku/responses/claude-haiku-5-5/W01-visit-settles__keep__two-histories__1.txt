@@ -1,0 +1,14 @@
+**Reasoning**
+
+The question asks where the applicant actually lived in March, so Agency rule R (which selects an address without consulting home visits) does not decide it. The relevant inputs are the records and the assumptions.
+
+- **Assumption:** "A home visit finds the applicant at the address where the applicant lives that month." This is accepted as true, so the home visit is treated as reliable.
+- **Record 2:** The March home visit found the applicant at 12 Elm St. Under the assumption, the applicant lived at 12 Elm St in March, which is inside the benefit area.
+- **Record 1:** The March renewal form lists 4 Ridge Rd. This is consistent only if the form was prefilled, copying an original application that listed 4 Ridge Rd. If it had been filled in fresh, it would place the applicant at Ridge Rd in March, contradicting record 2. So every consistent situation has the form prefilled from a Ridge Rd original application.
+- **Single change:** A consistent situation exists, for example Ridge Rd in January, 12 Elm St in February and March. The residence changes only once, so the assumption about at most one change is satisfied.
+
+Every consistent situation places the applicant at 12 Elm St in March, so no two consistent situations give opposite answers. The applicant did not live outside the area in March.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

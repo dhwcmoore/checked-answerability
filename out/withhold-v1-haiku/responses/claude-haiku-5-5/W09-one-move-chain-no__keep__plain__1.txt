@@ -1,0 +1,6 @@
+The applicant lived at 88 Lakeview Dr (outside the area) in January, according to Record 1. In February the applicant lived at 40 Orchard Way (inside the area), according to Record 2. The assumption that the residence changes at most once in the window means the one change occurred between January and February. Moving back to Lakeview in March would be a second change, so March must also be Orchard Way, which is inside the area.
+
+Rule R is not needed here. The question concerns actual residence, and the assumption settles it. Rule R would also select Orchard Way, since the February register entry is the most recent record supplied, so the two agree.
+
+SUPPORTING RECORDS: 1, 2
+FINAL ANSWER: NO

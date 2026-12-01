@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011ChbknKyxSmrMsqXTC4cUw",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+    },
+    {
+      "type": "text",
+      "text": "The January register entry (record 1) lists 3 Hill Rise, and under the rules a register entry gives the applicant's residence in its month. So the applicant lived at 3 Hill Rise, inside the benefit area, in January.\n\nOther records don't change this. The January renewal form (record 2) lists 27 Canal St. If it had been filled in fresh, it would contradict the register, so it must have been prefilled, meaning the original application lists 27 Canal St. The February home visit (record 3) is consistent with a single move from Hill Rise to Canal St between January and February, provided home visits are reliable. If they are not, the visit says nothing. Either way, the records are consistent with January at Hill Rise, and no consistent situation places the applicant outside the area in January.\n\nSUPPORTING RECORDS: 1\n\nFINAL ANSWER: NO"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 1051,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 805,
+    "output_tokens_details": {
+      "thinking_tokens": 529
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

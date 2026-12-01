@@ -1,0 +1,7 @@
+Record 1 is a benefit register entry dated 13 January that lists 3 Hill Rise. The rules say a register entry lists the applicant's residence in the month of the entry, so the applicant lived at 3 Hill Rise in January. That address is inside the benefit area, so the applicant did not live outside the area in January.
+
+The February home visit (record 2) does not change this. It bears on February, and only if home visits are reliable. Rule R does not affect the January residence either. Situations are consistent with the records. For example, January at Hill Rise, February at Canal St, and March at Canal St is consistent with the one-change assumption, and the home visit may be reliable or not. Every consistent situation gives January at 3 Hill Rise, so the answer is not undetermined.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

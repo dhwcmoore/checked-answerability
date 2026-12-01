@@ -1,0 +1,10 @@
+The records do not settle whether the applicant lived outside the area in February, because two consistent situations give different answers.
+
+- **Situation 1 (renewal filled in fresh, visits unreliable):** Record 2 shows February residence as 19 Market Sq, which is inside the area. Record 3 is then explained as an unreliable visit, so the answer is NO.
+- **Situation 2 (renewal prefilled, visits reliable):** Record 2 copies the original application address, which is 19 Market Sq. Record 3 then places the applicant at 63 Pine Rd in February, which is outside the area, so the answer is YES.
+
+Record 2 cannot settle the question alone, since a prefilled form reports the original address rather than the February residence. Record 3 cannot settle it alone either, since it counts only if home visits are reliable, which is not recorded. Record 1 concerns January and does not bear on February. Rule R selects 19 Market Sq, but it is an agency selection rule and does not establish where the applicant actually lived.
+
+UNDETERMINED
+
+FINAL ANSWER: UNDETERMINED

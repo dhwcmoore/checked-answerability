@@ -1,0 +1,13 @@
+The records do not settle whether the applicant lived outside the area in March.
+
+- **Home visit (record 2)** found the applicant at 9 Harbour Ln, which is inside the area. If home visits are reliable, March was spent at Harbour Ln, so the answer would be NO. If they are not reliable, the visit says nothing about March.
+- **Renewal form (record 1)** lists 12 Elm St for February. If it was filled in fresh, February was at Elm St. If it was prefilled, February was the original application's address, which could be any of the three addresses. Either way it says nothing directly about March.
+- **Rule R** is an agency selection rule about which record to act on. It does not tell us where the applicant actually lived, so I have not used it as evidence.
+
+Both possibilities remain consistent with the records and assumptions:
+- Home visits reliable, renewal form fresh, February at Elm St, March at Harbour Ln (one change at most). This gives NO.
+- Home visits unreliable, renewal form fresh, February at Elm St, March at 4 Ridge Rd (one change at most). This gives YES.
+
+Because both outcomes are consistent with the inputs, the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

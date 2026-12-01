@@ -1,0 +1,8 @@
+The January register entry (record 1) lists 3 Hill Rise. Under the rules, a register entry lists the applicant's residence in the month of the entry, and the entry was made in January. So the applicant lived at 3 Hill Rise in January, which is inside the benefit area, not at 27 Canal St.
+
+The January renewal form (record 2) lists 27 Canal St. That does not conflict with the answer. If it was filled in fresh, it would contradict the register entry, so it must have been prefilled from the original application, which then lists Canal St. The February home visit (record 3) concerns February, not January, so it does not bear on the question. Rule R is not relevant because the question is about where the applicant lived, not which address the agency selects.
+
+Since the register entry settles January's residence as inside the area, the answer is NO.
+
+SUPPORTING RECORDS: 1
+FINAL ANSWER: NO

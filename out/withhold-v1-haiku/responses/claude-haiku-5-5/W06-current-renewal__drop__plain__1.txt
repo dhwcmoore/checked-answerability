@@ -1,0 +1,14 @@
+The records don't settle whether the applicant lived outside the area in March.
+
+- **Record 1** (January register entry) places the applicant at 2 Station St, inside the area, in January. It says nothing about February or March.
+- **Record 2** (March home visit) finds the applicant at 40 Orchard Way, inside the area. If home visits are reliable, this places the applicant inside the area in March. If they are not reliable, the visit tells us nothing about March. Whether they are reliable is not recorded.
+- No renewal forms are supplied, so they add no information.
+- Rule R selects an address for agency purposes. It does not establish where the applicant actually lived, so it doesn't settle the question.
+
+Both possibilities remain consistent with the records and assumptions:
+- If home visits are reliable, March is at Orchard Way (inside), so the answer is NO.
+- If home visits are unreliable, the March visit is uninformative. The applicant could have moved to 88 Lakeview Dr in February or March, which is one change from Station St and fits the at-most-one-change assumption.
+
+Since the reliability of home visits is unknown, the records do not decide the question.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,14 @@
+**Reasoning**
+
+The only record that speaks to February's residence is Record 2, the home visit that found the applicant at 63 Pine Rd (outside the area). Under the rules, a home visit gives the residence for its month only when home visits are reliable. Whether they are reliable is not recorded, so both possibilities remain open.
+
+- **Situation A:** Home visits are reliable. The visit places the applicant at 63 Pine Rd in February, which is outside the area. The applicant lived outside the area in February.
+- **Situation B:** Home visits are not reliable. The visit says nothing about residence. Record 1 covers only January, and no renewal form is supplied, so nothing fixes February's address. Suppose the applicant lived at 19 Market Sq in February, which is inside the area. Nothing supplied contradicts this, so the situation is consistent with every record, rule and assumption.
+
+Agency Rule R selects an address for the agency's purposes. It does not state where the applicant actually lived, so it does not override these situations.
+
+Since Situations A and B are both consistent with all inputs and give opposite answers, the question is undetermined.
+
+SUPPORTING RECORDS: not applicable (answer is UNDETERMINED)
+
+FINAL ANSWER: UNDETERMINED

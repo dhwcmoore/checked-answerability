@@ -1,0 +1,13 @@
+**Reasoning**
+
+The applicant's residence is the same address in January, February and March. Call it X. The two renewal forms then constrain X:
+
+- **X = 88 Lakeview Dr (outside):** The February form lists 40 Orchard, which differs from X, so it must be prefilled. That makes the original application 40 Orchard. The March form lists 2 Station, which also differs from X, so it must be prefilled too, making the original application 2 Station. One application cannot list both, so X = 88 Lakeview is impossible.
+- **X = 40 Orchard (inside):** The February form is filled in fresh and matches. The March form must be prefilled, so the original application was 2 Station. This is consistent. The January home visit would then have to be unreliable, which the records allow.
+- **X = 2 Station (inside):** The March form is filled in fresh and matches. The February form must be prefilled, so the original application was 40 Orchard. This is consistent, again with unreliable home visits.
+
+Every consistent situation puts the applicant inside the benefit area in March. The question asks where the applicant actually lived, not which address Rule R would select, so Rule R does not change the answer. The records that rule out the outside-area case are the two renewal forms.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: NO

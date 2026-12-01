@@ -1,0 +1,15 @@
+**Reasoning**
+
+Only 7 Birch Ave is inside the benefit area, so the question is whether the applicant was at Birch Ave in March.
+
+- **Home visit (record 2):** If home visits are reliable, the March visit places the applicant at 15 Mill Lane, which is outside the area. That would give YES. But reliability is not recorded, so the visit may say nothing about residence.
+- **Renewal form (record 1):** If the January form was filled in fresh, the applicant lived at 31 Quarry Rd in January. If it was prefilled, it only repeats the original application address, which could be any of the three addresses.
+- **Single change:** The residence changes at most once in the window, so the applicant could have moved from Quarry Rd to Birch Ave in February or March.
+
+Consider the scenario where home visits are unreliable and the January form was filled in fresh. The applicant lived at Quarry Rd in January, and a single move to Birch Ave in February or March is allowed. That gives an inside-area March, which is consistent with all the records. The scenario where visits are reliable gives an outside-area March. Both scenarios fit the records and the assumption, so the records do not settle the answer.
+
+Rule R selects an address for the agency, but the question asks where the applicant actually lived, so Rule R does not settle it either.
+
+SUPPORTING RECORDS: not applicable, since the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

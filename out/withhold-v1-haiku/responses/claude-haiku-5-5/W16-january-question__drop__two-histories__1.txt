@@ -1,0 +1,19 @@
+**Reasoning**
+
+The January renewal form lists 27 Canal St, but whether that reflects January residence depends on how the form was completed:
+
+- **If the form was filled in fresh**, it lists the January residence, so the applicant lived at 27 Canal St (outside the area) in January.
+- **If the form was prefilled**, it lists the original application address, not the January residence. The original application lists one of the three addresses, and here it would be 27 Canal St. The January residence is then not fixed by the form.
+
+The February home visit found the applicant at 27 Canal St. That constrains February only if home visits are reliable, and reliability is not recorded.
+
+Two consistent situations give opposite answers:
+
+1. **Outside in January:** The form was filled in fresh, so January was 27 Canal St. Visits are reliable, and the applicant stayed at Canal St through March. The records and the once-only change assumption are satisfied.
+2. **Inside in January:** The form was prefilled from an original application at 27 Canal St. Visits are reliable, so February and March were at Canal St. January was 11 Fern Row, and the single move happened between January and February. The renewal form still lists Canal St, as the prefilled rule requires, and the change occurs only once.
+
+Both situations satisfy every record, rule and assumption, and they give opposite answers about January. Rule R is an agency selection rule and does not constrain actual residence, so it does not change this.
+
+SUPPORTING RECORDS: not applicable, since the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,13 @@
+**Reasoning:**
+
+- Register entry 1 lists 88 Lakeview Dr (outside the area) for January, so January's residence is outside.
+- Register entry 2 lists 40 Orchard Way (inside the area) for February, so February's residence is inside.
+- The applicant's residence changes at most once in the window. Moving from outside (January) to inside (February) already uses that one change, so March cannot change again. March must be the same as February: 40 Orchard Way, inside the area.
+- Home visit 3 places the applicant at 88 Lakeview Dr in March. If home visits were reliable, that would require a second change, which the assumption forbids. So home visits must be unreliable in every consistent situation. This is consistent, because the records do not say whether visits are reliable, so the visit does not change the answer.
+- Rule R selects addresses for agency purposes but does not determine where the applicant actually lived, so it does not affect the answer.
+
+Every consistent situation therefore places the applicant inside the area in March, so the answer is NO.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

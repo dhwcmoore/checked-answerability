@@ -1,0 +1,14 @@
+The records do not settle whether the applicant lived outside the area in March.
+
+- **Record 1 (January register entry)** places the applicant at 2 Station St in January, which is inside the area. It says nothing about March.
+- **Record 2 (March renewal form)** lists 40 Orchard Way, which is inside the area. But the rules say a renewal form lists the March residence only if it was filled in fresh. If it was prefilled, it instead lists the original application address, and the records do not say which address that was. It could be 88 Lakeview Dr.
+- **Home visits** are not among the supplied records, and whether they are reliable is not recorded, so they add nothing.
+- **Rule R** selects the address on the most recent record. That is an agency selection rule, not evidence of where the applicant actually lived, so it cannot settle the question.
+
+Two situations both fit all the records and the at-most-one-change assumption:
+- The renewal form was filled in fresh, so March was 40 Orchard Way (inside). Answer: NO.
+- The renewal form was prefilled from an original application listing 88 Lakeview Dr, so March was 88 Lakeview Dr (outside). The change from Station St in January is a single change. Answer: YES.
+
+Because both answers remain possible, the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

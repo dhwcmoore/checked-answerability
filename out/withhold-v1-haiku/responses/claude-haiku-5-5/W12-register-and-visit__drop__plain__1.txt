@@ -1,0 +1,18 @@
+**Reasoning**
+
+The question asks where the applicant actually lived in March. No record covers March, so the answer has to come from how the January and February forms relate to residence.
+
+- **Record 1 (January form, lists 4 Ridge Rd):** Either the applicant lived at Ridge Rd in January (form filled in fresh), or the form was prefilled from the original application, which then lists Ridge Rd.
+- **Record 2 (February form, lists 12 Elm St):** Either the applicant lived at Elm St in February (form filled in fresh), or the form was prefilled, which means the original application lists Elm St.
+
+The two forms cannot both be prefilled, because they would require the original application to list both Ridge Rd and Elm St. So at least one form was filled in fresh. The cases are:
+
+- **Both fresh:** January is Ridge Rd and February is Elm St. The one allowed change has already happened, so March stays at Elm St (inside the area). This case gives NO.
+- **January fresh, February prefilled (original is Elm St):** January is Ridge Rd. March could still be Ridge Rd (no change), or Elm St (one change in February). This case allows either answer.
+- **January prefilled (original is Ridge Rd), February fresh:** February is Elm St. March could be Elm St, or Ridge Rd if January was Elm St and the one change came in March. This case also allows either answer.
+
+Because the cases that remain open give different answers for March, the records and rules do not settle whether the applicant lived outside the area in March. The home-visit rule cannot help, since no visit records were supplied and reliability is not recorded. Agency Rule R selects an address for the agency's purposes but does not establish actual residence.
+
+SUPPORTING RECORDS: not applicable (the answer is UNDETERMINED)
+
+FINAL ANSWER: UNDETERMINED

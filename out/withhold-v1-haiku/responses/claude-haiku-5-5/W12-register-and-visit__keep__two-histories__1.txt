@@ -1,0 +1,11 @@
+**Answer: UNDETERMINED.** The records allow the applicant to have been inside or outside the area in March.
+
+**Situation A (inside in March):** Home visits are reliable. The March visit then places the applicant at 9 Harbour Ln, which is inside the area. The February renewal form is filled in fresh and lists 12 Elm St. The applicant is at Elm St in January and February and moves to Harbour Ln in March, which is one change in the window. Every record and assumption holds.
+
+**Situation B (outside in March):** Home visits are unreliable, so the March visit says nothing about residence. The applicant is at 12 Elm St in January and February and moves to 4 Ridge Rd, outside the area, in March. This is one change in the window. The February renewal form is filled in fresh and lists Elm St, which matches. Every record and assumption holds.
+
+Rule R does not decide the question. It describes which address the agency selects (the February renewal form, Elm St), not where the applicant actually lived. The question asks about actual residence, so the rule cannot settle it.
+
+Because two consistent situations give opposite answers, the answer is UNDETERMINED. No supporting records are listed, since the answer is not YES or NO.
+
+FINAL ANSWER: UNDETERMINED

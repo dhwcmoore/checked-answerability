@@ -1,0 +1,16 @@
+**Reasoning**
+
+The question asks where the applicant actually lived in March, so Rule R (which describes which address the agency selects) does not settle it. The residence rules and the records are what matter.
+
+- **Record 2 (home visit, March, at 15 Mill Lane, outside the area)** supports an outside answer only if home visits are reliable. If they are not, it says nothing about March residence.
+- **Record 1 (January renewal form, Quarry Rd, outside)** constrains January only if the form was filled in fresh. If it was prefilled, it just reflects the original application, which could be any of the three addresses.
+- No other records cover March.
+
+Two situations consistent with all records and assumptions give opposite answers:
+
+- **Situation A:** Home visits are reliable. The applicant is at Mill Lane in March, which is outside the area. The January form is fresh and lists Quarry Rd, and the applicant is at Quarry Rd in January and Mill Lane in February and March. This is one change in the window, so it is allowed. March is outside.
+- **Situation B:** Home visits are unreliable, so record 2 says nothing. The January form is fresh and lists Quarry Rd. The applicant is at Quarry Rd in January and February and at 7 Birch Ave (inside) in March. This is one change, so it is allowed. March is inside.
+
+Because the records are consistent with both March-inside and March-outside, the answer cannot be determined.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,19 @@
+**Reasoning**
+
+Only two records bear on March:
+
+- **Record 1** is a January register entry (63 Pine Rd). It says nothing about March.
+- **Record 2** is a March home visit that found the applicant at 19 Market Sq (inside the area). This is informative only if home visits were reliable. If they were not, it says nothing about residence.
+
+No renewal form or March register entry is supplied, so nothing else constrains March. The original application address is also unconstrained, since no supplied renewal form is prefilled from it.
+
+Two situations are consistent with every record, rule and assumption:
+
+- **Situation A:** Home visits are reliable. The applicant lived at 19 Market Sq in March, which is inside the area. Answer: NO.
+- **Situation B:** Home visits are not reliable. The applicant lived at 5 Cedar Ct in March, which is outside the area. The visit is then uninformative, and the January entry is unaffected. Answer: YES.
+
+Rule R selects the January register entry (63 Pine Rd, outside) as the most recent entry, but it is an agency selection rule, not a statement of where the applicant actually lived, so it does not settle the question.
+
+Because the two consistent situations give opposite answers, the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

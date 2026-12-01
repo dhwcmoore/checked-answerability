@@ -1,0 +1,13 @@
+**Two consistent situations give opposite answers:**
+
+- **Situation A (renewal filled in fresh):** The February renewal form lists 4 Ridge Rd, which is the applicant's February residence. January is 12 Elm St (record 1), so the residence changes once, between January and February. March stays at 4 Ridge Rd, which respects the at-most-one-change assumption. The applicant lived outside the area in February.
+
+- **Situation B (renewal prefilled):** The February form then copies the original application address, which can be 4 Ridge Rd. The February residence is not fixed by the form. If the applicant stayed at 12 Elm St for all of January, February and March, there are no changes at all, which the assumption allows. The applicant lived inside the area in February.
+
+Both situations satisfy every record, rule and assumption. The records do not say whether the renewal form was fresh or prefilled, and no home-visit record is supplied, so nothing rules out either. Rule R only describes how the agency selects an address; it does not determine where the applicant actually lived.
+
+UNDETERMINED
+
+SUPPORTING RECORDS: not applicable
+
+FINAL ANSWER: UNDETERMINED

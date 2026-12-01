@@ -1,0 +1,17 @@
+**Reasoning**
+
+- **Register entry (January):** The applicant lived at 2 Station St (inside) in January.
+- **Renewal form (March):** If it was filled in fresh, it lists March's actual residence. If it was prefilled, it lists the original application address, which could be any of the three addresses. The records don't say which.
+- **Home visits:** Reliability is not recorded, so visits give no information either way.
+- **Rule R** selects an address from the latest record. It describes what the agency would act on, not where the applicant actually lived, so it doesn't settle the question.
+- **Assumption:** Residence changes at most once in the window.
+
+Two consistent situations give opposite answers:
+
+1. **March outside:** January, February and March are 2 Station St, 2 Station St, 88 Lakeview Dr. The one change happens in March. The March renewal form was prefilled and the original application lists 88 Lakeview Dr. Home visits are unreliable. Every record, rule and assumption holds.
+
+2. **March inside:** January, February and March are all 2 Station St. The March renewal form was prefilled and the original application lists 2 Station St. Home visits are unreliable. Every record, rule and assumption holds.
+
+Since both situations are consistent with all the inputs and give opposite answers, the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

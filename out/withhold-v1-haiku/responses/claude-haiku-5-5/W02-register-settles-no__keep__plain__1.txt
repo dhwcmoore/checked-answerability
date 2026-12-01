@@ -1,0 +1,7 @@
+The March register entry (record 2) lists 7 Birch Ave, and a register entry lists the applicant's residence in the month of the entry. So in March the applicant lived at 7 Birch Ave, which is inside the benefit area. The question asks whether the applicant lived outside the area in March, so the answer is NO.
+
+Record 1 does not change this. It is a January renewal form, so it bears only on January residence, whether it was filled in fresh or prefilled. The home-visit rule and Rule R do not affect the answer either. Rule R selects the most recent record, which is record 2, and gives the same address.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

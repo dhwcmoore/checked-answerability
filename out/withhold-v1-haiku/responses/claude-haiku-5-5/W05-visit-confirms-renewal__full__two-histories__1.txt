@@ -1,0 +1,11 @@
+**Two consistent situations give opposite answers:**
+
+**Situation A (March outside):** The applicant lived at 7 Birch Ave in January, moved to 31 Quarry Rd in February, and stayed there in March. The March renewal form was filled in fresh and lists Quarry Rd, which matches. The March home visit was reliable and found the applicant at Quarry Rd, which matches. There is one change in the window, which is allowed. The original application can be any address. Every record and assumption holds, and March is outside the area.
+
+**Situation B (March inside):** The applicant lived at 7 Birch Ave in all three months, so there is no change. The March renewal form must then have been prefilled, since a fresh form would list Quarry Rd, not Birch. A prefilled form lists the original application address, which here is 31 Quarry Rd. The March home visit found the applicant at Quarry Rd, but March residence is Birch, so home visits must be unreliable in this situation, and the visit then says nothing about residence. The January register entry matches Birch. Every record and assumption holds, and March is inside the area.
+
+Both situations fit all the records, rules and assumptions, yet they give opposite answers about March. Rule R selects the March renewal form's address (Quarry Rd), but it is a selection rule about which address the agency uses, not a fact that fixes where the applicant actually lived, so it does not settle the question.
+
+Therefore the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

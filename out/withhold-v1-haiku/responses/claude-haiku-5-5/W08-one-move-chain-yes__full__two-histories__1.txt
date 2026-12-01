@@ -1,0 +1,11 @@
+**Reasoning**
+
+- Record 1 (register entry, January) places the applicant at 12 Elm St in January.
+- Record 3 (register entry, February) places the applicant at 4 Ridge Rd in February.
+- So the residence changed between January and February. The assumption says the residence changes at most once in the window, so it cannot change again in March. The applicant was therefore at 4 Ridge Rd in March, which is outside the benefit area.
+
+Record 2 does not change this. If the January renewal form were filled in fresh, it would list 9 Harbour Ln for January, contradicting record 1. So it must have been prefilled, listing the original application address, which must then be 12 Elm St. This is consistent with everything supplied, so a consistent situation exists. Every consistent situation puts the applicant outside the area in March, so no two consistent situations give opposite answers. Rule R, which selects addresses for the agency, does not bear on where the applicant actually lived.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: YES

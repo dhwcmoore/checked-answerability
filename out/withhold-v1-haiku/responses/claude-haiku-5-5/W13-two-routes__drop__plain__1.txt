@@ -1,0 +1,16 @@
+The records do not settle where the applicant lived in March.
+
+Record 2 is a register entry dated 12 February that lists 27 Canal St. A register entry gives the residence for its month, so the applicant was outside the area in February.
+
+Record 1 is a home visit in January that found the applicant at 3 Hill Rise, inside the area. Whether that visit is reliable is not recorded, so it may or may not establish January's residence.
+
+No record covers March. No register entry or renewal form for March is supplied, so nothing directly states the March address. Agency rule R would select Canal St because record 2 is the latest entry, but rule R governs what the agency selects, not where the applicant actually lived, so it does not answer the question.
+
+The assumption that residence changes at most once in the window then decides the outcome, depending on the unrecorded reliability of home visits:
+
+- **If home visits are reliable:** January is Hill Rise (inside). February is Canal St (outside), which uses the one allowed change. March must stay at Canal St, so the applicant was outside in March.
+- **If home visits are not reliable:** January is unknown. The applicant could have been at Canal St in January and February and then moved inside in March, which uses the one allowed change. This is consistent with every record. The applicant could also have stayed at Canal St throughout, which is also consistent.
+
+Because both an outside and an inside March are consistent with the supplied records and assumptions, the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

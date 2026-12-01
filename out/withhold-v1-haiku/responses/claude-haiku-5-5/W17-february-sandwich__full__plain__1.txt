@@ -1,0 +1,7 @@
+The applicant lived at 12 Elm St in January and at 12 Elm St in March (records 1 and 3). The assumption says the residence changes at most once in the window. If February were anywhere other than Elm St, the residence would change from Elm St to that address in February and back to Elm St in March, which is two changes. So the applicant lived at 12 Elm St in February, which is inside the benefit area.
+
+Record 2 does not change this. If the February renewal was filled in fresh, it would list 4 Ridge Rd, which contradicts the assumption, so it must have been prefilled with an original address that is not Ridge Rd. Either way, the applicant was not outside the area in February.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: NO

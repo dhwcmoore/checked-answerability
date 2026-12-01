@@ -1,0 +1,7 @@
+The applicant lived at 12 Elm St in January (Record 1) and again at 12 Elm St in March (Record 2). Both register entries are direct statements of residence for their months, so they do not depend on the renewal forms, the original application, or the home-visit question.
+
+The assumption says the residence changes at most once in the window. If February were anywhere other than 12 Elm St, the applicant would have moved away from Elm St and then back again, which is two changes. That violates the assumption. So February must also be 12 Elm St, which is inside the benefit area. The applicant therefore did not live outside the area in February.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

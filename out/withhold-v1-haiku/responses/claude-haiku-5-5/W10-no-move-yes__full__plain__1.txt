@@ -1,0 +1,6 @@
+The applicant lived at 31 Quarry Rd in January, according to the January register entry (record 1). The assumption that residence does not change during the window means the applicant was at 31 Quarry Rd in every month, including March. Quarry Rd is outside the benefit area, so the applicant lived outside the area in March.
+
+The other records do not change this. The February renewal form (record 2) lists 7 Birch Ave. That is consistent only if the form was prefilled from the original application, which would then list Birch Ave. The March home visit (record 3) found the applicant at Birch Ave. That is consistent only if home visits are unreliable in this case. Both conditions can hold together, so the records do not contradict the answer. Rule R concerns which address the agency selects, not where the applicant actually lived, so it does not affect the answer.
+
+SUPPORTING RECORDS: 1
+FINAL ANSWER: YES

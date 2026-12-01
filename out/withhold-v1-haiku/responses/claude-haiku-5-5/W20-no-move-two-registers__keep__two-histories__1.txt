@@ -1,0 +1,10 @@
+The applicant's residence is the same in every month of the window, so one address covers January through March.
+
+Record 2 is a benefit register entry made on 19 March. A register entry lists the applicant's residence in the month of the entry, so the applicant lived at 15 Mill Lane in March. Mill Lane is outside the benefit area.
+
+Record 1 (the January home visit at 31 Quarry Rd) conflicts with Mill Lane for January if home visits are reliable. That is not a contradiction, because the records say home visits may be unreliable, and a situation where they are unreliable is consistent with everything. So a consistent situation exists, and in every consistent situation March residence is Mill Lane.
+
+Rule R governs which address the agency selects, not where the applicant actually lived, so it does not change the answer. Since every consistent situation gives the same answer, the answer is YES.
+
+SUPPORTING RECORDS: 2
+FINAL ANSWER: YES

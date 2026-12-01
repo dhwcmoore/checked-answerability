@@ -1,0 +1,12 @@
+The applicant lived at 88 Lakeview Dr (outside the area) in January and at 40 Orchard Way (inside the area) in February.
+
+- **Register entry 1** lists Lakeview for January, so January is outside the area.
+- **Register entry 2** lists Orchard for February, so February is inside the area.
+
+The assumption says the residence changes at most once in the window. The January-to-February move already uses that one change, so March must stay at Orchard Way. Every consistent situation therefore places the applicant inside the benefit area in March.
+
+The renewal forms and home visits are not supplied, and they cannot change this. Rule R is not needed to answer, since the question asks where the applicant actually lived, not which address the agency's rule selects.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

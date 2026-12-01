@@ -1,0 +1,7 @@
+The March register entry (record 2) lists 88 Lakeview Dr. Under the stated rules, a register entry lists the applicant's residence in the month of the entry, so the applicant lived at 88 Lakeview Dr, which is outside the benefit area, in March.
+
+The March renewal form (record 3) lists 40 Orchard Way. That is consistent with the register only if the form was prefilled, copying the original application's address (Orchard Way). The records allow that, so it does not contradict the answer. Rule R would select the renewal form because it is the most recent record, but Rule R determines which address the agency selects, not where the applicant actually lived. The January entry (record 1) and the one-change assumption are consistent with Station St in January, Lakeview in March, and either address in February.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

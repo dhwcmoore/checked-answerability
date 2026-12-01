@@ -1,0 +1,10 @@
+The answer is YES, because the residence is the same in all three months and the January renewal form fixes it at 5 Cedar Ct.
+
+- **Residence is constant.** The assumption that the residence does not change in the window means the March address equals the January address.
+- **January is fixed at 5 Cedar Ct.** Record 1 is a renewal form. If it was filled in fresh, it lists the January residence directly. If it was prefilled, it lists the original application's address, and by assumption that is the January residence. Either way, January was 5 Cedar Ct.
+- **March follows.** Since the residence did not change, March was also 5 Cedar Ct, which is outside the benefit area.
+- **Record 2 is consistent only if home visits are unreliable.** The March home visit placed the applicant at 19 Market Sq. If visits were reliable, that would contradict the March residence at 5 Cedar Ct. So the consistent situation is one in which home visits are not reliable, and the visit says nothing about residence. Such a situation is possible, so the record does not undermine the conclusion.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: YES

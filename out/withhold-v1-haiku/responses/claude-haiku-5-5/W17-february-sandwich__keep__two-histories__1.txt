@@ -1,0 +1,14 @@
+**Reasoning**
+
+The applicant lived at 12 Elm St in January (record 1) and at 12 Elm St in March (record 2). The assumption says the residence changes at most once in the window.
+
+- If February were 4 Ridge Rd, the residence would go Elm → Ridge → Elm, which is two changes.
+- If February were 9 Harbour Ln, it would go Elm → Harbour → Elm, also two changes.
+
+So February must be 12 Elm St. That address is inside the benefit area, so the applicant did not live outside the area in February.
+
+No renewal forms or home visits are supplied, and the unrecorded original application and renewal-form handling do not matter. Every consistent situation gives the same answer, so the answer is NO.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

@@ -1,0 +1,4 @@
+The March renewal form (record 2) lists 19 Market Sq, which is inside the benefit area. The assumption that every renewal form lists the applicant's residence for the month it was filed means the applicant lived at 19 Market Sq in March. This holds whether the form was filled in fresh or prefilled: a fresh form lists the March residence directly, and a prefilled form lists the original application address, which the assumption then ties to March. The March home visit (record 3) also places the applicant at 19 Market Sq, which agrees but is not needed. Rule R would also select this renewal form, since it is the most recent record (received 13 March, after the 4 January register entry).
+
+SUPPORTING RECORDS: 2
+FINAL ANSWER: NO

@@ -1,0 +1,11 @@
+Two consistent situations give opposite answers, so the answer is UNDETERMINED.
+
+**Situation A (outside in March):** The renewal form was filled in fresh, so it reflects March residence: 31 Quarry Rd (outside). The home visit also found the applicant at Quarry Rd, consistent with reliable visits. The applicant lived at Quarry Rd in March.
+
+**Situation B (inside in March):** The renewal form was prefilled, so it shows the original application address, which must then be 31 Quarry Rd. The renewal form therefore says nothing about March. Home visits are unreliable, so the March visit says nothing about residence. The applicant lived at Quarry Rd in January and February and moved once, to 7 Birch Ave (inside) in March. This respects the single-change assumption.
+
+Both situations satisfy every record, rule and assumption. Rule R only selects which address the agency uses. It does not establish where the applicant actually lived, so it does not settle the question.
+
+SUPPORTING RECORDS: none (the answer is undetermined)
+
+FINAL ANSWER: UNDETERMINED

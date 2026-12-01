@@ -1,0 +1,11 @@
+The applicant's March residence is 31 Quarry Rd, which is outside the benefit area.
+
+The March register entry (record 3) lists 31 Quarry Rd, and a register entry lists the applicant's residence in the month of the entry. That settles March on its own.
+
+The March renewal form (record 4) also lists 31 Quarry Rd. Under the stated assumption, every renewal form lists the applicant's residence in the month it was filed, so it independently gives the March residence as Quarry Rd. This holds whether or not the form was prefilled, because the assumption fixes what it lists for its month.
+
+The February home visit (record 2) and the January register entry (record 1) concern other months and do not affect the answer.
+
+SUPPORTING RECORDS: 3, 4
+
+FINAL ANSWER: YES

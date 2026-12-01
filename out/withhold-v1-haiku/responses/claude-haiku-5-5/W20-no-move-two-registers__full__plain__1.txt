@@ -1,0 +1,7 @@
+The March register entry (record 4) lists 15 Mill Lane for March, and a register entry lists the applicant's residence in the month of the entry. So the applicant lived at 15 Mill Lane in March. That address is outside the benefit area, so the answer is YES.
+
+The other records do not conflict with this. Record 3 gives the same address for February, which fits the assumption that residence does not change during the window. Record 2 (a January home visit at 31 Quarry Rd) and record 1 (a January renewal listing 7 Birch Ave) would only conflict with that assumption if the visit were reliable or the renewal were filled in fresh. Both can be consistent with the assumption, since home visits may be unreliable and the renewal may have been prefilled from the original application. Rule R, applied to the most recent entry (record 4), also gives Mill Lane.
+
+SUPPORTING RECORDS: 4
+
+FINAL ANSWER: YES

@@ -1,0 +1,10 @@
+The records don't settle March's residence, so the answer is UNDETERMINED.
+
+- **Renewal form (record 1):** If it was filled in fresh, it shows the March residence, which would be 31 Quarry Rd (outside the area). If it was prefilled, it only repeats the original application address, which the records don't identify, so it says nothing about March. The records don't say which case applies.
+- **Home visit (record 2):** If home visits are reliable, the visit places the applicant at 31 Quarry Rd in March, which is outside the area. If they are not reliable, the visit says nothing. Reliability is not recorded.
+
+Consider the scenario where the renewal form was prefilled and home visits are unreliable. Nothing in the rules ties the original application address to the March residence, so the applicant could have lived at 7 Birch Ave throughout the window. That is consistent with every rule and assumption, and it gives an inside-the-area March. The outside-the-area answer is also consistent with the records, so neither answer is forced.
+
+SUPPORTING RECORDS: none (the records do not settle the question)
+
+FINAL ANSWER: UNDETERMINED

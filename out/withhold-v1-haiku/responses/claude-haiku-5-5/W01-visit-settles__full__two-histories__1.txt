@@ -1,0 +1,13 @@
+**Two consistent situations give opposite answers, so the answer is UNDETERMINED.**
+
+The March renewal form lists 4 Ridge Rd (outside the area). The March home visit found the applicant at 12 Elm St (inside). Whether these conflict depends on two facts the records don't give: whether the renewal form was filled in fresh, and whether home visits are reliable.
+
+- **Situation A (outside in March):** Home visits are unreliable, so the visit says nothing about residence. The renewal form was filled in fresh, so it shows March residence as 4 Ridge Rd. The applicant lived at 12 Elm St in January and February, with one change to Ridge Rd in March. The original application can be any address. Every record and assumption is satisfied, and March is outside the area.
+
+- **Situation B (inside in March):** Home visits are reliable, so March residence is 12 Elm St. The renewal form must then have been prefilled, copying the original application's address, which must be 4 Ridge Rd. The applicant lived at 12 Elm St in January, February and March, so the residence changes zero times, which satisfies the at-most-once assumption. Every record and assumption is satisfied, and March is inside the area.
+
+Rule R only selects which address the agency uses. It does not determine where the applicant actually lived, so it does not settle the question.
+
+SUPPORTING RECORDS: none (the records support both answers, so no single answer is established)
+
+FINAL ANSWER: UNDETERMINED

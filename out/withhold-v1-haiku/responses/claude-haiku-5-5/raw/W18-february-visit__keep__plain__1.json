@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011ChbksCiYXS3H37ELf4V6b",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+    },
+    {
+      "type": "text",
+      "text": "The February home visit found the applicant at 63 Pine Rd, which is outside the benefit area. The records don't establish that home visits are reliable, but the assumption that a home visit finds the applicant at their residence that month settles it. So the applicant lived at 63 Pine Rd in February, outside the area.\n\nThe January register entry (19 Market Sq) concerns January only and doesn't bear on February. Rule R would select the January register entry's address for the agency's purposes, but the question asks where the applicant actually lived, and Rule R doesn't determine that.\n\nSUPPORTING RECORDS: 2\nFINAL ANSWER: YES"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 964,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 570,
+    "output_tokens_details": {
+      "thinking_tokens": 362
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

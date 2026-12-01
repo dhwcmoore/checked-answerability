@@ -1,0 +1,11 @@
+Because the applicant's residence does not change during the window, all three months share one address. The question is which address that is.
+
+**Situation A (outside in March):** The January home visit is reliable, so the applicant was at 88 Lakeview Dr in January, and therefore throughout the window. The March renewal form was prefilled from the original application, which lists 2 Station St. That is consistent with every record. In this situation the applicant lived outside the area in March.
+
+**Situation B (inside in March):** The residence is 2 Station St throughout. The January home visit is unreliable and says nothing about residence. The March renewal form was filled in fresh and lists 2 Station St, which matches. In this situation the applicant lived inside the area in March.
+
+Both situations satisfy every record, rule and assumption, and they give opposite answers. Rule R is an agency selection rule about which address gets used, not a fact about where the applicant lived, so it does not decide the question.
+
+The answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

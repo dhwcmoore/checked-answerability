@@ -1,0 +1,11 @@
+**Answer: UNDETERMINED**
+
+The applicant's residence is the same address in all three months, so the question reduces to where that one address is.
+
+- **Situation A (fresh renewal form):** The February renewal form was filled in fresh, so it shows February's residence as 7 Birch Ave. By constancy, the applicant lived at 7 Birch Ave in March, which is inside the area. The March home visit also found them there, which is consistent if visits are reliable. Every record and assumption holds, and the answer is NO.
+
+- **Situation B (prefilled renewal form):** The February form was prefilled, so it shows only the original application address, which must be 7 Birch Ave. That says nothing about where the applicant actually lived. Suppose the applicant lived at 31 Quarry Rd all window (outside the area). The March home visit then says nothing, because home visits are unreliable in this situation. The renewal form, the constancy assumption, and the visit record are all satisfied, and the answer is YES.
+
+Both situations fit every record, rule and assumption but give opposite answers, so the answer cannot be determined from the inputs. Rule R is irrelevant here because the question asks about actual residence, not what the agency's rule selects.
+
+FINAL ANSWER: UNDETERMINED

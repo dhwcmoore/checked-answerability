@@ -1,0 +1,13 @@
+**Answer: UNDETERMINED**
+
+The records settle what the March renewal form *says*, but not where the applicant actually lived in March.
+
+- **Situation A (outside):** The March renewal form was filled in fresh, so it shows the March residence, 4 Ridge Rd (outside). The applicant lived at Elm St in January and February and moved to Ridge Rd in March. That is one change, which the assumptions allow. No record contradicts this, so the applicant lived outside the area in March.
+
+- **Situation B (inside):** The March renewal form was prefilled, so it shows the original application address, which is 4 Ridge Rd. The original application address is not necessarily the March residence. The applicant lived at 12 Elm St in all three months. This has no residence change, and the January register entry (Elm St) is consistent with it. No home visit records exist, so reliability does not matter. Every record, rule and assumption holds, and the applicant lived inside the area in March.
+
+Both situations are consistent with every input and give opposite answers to the question. Rule R would select 4 Ridge Rd, but it is an agency selection rule, not a statement of where the applicant lived.
+
+SUPPORTING RECORDS: (none, since the answer is UNDETERMINED)
+
+FINAL ANSWER: UNDETERMINED

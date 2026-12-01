@@ -1,0 +1,19 @@
+**Reasoning**
+
+The applicant's residence is the same address in all three months, so March's residence equals February's and January's.
+
+- **Record 1 (February renewal, lists 27 Canal St):** If this form was filled in fresh, it shows the February residence as Canal St, which would make March Canal St (outside). If it was prefilled, it only copies the original application address, so it says nothing about the actual residence.
+- **Record 2 (March renewal, lists 27 Canal St):** The same logic applies. If filled in fresh, March was Canal St. If prefilled, it only reflects the original application address.
+- **Home visits:** Not supplied, and whether they are reliable is not recorded, so they add nothing.
+- **Agency Rule R:** It selects an address for the agency's purposes. It does not establish where the applicant actually lived.
+
+The records are consistent with two different situations:
+
+1. Both renewal forms were prefilled, the original application lists 27 Canal St, and the applicant actually lived at 11 Fern Row or 3 Hill Rise (inside the area) in every month of the window.
+2. At least one form was filled in fresh, which places the applicant at 27 Canal St (outside the area) in March.
+
+Because the records allow March to be either outside or inside the area, they do not settle the question.
+
+SUPPORTING RECORDS: not applicable, since the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

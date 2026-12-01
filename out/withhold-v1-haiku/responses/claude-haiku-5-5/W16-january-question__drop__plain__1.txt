@@ -1,0 +1,14 @@
+The records don't settle where the applicant lived in January, so the answer is UNDETERMINED.
+
+- **Record 1 (January renewal form, lists 27 Canal St):** If the form was filled in fresh, it shows January's residence as 27 Canal St, which is outside the area. If it was prefilled, it only shows the original application address, which would then have to be 27 Canal St. A prefilled form says nothing about where the applicant actually lived in January.
+- **Record 2 (February home visit, found at 27 Canal St):** If home visits are reliable, this places the applicant at 27 Canal St in February. Reliability is not recorded, so this is not conclusive.
+
+Two complete situations are consistent with all the records and assumptions:
+1. January at 27 Canal St (outside). The renewal form was filled in fresh, and the visit is reliable.
+2. January at 11 Fern Row (inside). The renewal form was prefilled from an original application at 27 Canal St, the visit is reliable, and the applicant moved once, in February. The single move is permitted by the assumption that the residence changes at most once.
+
+Since both possibilities fit, the question is not settled.
+
+SUPPORTING RECORDS: (none; the records do not settle the answer)
+
+FINAL ANSWER: UNDETERMINED

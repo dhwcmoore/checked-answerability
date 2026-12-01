@@ -1,0 +1,11 @@
+**Answer: UNDETERMINED.** Two consistent situations give opposite answers.
+
+**Situation A (inside the area in February):** The February renewal form was filled in fresh, so it shows the February residence: 19 Market Sq (inside). The February home visit then cannot be reliable, because a reliable visit would have found the applicant at 63 Pine Rd, which contradicts the renewal form. So home visits are unreliable here. The January register entry (19 Market Sq) is consistent with this, and the original application can list any address. Every record, rule and assumption holds.
+
+**Situation B (outside the area in February):** The applicant lived at 63 Pine Rd in February. The home visit is reliable and finds the applicant there, as the assumption requires. The February renewal form cannot have been filled in fresh, since it would then show Pine Rd, not Market Sq. So it was prefilled, which means the original application lists 19 Market Sq. That is allowed, since the records do not say which address the application lists. The January register entry is still consistent. Every record, rule and assumption holds.
+
+Rule R selects an address for administrative purposes but does not determine where the applicant actually lived, so it does not rule out either situation. Because the two situations agree with all the inputs and give opposite answers, the question cannot be settled.
+
+SUPPORTING RECORDS: none (the answer is UNDETERMINED)
+
+FINAL ANSWER: UNDETERMINED

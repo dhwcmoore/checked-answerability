@@ -1,0 +1,13 @@
+The records don't settle where the applicant lived in March, so the answer is UNDETERMINED.
+
+- **Constant residence:** The assumption that residence doesn't change in the window means the March residence equals the January residence.
+- **Home visit (record 1):** This places the applicant at 88 Lakeview Dr, outside the area, in January. That supports "outside" only if home visits are reliable, which the records do not say.
+- **Renewal form (record 2):** If filled in fresh, it places the applicant at 2 Station St, inside the area, in March. If prefilled, it only repeats the original application address, which could be any of the three addresses. So it doesn't settle the question either.
+- **Consistent accounts exist for both answers:**
+  - *Outside:* Visits are reliable and the January visit holds. The March form is then prefilled with Lakeview as the original address, which is a permitted address.
+  - *Inside:* Visits are unreliable, so the January visit tells us nothing. The March form is filled in fresh and lists Station St.
+- **Rule R:** It selects the most recent record's address (record 2, Station St), but it describes what the agency uses, not where the applicant lived, so it doesn't determine the answer.
+
+SUPPORTING RECORDS: not applicable, since the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

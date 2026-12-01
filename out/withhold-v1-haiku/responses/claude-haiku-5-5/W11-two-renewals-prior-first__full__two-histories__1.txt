@@ -1,0 +1,14 @@
+The applicant's residence was the same address in all three months, and the original application lists that address. Consider each renewal form:
+
+- **Record 1 (January renewal, lists 5 Cedar Ct):** If it was filled in fresh, the applicant lived at Cedar Ct in January. If it was prefilled, it copies the original application, so the original application lists Cedar Ct. Either way the residence is Cedar Ct.
+- **Record 3 (March renewal, lists 5 Cedar Ct):** The same reasoning applies, so the residence is Cedar Ct.
+
+So in every consistent situation the applicant lived at 5 Cedar Ct throughout the window. That address is outside the benefit area.
+
+The home visits (records 2 and 4) place the applicant at 19 Market Sq. If home visits were reliable, that would contradict the constant Cedar Ct residence. So in every consistent situation the home visits are unreliable and say nothing about residence. Rule R is also irrelevant to the actual answer, since it only selects the most recent register entry or renewal form, which is record 3, giving Cedar Ct.
+
+No consistent situation gives a different answer, so the answer is YES.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: YES

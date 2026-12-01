@@ -1,0 +1,8 @@
+The applicant lived at 27 Canal St (outside the benefit area) in March.
+
+Register entry 1 places the applicant at 11 Fern Row in January. Register entry 3 places them at 27 Canal St in February. So the residence changed between January and February. The assumption that the residence changes at most once in the window then rules out any further change, so March must match February: 27 Canal St.
+
+The March renewal form (record 4) also lists 27 Canal St, which agrees, but it only reliably reflects March's residence if it was filled in fresh. The answer does not depend on it. The home visit (record 2) would place the applicant at 3 Hill Rise in January, which conflicts with record 1. That suggests home visits are unreliable, so it does not affect the conclusion.
+
+SUPPORTING RECORDS: 1, 3
+FINAL ANSWER: YES

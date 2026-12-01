@@ -1,0 +1,12 @@
+**Reasoning**
+
+1. **January:** Register entry 1 lists 11 Fern Row, and a register entry gives the residence for its month. So the applicant lived at Fern Row (inside) in January.
+2. **February:** Register entry 3 lists 27 Canal St, so the applicant lived at Canal St (outside) in February.
+3. **March:** The assumption says the residence changes at most once in the window. The January-to-February move already uses that one change, so the applicant stayed at Canal St in March.
+4. **Consistency check:** Home visit 2 places the applicant at Hill Rise in January, but the January residence is Fern Row. So home visits must be unreliable in this situation. That is allowed, since reliability is not recorded and the rules let a visit say nothing. The renewal form (record 4) is consistent either way: if it was filled in fresh, it lists Canal St for March, and if it was prefilled, the original application must be Canal St. Rule R concerns which address the agency selects, not where the applicant lived, so it does not change the residence answer.
+
+Every consistent situation therefore has the applicant at 27 Canal St (outside the area) in March. No two consistent situations give opposite answers.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: YES
