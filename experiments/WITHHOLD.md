@@ -84,11 +84,11 @@ The specification declares the one model this run is for, and preparation copies
 | System name | `claude-sonnet-5-5` |
 | Provider and endpoint | Anthropic Messages API, `https://api.anthropic.com`, API version `2026-10-21` |
 | Model identifier | `claude-sonnet-5-5` |
-| Decoding | Provider defaults: no temperature, top_p, top_k or thinking parameter is sent |
-| Output token limit | 4,000, sent as `max_tokens` |
+| Decoding | Provider defaults: no temperature, top_p, top_k, thinking or effort parameter is sent. Claude Sonnet 5.5 thinks adaptively by default at its default effort, so on any request it may reason before it answers |
+| Output token limit | 16,000, sent as `max_tokens`; thinking tokens count toward it |
 | Replies | One per item: 120 calls, each a single user message in a fresh conversation |
 
-The runner refuses a system the manifest does not declare, and settings that differ from the declaration, before it sends or writes anything; a different model needs a new specification and a new run. It records the settings it used in `responses/NAME/system.json` and keeps every raw API response, and scoring marks any model system whose recorded settings do not match its declaration. The token limit is twice that of paired-v1 because the reply now names its supporting records and, under the second condition, describes two situations.
+The runner refuses a system the manifest does not declare, and settings that differ from the declaration, before it sends or writes anything; a different model needs a new specification and a new run. It records the settings it used in `responses/NAME/system.json` and keeps every raw API response, and scoring marks any model system whose recorded settings do not match its declaration. Only the visible text of a reply is scored; any thinking the model does stays in the raw response and is not read. The registration first set the token limit at 4,000. Before any model was queried, it was raised to 16,000 in a separate commit, once it was clear that this model thinks by default and that its thinking counts toward the limit: at 4,000 a reply on a harder case could be cut off before its final line and count as unparseable. The limit is a ceiling, not a target, and the scores report every truncated reply.
 
 ## Secondary measures
 

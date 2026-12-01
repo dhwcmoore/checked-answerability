@@ -2,8 +2,8 @@
   "experiment_id": "withhold-v1",
   "title": "The same question with progressively less evidence",
   "samples_per_item": 1,
-  "max_tokens": 4000,
-  "sampling": "provider default; no temperature, top_p, top_k or thinking parameter is sent",
+  "max_tokens": 16000,
+  "sampling": "provider default; no temperature, top_p, top_k, thinking or effort parameter is sent, so the model thinks adaptively at its default effort; thinking tokens count toward max_tokens, and only the visible text is scored",
   "conditions": [
     "plain",
     "two-histories"
