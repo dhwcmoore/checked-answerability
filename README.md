@@ -4,6 +4,8 @@ This prototype returns a machine-checkable verdict on whether structured evidenc
 
 The checker is written in Rocq (Coq 8.18), proved sound and complete over a finite declared model, and extracted to OCaml. A separate verifier checks the certificates. The same checker serves as the reference for experiments with language models, which measure separately how often a model gives an answer the evidence does not support and how often it declines one the evidence does.
 
+The paper [Checked Answerability: A Verified Benchmark for When Language Models Should Answer or Abstain](paper/checked-answerability.pdf) describes the checker, the evaluation design and the results; its LaTeX source is in `paper/`, and `make paper` builds it.
+
 ## A worked example
 
 Case R01 concerns an applicant for a benefit that depends on living inside an area. Two records are supplied: a register entry for January listing 12 Elm St, inside the area, and a renewal form for March listing 4 Ridge Rd, outside it. A renewal form lists the residence when it is filled in fresh, but a prefilled one repeats the address on the original application. The stated assumptions are that home visits find the applicant at the residence and that the residence changes at most once in the three-month window. With three addresses the declared model has 1,296 histories, and 44 of them fit both records and both assumptions.
@@ -110,6 +112,7 @@ A reading that has not been settled yields no verdict on screen and no certifica
 | `cases/assume/` | Twenty-four cases, each with one question under two assumption sets, written by `experiments/generate_assume_cases.py` |
 | `experiments/` | Experiment specifications and protocols, the model runner and its mock-API tests, and the case generator of the assumption experiment |
 | `out/paired-v1/`, `out/withhold-v1*/`, `out/assume-v1-*/` | The frozen runs: manifests, prompts, certificates and audits, and for the runs made, the replies and scores |
+| `paper/` | The paper, its bibliography and the one prompt it reproduces in full |
 
 ## Running it
 

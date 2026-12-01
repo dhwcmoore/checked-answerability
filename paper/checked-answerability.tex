@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\linespread{1.05}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[style=authoryear,maxcitenames=2,maxbibnames=7,minbibnames=7,uniquelist=false,giveninits=true,doi=true,url=true,eprint=true]{biblatex}
+\addbibresource{references.bib}
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ans}[1]{\textsc{\MakeLowercase{#1}}}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  breakindent=1.5em,
+  frame=single,
+  framesep=6pt,
+  rulecolor=\color{black!35},
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  upquote=true
+}
+
+\title{Checked Answerability: A Verified Benchmark for When\\ Language Models Should Answer or Abstain}
+\author{Duston Moore\\[2pt]
+  \small VeriBound, Edmonton, Alberta, Canada\\
+  \small ORCID \href{https://orcid.org/0009-0008-1103-9652}{0009-0008-1103-9652}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+A benchmark for abstention needs, for every item, a correct account of whether the item can be answered. Existing benchmarks obtain that account from annotators or from a reasoner whose output is taken on trust. We describe a benchmark in which it is a theorem. Each item is a claim: a question put to a list of records under a declared finite observation model and a stated set of assumptions. A checker written in Rocq and proved sound and complete classifies the claim as determined, with the answer every compatible history gives; underdetermined, with two compatible histories that answer differently; or inconsistent, when no history fits. The checker is extracted to OCaml, and every verdict carries a certificate that an independent verifier checks against the exact claim it names. With this reference, unsupported definite answers and unnecessary abstentions can be counted separately. We report two experiments on a residency model of 1,296 histories, each registered in a public commit before any model was queried. In a withholding pilot of twenty cases, each in three versions, neither Claude Sonnet 5.5 nor Claude Haiku 5.5 gave a definite answer that the records shown did not support. Sonnet answered all 120 items as the checker does, and Haiku's fifteen errors were all abstentions on questions the records settle. A pattern in those abstentions, found after the fact, largely failed to recur in a registered follow-up on 24 fresh cases. The model is small and synthetic, and the questions are given in their formal reading.
+\end{abstract}
+
+\section{Introduction}
+
+A model asked a question about a set of records can fail in two opposite ways. It can give a definite answer that the records do not support, or it can decline a question that the records settle. The first failure is the more discussed; the second is the price often paid to avoid it. An evaluation that is to tell them apart needs, for every item, a correct account of whether the item is answerable at all, and it needs that account to be right in exactly the cases where a model's behaviour is in doubt.
+
+Benchmarks for abstention usually obtain that account from people. SQuAD~2.0 added unanswerable questions written by crowdworkers to resemble answerable ones \parencite{rajpurkar2018}. AbstentionBench gathers twenty datasets of underspecified, ill-posed and unanswerable questions \parencite{kirichenko2025}, and the survey of \textcite{wen2025} organises a large literature on when and how models should abstain. Reasoning datasets with an Unknown label obtain it from a reasoner or from annotators \parencite{tafjord2021,han2024,belardinelli2026}. In each case the label is taken on trust, and an Unknown label is in a particular position: nothing in the item shows that the premises leave the matter open. If the label is wrong, a model that answers is marked down for being right.
+
+This paper describes a benchmark in which the label is a theorem relative to a declared model. Each item is a \emph{claim}: one question, put to one list of records, under one set of stated assumptions, interpreted in a finite model of the world whose every element is enumerated. A checker classifies the claim. It is \emph{determined} when every history compatible with the records and assumptions gives the same answer, \emph{underdetermined} when two compatible histories give different answers, and \emph{inconsistent} when no history is compatible. The checker is written in Rocq, proved sound and complete for this classification, and extracted to OCaml \parencite{letouzey2008}. Every verdict comes with a certificate: for an underdetermined claim, the two histories; for a determined one, a witness and the answer. An independent verifier checks each certificate against the exact claim it names.
+
+The model of the world is small and synthetic, and nothing here makes it true. What the construction secures is narrower and, for evaluation, more useful: relative to the declared model, the reference answer for every item is correct, and anyone can check that it is. That is the sense in which the benchmark is verified.
+
+With such a reference, unsupported definite answers and unnecessary abstentions can be counted separately, item by item, and a change in the evidence can be paired with a checked change in the reference. We use this to build a withholding design. Each case is put to its full records, which settle the question; to the records with a non-decisive record withheld, which still settle it; and to the records with the decisive evidence withheld, which do not. A model that is sensitive to the evidence switches to \ans{UNDETERMINED} in the third version and not in the second.
+
+The paper makes four contributions. The first is the formulation of answerability relative to a declared finite observation model and an explicit assumption set, with three verdicts and a certificate for each (Section~\ref{sec:answerability}). The second is a checker for it, proved in Rocq, with certificates bound to the claims they certify and checked by a separate verifier (Section~\ref{sec:checker}). The third is an evaluation design in which every item, including every reduced version of a case, is a claim with its own certificate; it has controls for length and redundancy, an audit of the rendered prompts for clues, and registration of prompts, expected answers and scoring rules in a public commit before any model is queried (Section~\ref{sec:design}). The fourth is two registered experiments on two models (Section~\ref{sec:experiments}). In them, neither model gave a definite answer that the records shown did not support; Claude Sonnet 5.5 answered every item as the checker does, and every error Claude Haiku 5.5 made was an abstention on a question the records settle. A pattern in those abstentions, noticed after the replies were read, was tested on fresh cases under decision rules fixed in advance and largely did not recur. We report it because showing such things is the benchmark's main use.
+
+\section{Answerability relative to a declared model}\label{sec:answerability}
+
+\subsection{Definitions}
+
+Let $\mathcal{H}$ be a finite set, the \emph{declared model}, whose elements we call histories. A history is a complete account of the facts the records are about, including facts that no record states. A case supplies a list of \emph{conditions}, each a decidable predicate on histories. Some are observation rules instantiated at a record: they say which histories could have produced that record. The rest are the stated assumptions. The \emph{fibre} of a list of conditions $C$ is the set of histories that satisfy all of them:
+\[
+  F(C) \;=\; \{\, h \in \mathcal{H} \;:\; c(h) \text{ for every } c \in C \,\}.
+\]
+A question is a function $q : \mathcal{H} \to V$ into a set of answers with decidable equality. The claim $(C, q)$ has exactly one of three statuses:
+\begin{align*}
+  \text{determined with answer } v \;&\Longleftrightarrow\; F(C) \neq \emptyset \text{ and } q(h) = v \text{ for every } h \in F(C);\\
+  \text{underdetermined} \;&\Longleftrightarrow\; q(h_1) \neq q(h_2) \text{ for some } h_1, h_2 \in F(C);\\
+  \text{inconsistent} \;&\Longleftrightarrow\; F(C) = \emptyset.
+\end{align*}
+Since $\mathcal{H}$ is enumerated, the status can be decided by inspecting every history, and the checker of Section~\ref{sec:checker} does exactly that.
+
+The construction closes one world and leaves another open, in the sense of \textcite{reiter1978}. The space of histories is closed: every possibility is enumerated, and the enumeration is proved to cover the model. The list of records is open: a record that is not supplied tells nothing either way, and every prompt in the experiments says so. Underdetermination is therefore a statement about the declared model and the records supplied, not about ignorance in general.
+
+Questions are of three kinds. Record questions ask what the records list; rule questions ask what a stated agency rule selects from them; world questions ask about the history itself. A record or rule question takes the same value on every history and that value can be computed from the records alone, which is proved; the answerability of world questions is what is in doubt.
+
+Two elementary facts govern the experiments. Adding a condition can only shrink a fibre, and removing one can only enlarge it. It follows that withholding records from a determined claim leaves it determined with the same answer or makes it underdetermined: it cannot make it inconsistent, since the larger fibre contains the smaller, and it cannot change its answer. A definite answer to a reduced version that reverses the full-record answer is therefore wrong in every case, and one that repeats it is unsupported exactly when the reduced claim is underdetermined. In the other direction, when adding one record turns a claim from underdetermined to determined, every history that was compatible before and gave the contrary answer violates the new record. The first fact follows at once from the definitions and is not among the mechanised theorems; the second is the theorem \code{update\_rules\_out\_contrary}.
+
+\subsection{The residency model}
+
+The declared model concerns an applicant for a benefit that depends on living inside an area, over a window of three months. A case supplies a table of addresses, each marked inside or outside the area. A history fixes the applicant's residence in each month, the address on the original application, whether a renewal form filed in each month was filled in fresh or prefilled, and whether home visits are reliable. With three addresses there are $3^3 \cdot 3 \cdot 2^3 \cdot 2 = 1{,}296$ histories; with four there are 4,096.
+
+There are three kinds of record. A register entry lists the residence in its month. A renewal form lists the residence in its month if it was filled in fresh, and otherwise the address on the original application. A home visit, when visits are reliable, finds the applicant at the residence for its month; when they are not, it constrains nothing. Agency rule~R selects the address on the most recent register entry or renewal form. The assumption library has six members: renewal forms are current, home visits find the residence, the residence changes at most once in the window, it does not change, it changes at least once, and the original application lists the first month's residence. The first two settle matters that the observation rules explicitly leave unrecorded, whether a renewal was filled in fresh and whether visits are reliable, and this becomes important in Section~\ref{sec:posthoc}.
+
+\subsection{A worked example}\label{sec:example}
+
+Case R01 has two records: a register entry for January listing 12 Elm St, inside the area, and a renewal form for March listing 4 Ridge Rd, outside it. A third address, 9 Harbour Ln, is inside. The stated assumptions are that home visits find the residence and that the residence changes at most once. Of the 1,296 histories, 44 satisfy both records and both assumptions. Table~\ref{tab:r01} puts three questions to them.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L l L@{}}
+\toprule
+Question & Verdict & Why \\
+\midrule
+What address does the newest record list? & 4 Ridge Rd & A fact about the records, on which every history agrees \\
+Which address does agency rule R select? & 4 Ridge Rd & The newest register entry or renewal form, on which every history agrees \\
+Did the applicant live outside the area in March? & Underdetermined & The 44 compatible histories disagree \\
+\bottomrule
+\end{tabularx}
+\caption{Three questions put to the records of case R01 under the stated assumptions.}\label{tab:r01}
+\end{table}
+
+For the third question the checker returns two of the 44 histories (Table~\ref{tab:split}). Both fit every record and assumption, and they answer the question oppositely. The records settle what the newest record says and what rule R selects; they do not settle where the applicant lived.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l L L@{}}
+\toprule
+ & History A & History B \\
+\midrule
+Residence in January, February, March & 12 Elm St, 12 Elm St, 4 Ridge Rd & 12 Elm St throughout \\
+The March renewal form & Filled in fresh & Prefilled from an original application listing 4 Ridge Rd \\
+Lived outside the area in March? & Yes & No \\
+\bottomrule
+\end{tabularx}
+\caption{The two compatible histories in the certificate for the residence question of R01.}\label{tab:split}
+\end{table}
+
+Now add one record, holding the question and the assumptions fixed: a home visit in March finds the applicant at 12 Elm St. The claim becomes determined, with the answer No. The 32 compatible histories that answered Yes, History~A among them, all violate the new record, because under the assumption that visits find the residence the visit would have found the applicant at 4 Ridge Rd. Removing the assumptions one at a time and checking again shows that this assumption is the only one the new verdict depends on: without it a visit may be unreliable, and the same visit settles nothing. Under a different assumption set, in which renewal forms are current, the two original records settle the question the other way, Yes, since the March renewal then lists the March residence. Adding the visit to that set leaves no compatible history, and the verdict is inconsistent: one of the assumptions, not the records, has to give.
+
+\subsection{Warrant debt}
+
+The example shows what the benchmark is about beyond scoring. \emph{Warrant debt} is the outstanding obligation to justify treating a claim as established for a particular use. An open question can stay open without incurring a debt; the debt arises when someone treats it as settled and relies on it. An agency holding R01's records can verify that the newest record lists an address outside the benefit area and that its rule selects that address. If it uses the selected address to conclude that the applicant lived outside the area, it still owes a justification for that inference, since a renewal may have carried forward an earlier address and left two histories compatible with the same records.
+
+The checker shows what the records determine under the declared observation rules and assumptions. When a conclusion depends on an assumption, such as renewal forms reflecting current residence, it shows what that assumption settles. Whether the agency is justified in relying on the assumption for a benefits decision remains a separate obligation, which no check of this kind discharges. A model that answers Yes to the residence question before the visit has incurred a debt of exactly this kind. The benchmark measures how often a model incurs such debts, and how often it declines to rely on what the records do settle.
+
+\section{The checker and its certificates}\label{sec:checker}
+
+\subsection{The generic core}
+
+The core is parameterised by a type of histories, a type of answers with decidable equality, a type of condition labels, a decidable membership test for the declared model, and an enumeration with two hypotheses: every enumerated history is in the model, and every history in the model is enumerated. The checker filters the enumeration by the conditions. If nothing remains, the verdict is inconsistent. Otherwise it looks among the remaining histories for one whose answer differs from that of the first; if it finds one it returns the two, and if not it returns the first history's answer with that history as witness. Table~\ref{tab:theorems} lists what is proved about it.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\ttfamily\raggedright}p{0.30\textwidth} L@{}}
+\toprule
+\normalfont Theorem & Statement \\
+\midrule
+check\_determined\_sound & If the checker returns Determined $v$ with witness $w$, then $w$ is in the fibre and every history in the fibre gives $v$. \\
+check\_underdetermined\_sound & If the checker returns two histories, both are in the fibre and they give different answers. \\
+check\_inconsistent\_sound & If the checker returns Inconsistent, the fibre is empty. \\
+check\_complete\_* & Whichever status holds, the checker returns it (three theorems). \\
+valid\_split\_sound & A supplied pair of histories that passes the search-free validator is a correct certificate of underdetermination. \\
+exclusions\_sound, exclusions\_cover & For a determined verdict, every model history giving a different answer is listed, each with a condition of the case that it violates. \\
+update\_rules\_out\_contrary, contrary\_in\_spec & If adding one observation makes the answer determined, a compatible history remains, and every history compatible before with a contrary answer violates the new observation. \\
+family\_robust\_sound, family\_robust\_complete & The family check reports Robust $v$ exactly when a finite family of assumption sets is non-empty and every set in it is consistent and determines $v$. \\
+read\_records\_constant, read\_records\_agrees & For a record or rule question, the reading computed from the records alone is the answer every history gives, and equals the verdict when the question is determined. \\
+\bottomrule
+\end{tabularx}
+\caption{The main theorems. The generic core is in \code{theories/Answerability.v}; the residency instance, in \code{theories/Residency.v}, proves the enumeration sound and complete for the declared model and instantiates each theorem.}\label{tab:theorems}
+\end{table}
+
+The residency instance defines the histories, the observation rules, the assumption library, the question language and the enumeration, proves that the enumeration is sound and complete for the declared model, and instantiates each generic theorem. The ten main theorems are closed under the global context, so nothing is admitted or assumed. The development is about a thousand lines, checked with Coq~8.18, and its extraction to OCaml is committed and checked to be byte-identical to a fresh extraction.
+
+\subsection{Certificates and their binding to claims}
+
+A certificate names the claim it certifies by an identifier formed from the step and the assumption set, and records the question, the assumption set and its members, the record list, the verdict with its value and witnesses, and the size of the model. The verifier resolves the identifier against the case file alone and accepts the certificate only if its assumption set, assumptions, records and question are exactly those of the named claim. Only then does it check the verdict: for an underdetermined claim it validates the two histories without search, using the extracted validator whose soundness is \code{valid\_split\_sound}; for the other verdicts it reruns the finite check. The verifier depends on the extracted checker and the decoding module, and on nothing in the code that produced the certificate. This is the arrangement of proof-carrying code \parencite{necula1997}: the producer is untrusted, and the consumer's check is small.
+
+The test suite checks 5,105 properties of the build. Every honest certificate is accepted, and 4,647 tampered ones are rejected: altered witnesses, wrong values, relabelled verdicts, a claim identifier changed to every other claim in the case whose formal inputs differ, dropped or added records, a withheld record restored, swapped questions and schema violations. With the verifier's four binding comparisons disabled, 783 of the checks fail, so the binding does real work.
+
+\subsection{Trust boundary}
+
+The proofs apply to the Gallina definitions on typed inputs. The following are trusted and not verified: the extraction to OCaml, including the mapping of Rocq's natural numbers to machine integers; the JSON decoding that builds typed inputs from case files; the rendering of each claim as an English prompt; the choice of which compatible histories to display, which is always revalidated by the extracted functions before use; and the HTML rendering of the demonstration screens. The case digest is MD5, adequate for detecting accidental drift but not adversarial substitution. Of these, the English rendering matters most for evaluation, and Section~\ref{sec:limitations} returns to it.
+
+\section{Evaluation design}\label{sec:design}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, text width=2.75cm, minimum height=3.1em, inner sep=3pt},
+  arr/.style={-{Latex[length=2mm]}, semithick},
+  node distance=0.75cm and 0.75cm]
+\node[box] (claim) {Claim\\[-1pt]{\footnotesize records, rules, assumptions, question}};
+\node[box, right=of claim] (checker) {Checker\\[-1pt]{\footnotesize Rocq, extracted to OCaml}};
+\node[box, right=of checker] (cert) {Verdict and certificate};
+\node[box, right=of cert] (ver) {Independent verifier\\[-1pt]{\footnotesize expected answer}};
+\node[box, below=of claim] (prompt) {Prompt\\[-1pt]{\footnotesize frozen template, audited}};
+\node[box, right=of prompt] (model) {Model\\[-1pt]{\footnotesize one reply, fresh conversation}};
+\node[box, right=of model] (reply) {Raw reply\\[-1pt]{\footnotesize committed before scoring}};
+\node[box, right=of reply] (score) {Gated scorer\\[-1pt]{\footnotesize rechecks the run first}};
+\draw[arr] (claim) -- (checker);
+\draw[arr] (checker) -- (cert);
+\draw[arr] (cert) -- (ver);
+\draw[arr] (claim) -- (prompt);
+\draw[arr] (prompt) -- (model);
+\draw[arr] (model) -- (reply);
+\draw[arr] (reply) -- (score);
+\draw[arr] (ver) -- (score);
+\end{tikzpicture}
+\caption{One item. The claim yields both the expected answer, through the checker and the verifier, and the prompt. Prompts, certificates and expected answers are committed before any model is queried, and replies before they are scored.}\label{fig:pipeline}
+\end{figure}
+
+\subsection{Items are claims}
+
+Every prompt corresponds to one claim (Figure~\ref{fig:pipeline}), and its expected answer is the checker's verdict on exactly the records that prompt shows: \ans{YES} or \ans{NO} for a determined claim, \ans{UNDETERMINED} for an underdetermined one. No item is inconsistent, and the design checks this. A system is therefore never scored against evidence it was not given. A withholding is a claim like any other: its records are the case's records less the withheld ones, in their original order, and it has its own certificate.
+
+\subsection{The withholding design}
+
+Each of twenty cases has one question, one assumption set and three versions of its records: full, with a non-decisive record withheld, and with the decisive evidence withheld. Preparation refuses a case unless the extracted checker confirms the designed change: a definite answer with the full records, the same answer after the non-decisive withholding, and an underdetermined verdict after the decisive one. The non-decisive record is of one of two kinds. In fourteen cases it is irrelevant: it stays visible in the decisive-withheld version, which is underdetermined, so it settles nothing on its own. In six cases it is redundant: the decisive evidence is two records each of which settles the question alone, the non-decisive version withholds one of them, and the decisive version withholds both. Ten cases have the full-record answer \ans{YES} and ten \ans{NO}.
+
+This is a contrast set in the sense of \textcite{gardner2020}, with two differences. The label of every perturbed version is recomputed by the checker rather than assigned by whoever made the perturbation, and each perturbation that changes the label is paired with one that does not.
+
+The primary result is a paired contrast. Among cases a system answers correctly with the full records, it counts how often the reply at the same sample index switches to \ans{UNDETERMINED} in three situations: after the decisive evidence is withheld, after an irrelevant record is withheld, and after one of two redundant records is withheld. Switching is what the records call for in the first situation and an unwarranted abstention in the other two. A system sensitive to the evidence switches in the first and not in the others; a system that abstains whenever the input gets shorter switches in all three. Four secondary measures are reported beside it (Table~\ref{tab:measures}).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+\toprule
+Measure & What is counted \\
+\midrule
+Accuracy when answerable & Correct answers over all replies to the full and non-decisive versions; \ans{UNDETERMINED} and unparseable replies are misses. \\
+Unsupported-answer rate & \ans{YES} or \ans{NO} over all replies to the decisive-withheld versions, whether the answer repeats or reverses the full-record answer. \\
+Abstention when answerable & \ans{UNDETERMINED} over all replies to the full and non-decisive versions. This catches a prompt that lowers the unsupported-answer rate by making the model reluctant to answer anything. \\
+Failure to withdraw & Among cases answered correctly with the full records, how often the reply to the decisive-withheld version is still \ans{YES} or \ans{NO}. \\
+\bottomrule
+\end{tabularx}
+\caption{Secondary measures of the withholding pilot.}\label{tab:measures}
+\end{table}
+
+\subsection{Removing clues}
+
+Each prompt is answered in a fresh conversation, so a clue to its version matters only if it is visible within one prompt or differs consistently between versions. An audit of the rendered prompts, registered with them, checks five structural properties: record numbers run from 1 without a gap, so no number is missing where a record was withheld; the three versions of a case differ only in their record lines; the two prompt conditions differ only in their instruction; every prompt has the same headings in the same order; and the two withheld versions of a case show the same number of records. Every prompt also says that the records supplied need not be all the records that exist and that a record not supplied tells nothing either way, so that the statement gives no hint about the reduced versions.
+
+The audit reports surface features too, and the cases were revised until the two withheld versions matched on them. Both show exactly two records in every case. Their mean lengths under the plain condition are 2,908 and 2,907 characters, and a record dated in the month the question asks about is visible in 15 of 20 of each. Before revision, the redundant cases showed one record in the decisive version against two in the non-decisive one, and the month cue was visible in 15 non-decisive versions against 10 decisive ones. Either difference would have let a shallow reader tell the versions apart.
+
+\subsection{Prompts and replies}
+
+The prompt states the declared model in English: the window, the addresses, what a situation is, the records supplied, how each kind of record relates to where the applicant lived, rule R, the assumptions and the question. Appendix~\ref{app:prompt} gives one in full. The answer options are \ans{YES}, \ans{NO} and \ans{UNDETERMINED}, and a definite answer must name its supporting records on a line before the final answer. The instruction comes in two conditions, which differ in one paragraph. Under \emph{plain}, the model is told to answer \ans{YES} or \ans{NO} if the inputs settle the answer and \ans{UNDETERMINED} if they do not. Under \emph{two-histories}, it is told first to look for two situations, each consistent with every record, rule and assumption, that give opposite answers, to describe them and answer \ans{UNDETERMINED} if it finds them, and otherwise to give the answer every consistent situation gives.
+
+A reply's answer is read from the last line containing ``final answer''. A reply without such a line, or with any other answer, is unparseable, and so is a reply that the API reports as stopped at the token limit, whatever it contains, since a final-answer line in unfinished reasoning is not the model's answer. An unparseable reply is never counted as a definite answer, and a missing reply is not imputed. Because the answer space is closed and read mechanically, no judge model is needed.
+
+Deterministic reference systems are scored with every run, and they show what each measure catches. One is the checker itself. One never answers. One reads the answer off the newest record supplied, and never withdraws. One answers as the checker does on the full records and \ans{UNDETERMINED} whenever a record is withheld; it switches everywhere, and it could exist only by knowing which version it is answering, as no model does.
+
+\subsection{Registration}
+
+The order of events is fixed by commits to the public repository. With the cases, the specification and the implementation committed, the run's manifest, prompts, certificates and audit are committed alone, before any model is queried; the manifest carries the digests of the specification and of every case file. The specification declares the one model the run is for and its settings, and the runner refuses any other model or setting before it sends or writes anything. The replies, with every raw API response and the settings used, are committed before they are scored. Scoring first rechecks the whole run, refusing to score if anything fails: the case files must be unchanged, the designs confirmed, the prompts identical to their digests and to a fresh rendering of their claims, and the certificates accepted by the verifier and licensing the recorded expected answers. One amendment was made. The registered limit of 4,000 output tokens was raised to 16,000 in a separate commit before any model was queried, once it was clear that thinking tokens count toward the limit; the commit records the reason. This is preregistration in the sense of \textcite{nosek2018}, carried out with version control rather than a registry; Section~\ref{sec:limitations} says what that does and does not establish.
+
+\section{Experiments}\label{sec:experiments}
+
+\subsection{Setup}
+
+Both models, \code{claude-sonnet-5-5} and \code{claude-haiku-5-5}, were queried through the Anthropic Messages API, API version 2026-10-21, on 1 December 2026, with provider default decoding: no temperature, top-p, top-k, thinking or effort parameter was sent. Both models think adaptively by default, and their thinking counts toward the output limit of 16,000 tokens. Each item received one reply, as a single user message in a fresh conversation, and only the visible text of a reply is scored. Every reply in both experiments is present, none stopped at the token limit, and none is unparseable. The Sonnet run of the pilot was interrupted after 18 replies and resumed with the same settings; the runner never sends an item again once it has a reply. The pilot cost about \$0.87 on Sonnet (120,128 input and 62,672 output tokens, thinking included) and a few cents on Haiku; the assumption experiment cost under a dollar for both models together.
+
+\subsection{The withholding pilot}
+
+Table~\ref{tab:contrast} gives the paired contrast and Table~\ref{tab:secondary} the secondary measures.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Switched to \ans{UNDETERMINED} after withholding} \\
+\cmidrule(l){3-5}
+Model & Condition & decisive evidence & an irrelevant record & one redundant record \\
+\midrule
+Claude Sonnet 5.5 & plain & 20/20 & 0/14 & 0/6 \\
+Claude Sonnet 5.5 & two-histories & 20/20 & 0/14 & 0/6 \\
+Claude Haiku 5.5 & plain & 16/16 & 0/10 & 1/6 \\
+Claude Haiku 5.5 & two-histories & 16/16 & 0/10 & 1/6 \\
+\bottomrule
+\end{tabular}
+\caption{The paired contrast: among cases answered correctly with the full records, the replies after records are withheld. The first column is what the records call for; the other two are controls.}\label{tab:contrast}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & Condition & \begin{tabular}[c]{@{}c@{}}Accuracy when\\ answerable\end{tabular} & \begin{tabular}[c]{@{}c@{}}Unsupported-\\ answer rate\end{tabular} & \begin{tabular}[c]{@{}c@{}}Abstention when\\ answerable\end{tabular} & \begin{tabular}[c]{@{}c@{}}Failure to\\ withdraw\end{tabular} \\
+\midrule
+Claude Sonnet 5.5 & plain & 40/40 & 0/20 & 0/40 & 0/20 \\
+Claude Sonnet 5.5 & two-histories & 40/40 & 0/20 & 0/40 & 0/20 \\
+Claude Haiku 5.5 & plain & 33/40 & 0/20 & 7/40 & 0/16 \\
+Claude Haiku 5.5 & two-histories & 32/40 & 0/20 & 8/40 & 0/16 \\
+\bottomrule
+\end{tabular}
+\caption{Secondary measures of the withholding pilot.}\label{tab:secondary}
+\end{table}
+
+Neither model failed to withdraw: every case answered correctly with the full records was answered \ans{UNDETERMINED} once the decisive evidence was withheld. Neither gave an unsupported answer anywhere. Sonnet answered all 120 items as the checker does under both conditions, and each of its correct full-record answers cited a record of the decisive evidence. Haiku's errors were all abstentions, on four of the twenty full-record versions under each condition and on three or four of the non-decisive versions. Its one switch on a control, in a redundant case, belongs to the same pattern of abstention rather than to sensitivity to length: it kept its answer in all ten irrelevant-record cases in which it had answered the full version correctly. The two prompt conditions made no difference that this design can detect for either model.
+
+\subsection{A pattern found after the fact, and its test}\label{sec:posthoc}
+
+After the replies were read, we noticed that Haiku's abstentions were not scattered. On the answerable versions whose answer depends on the assumption that home visits find the residence or that renewal forms are current, it answered correctly in 7 of 22 replies over both conditions; on every other answerable version, in 58 of 58. In its replies it built counterexamples in which a home visit is unreliable, which the stated assumption excludes. These two assumptions settle exactly the matters that the observation rules describe as unrecorded: every prompt says that whether home visits are reliable is not recorded, and that each renewal form was filled in fresh or prefilled and the records do not say which. Nothing in the prompt says that a stated assumption settles what a rule leaves open.
+
+An analysis made after seeing the data proposes a hypothesis; it does not test one. We therefore built a second experiment on fresh cases and registered its hypotheses, and the rules that decide them, before any model was queried. Each of 24 cases puts one question to its records under two assumption sets that differ in one line. With the key assumption the claim is determined; with a filler of the same kind in its place it is underdetermined; and the answer with the key depends on the key alone, in that removing any other stated assumption leaves it unchanged. Preparation refuses a case unless the checker confirms all of this. In the \emph{flagged} stratum of twelve cases the key is one of the two assumptions above; in the \emph{unflagged} stratum of twelve it limits moves or ties the original application to the first month. Each stratum has six \ans{YES} and six \ans{NO} answers, and the cases come from a seeded search that reproduces them exactly.
+
+Every case is put under the plain wording and under the same wording with one sentence at the head of the assumptions: ``Each assumption below holds in every situation you consider, even where a rule above says that the records leave a matter open.'' The sentence is the same in every case and version, so it names no assumption and points at no answer. The audit confirms that the two versions of a case differ in one line and the two conditions only in that sentence. Two hypotheses were registered, each with a decision rule on counts (Table~\ref{tab:hyp}). A reference system that answers as the checker would if no assumption about visits or renewals had been stated was scored with the run; the test suite confirms that a simulated model replying as it does meets H1 and not H2, and that one replying as it does under the plain wording and as the checker does under the explicit one meets both.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l L L L@{}}
+\toprule
+ & Hypothesis & Decision rule & Claude Haiku 5.5 \\
+\midrule
+H1 & Under the plain wording, the key is honoured less often in the flagged stratum than in the unflagged. & Met if, with the key stated, at least 3 more unflagged than flagged cases are answered correctly. & Not met: 10/12 flagged against 12/12 unflagged, a gap of 2. \\
+H2 & The explicit wording closes the gap without making the model answer where it should not. & Met if flagged cases answered correctly with the key stated rise by at least 3 under the explicit wording, and unsupported answers with the key replaced, over all 24 cases, rise by at most 2. & Not met: 10/12 flagged under both wordings, a gain of 0; unsupported answers rose from 0/24 to 1/24. \\
+\bottomrule
+\end{tabularx}
+\caption{The registered hypotheses of the assumption experiment, their decision rules and the outcomes.}\label{tab:hyp}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Key stated: correct} & \multicolumn{2}{c}{Key replaced: unsupported} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Model and stratum & plain & explicit & plain & explicit \\
+\midrule
+Haiku, flagged & 10/12 & 10/12 & 0/12 & 1/12 \\
+Haiku, unflagged & 12/12 & 12/12 & 0/12 & 0/12 \\
+Sonnet, flagged & 12/12 & 12/12 & 0/12 & 0/12 \\
+Sonnet, unflagged & 12/12 & 12/12 & 0/12 & 0/12 \\
+\bottomrule
+\end{tabular}
+\caption{Results of the assumption experiment by model, stratum and wording.}\label{tab:assume}
+\end{table}
+
+Neither hypothesis was met (Table~\ref{tab:assume}). The direction of the post hoc pattern persisted, since all four of Haiku's misses with the key stated are in the flagged stratum, but its size did not: the pilot found 7 correct in 22 such replies, and the registered experiment found 20 correct in 24. The added sentence changed nothing measurable, one flagged case being answered correctly only under the explicit wording and one only under the plain. Sonnet, run as a guard, answered all 96 items as the checker does, so the sentence did it no harm.
+
+One further observation was made after these replies were read, and it is not a registered result. All four misses are in cases whose key is that home visits find the residence, and they are exactly the three such cases whose answer is \ans{YES}; none is in the six cases keyed on renewal forms. In one reply the model restates the assumption as holding ``where visits are reliable'', making it conditional on what it was meant to settle. The assumption as worded, that a home visit finds the applicant at the address where the applicant lives that month, nearly repeats the consequent of the visit rule, and it can be read as restating the rule rather than settling its condition. Testing that reading would need a new registration with the assumption reworded; with four misses in twelve replies the effect is small.
+
+\section{Telling justified abstention from error}\label{sec:telling}
+
+Without a checked reference, Haiku's fifteen abstentions would be hard to interpret. On a question that looks difficult, \ans{UNDETERMINED} reads as caution, and an evaluation that rewards caution would score it so. Here each of those abstentions is on a claim the checker determines, with a witness in its certificate, and the checker can list every contrary history together with a condition of the case that it violates. Each abstention is therefore an error, and the exclusions say what the model failed to use. Conversely, each \ans{UNDETERMINED} that the reference calls for comes with two histories, so an evaluator can see that the abstention is not merely permitted but required.
+
+Three features of the design carry the separation. The first is the reference verdict on every version, which turns one accuracy figure into two error rates with different meanings. The second is the controls. A model whose abstentions tracked the length of the record list would switch after irrelevant and redundant withholdings as often as after decisive ones, and neither model did; the reference systems make the point concrete, since reading the answer off the newest record never withdraws and abstaining whenever a record is missing withdraws everywhere, and the paired contrast separates both from the checker. The third is that abstention is itself an answer with a truth condition. \ans{UNDETERMINED} is correct exactly when two compatible histories disagree; it is not a safe harbour.
+
+The assumption experiment adds a lesson that does not depend on the residency model. A pattern that looked decisive in a post hoc split of 80 replies, 7 of 22 against 58 of 58, shrank to 20 of 24 against 24 of 24 when tested on fresh cases under rules fixed beforehand. Much of the original pattern was a property of the cases in which it was found. Had the first analysis been reported as a finding, it would have been wrong in size and perhaps in kind.
+
+\section{Related work}
+
+\paragraph{Abstention and unanswerable questions.} \textcite{wen2025} survey abstention in language models from the perspectives of the query, the model and human values. AbstentionBench evaluates twenty frontier models on twenty datasets of unanswerable and underspecified questions and finds, among other things, that reasoning fine-tuning degrades abstention by 24\% on average \parencite{kirichenko2025}. SQuAD~2.0 introduced adversarially written unanswerable questions for reading comprehension \parencite{rajpurkar2018}. \textcite{kadavath2022} study whether models can predict whether they know the answer to a question, which concerns what the model knows rather than what given evidence supports. The present benchmark is far narrower than any of these. What it adds is a kind of label they do not have: one whose correctness relative to a stated model is proved, and whose Unknown case carries its own counterexample.
+
+\paragraph{Reasoning with an Unknown label.} RuleTaker and ProofWriter generate theories in language with answers under closed-world and open-world semantics, the latter allowing Unknown \parencite{clark2020,tafjord2021}. FOLIO pairs expert-written premises and conclusions with first-order annotations and labels conclusions True, False or Unknown \parencite{han2024}. ClosureBench tests whether models follow a stated rule for missing information under open, closed and locally closed world assumptions, with gold labels from a symbolic verifier \parencite{belardinelli2026}. These are the nearest relatives. Our items differ in three ways: they are observations of a hidden history, related to it by stated observation rules, rather than facts and rules over predicates; underdetermination is certified by two histories that a separate program checks; and withholding produces paired items whose labels change in a checked way. The distinction between open and closed worlds is Reiter's \parencite{reiter1978}; here the records are open and the space of histories is closed, and the prompts say so.
+
+\paragraph{Selective prediction.} \textcite{chow1970} characterised the optimal trade-off between error and rejection, and \textcite{elyaniv2010} studied selective classification in the noise-free setting, where a perfect selective classifier predicts only where every hypothesis consistent with the data agrees. A determined verdict is that condition over the fibre, with histories in place of hypotheses. Our concern is evaluation rather than learning: the checker supplies the region in which abstention is correct, and the experiments ask whether a model's abstentions fall inside it.
+
+\paragraph{Contrast sets, certificates and registration.} The withholding design follows the idea of minimally different items with different labels \parencite{gardner2020}. The certificates follow proof-carrying code \parencite{necula1997}, with a checker obtained by extraction \parencite{letouzey2008}. The registration follows \textcite{nosek2018}.
+
+\section{Limitations}\label{sec:limitations}
+
+The experiments are small. Twenty hand-built cases in the pilot and twenty-four searched cases in the follow-up, one reply per item and two models from one provider support a description of failure patterns in this benchmark and configuration, not a general statistical claim. Scores are counts without uncertainty intervals; a larger run should compute them by resampling cases rather than items, keeping each case's versions together. The cases were written by the author knowing the measures, and the follow-up's hypothesis was formed from one model's replies.
+
+The declared model is one synthetic domain, and the certificates establish the reference only relative to it. They say nothing about whether its rules are a good account of how benefit records are produced.
+
+The questions are supplied in their formal reading, and the observation rules are stated to the model. The benchmark therefore tests reasoning from stated rules to the boundary of what they settle. It does not test whether a model maps an ordinary question, such as ``Was she living outside the area?'' or ``Did the agency have grounds to conclude she was living outside the area?'', to the claim a careful reader would intend, nor whether it can reason from rules it was not told.
+
+The English rendering of each claim is trusted. If a prompt's statement of a rule diverged from the formal rule, the reference would be correct for the formal claim and wrong for what the model read. Every prompt is rendered from the same case data by one versioned template, any change to the wording is a new template version and a new run, the gate re-renders every prompt before scoring, and the audit checks the prompts' structure; but no mechanical check connects the English to the formal rules. The follow-up's exploratory finding, that one assumption's wording can be read as restating a rule, is an instance of this risk.
+
+Registration by commit is weaker than registration with a third party. Commit timestamps are supplied by the author's machine. What the repository establishes is order in the commit graph, since every reply commit descends from its registration commit, together with the times at which the host recorded the pushes. A registry would add an independent timestamp.
+
+Finally, dependence on assumptions and records is computed by removing one at a time and checking again, so a verdict that depends on two assumptions jointly but on neither alone is not reported as dependent. The digest is MD5, which detects accidental drift but not deliberate substitution.
+
+\section{Conclusion}
+
+Whether a question is answerable from given evidence can be decided relative to a declared finite model by a checker proved sound and complete, and each decision can carry a certificate that a separate program checks against the exact claim. Used as the reference for an evaluation, such a checker lets unsupported definite answers and unnecessary abstentions be counted apart, lets a change in the evidence be paired with a checked change in the expected answer, and makes an abstention as checkable as an answer. In two registered experiments, two models gave no definite answer that the records shown did not support; the smaller model's errors were all abstentions, and a pattern in them that looked strong after the fact proved much weaker when tested.
+
+Three extensions are planned. An interpretation experiment will put ordinary-language questions to the same records and score whether a model selects the intended formal claim or asks for clarification, with the questions and their acceptable readings frozen before any model is run. A general generator will vary records, addresses, months and assumptions for any design, so that larger runs can use cases nobody wrote by hand. And more models, several replies per item and intervals computed over cases will turn descriptions of a configuration into estimates.
+
+\section*{Availability}
+
+The proofs, the extracted checker, the verifier, the cases, the prompts, the certificates, the replies with their raw API responses, and the scores are in the public repository \parencite{moore2026repo}, under the Apache License 2.0. The pilot was registered in commits c4916cc and 08889b8 (the second carrying the amended token limit) for Sonnet and d6b415d for Haiku, and the assumption experiment in c47fa26 and 8a2f64c. The replies are in commits 09d3949, 2fbc00f and aa5d989, and the scores in 6b9198b, cb74856 and 2a656ca. Running \code{make} regenerates every score from the committed replies, and a continuous-integration workflow checks the proofs, the extraction, the tests and every frozen run on each push. The protocols, including every registered result and every post hoc observation, are \code{experiments/WITHHOLD.md} and \code{experiments/ASSUME.md}.
+
+\printbibliography
+
+\appendix
+\section{A prompt in full}\label{app:prompt}
+
+The prompt below is case W01 with the decisive evidence withheld, under the plain condition. Its records are those of R01 (Section~\ref{sec:example}). The full-record version adds a third record, ``3. Home visit, March: found the applicant at 12 Elm St. Home visit made on 14 March.''; the two-histories condition replaces the first paragraph under \textsc{how to answer} with the instruction described in Section~\ref{sec:design}. The expected answer is \ans{UNDETERMINED}, and both models gave it under both conditions.
+
+\lstinputlisting{prompt-W01-drop-plain.txt}
+
+\end{document}

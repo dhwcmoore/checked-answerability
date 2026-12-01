@@ -17,7 +17,7 @@
 COQC ?= coqc
 COQFLAGS = -R . CheckedAnswerability
 
-.PHONY: all full proofs extract build test demo verify paired withhold assume test-runner check-extraction clean
+.PHONY: all full proofs extract build test demo verify paired withhold assume test-runner check-extraction paper clean
 
 all: test demo verify paired withhold assume test-runner
 
@@ -93,6 +93,10 @@ assume: build
 test-runner: paired withhold
 	python3 experiments/test_run_models.py $(RUN) _build/default/ocaml/bin/paired.exe
 	python3 experiments/test_withhold_runner.py $(WRUN) _build/default/ocaml/bin/withhold.exe
+
+# The paper, which needs a LaTeX installation with biber and latexmk.
+paper:
+	cd paper && latexmk -pdf -interaction=nonstopmode checked-answerability.tex
 
 clean:
 	dune clean
