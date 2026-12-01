@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W11-two-renewals-prior-first",
+  "case_digest": "b70e87b29343cfd63aa5b45b16d54bfa",
+  "claim_id": "without-visit-feb-ren-mar__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "prior_matches_first", "no_move" ],
+  "records": [ "ren-jan", "visit-mar" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "cedar",
+      "residence": [ "cedar", "cedar", "cedar" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": false
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

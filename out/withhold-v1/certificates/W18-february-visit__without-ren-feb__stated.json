@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W18-february-visit",
+  "case_digest": "4c0ea3324e2cc6e6c48daa698d4cee60",
+  "claim_id": "without-ren-feb__stated",
+  "question": { "type": "outside", "month": "February" },
+  "assumption_set": "stated",
+  "assumptions": [ "visits_find_residence" ],
+  "records": [ "reg-jan", "visit-feb" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "market",
+      "residence": [ "market", "pine", "pine" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W15-case-split",
+  "case_digest": "6ae011fbe29e4be8b5db944d0de52a10",
+  "claim_id": "residence__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "no_move" ],
+  "records": [ "visit-jan", "ren-feb", "ren-mar" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "station",
+      "residence": [ "orchard", "orchard", "orchard" ],
+      "renewal_fresh": [ true, true, false ],
+      "visits_reliable": false
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

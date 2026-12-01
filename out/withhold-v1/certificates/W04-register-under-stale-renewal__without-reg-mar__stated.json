@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W04-register-under-stale-renewal",
+  "case_digest": "d0eeebeeff8ec641c106e2206bd2edf9",
+  "claim_id": "without-reg-mar__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "at_most_one_move" ],
+  "records": [ "reg-jan", "ren-mar" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "harbour",
+      "residence": [ "harbour", "elm", "elm" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    },
+    {
+      "original_application": "elm",
+      "residence": [ "harbour", "ridge", "ridge" ],
+      "renewal_fresh": [ true, true, false ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

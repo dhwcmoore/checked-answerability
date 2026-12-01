@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W17-february-sandwich",
+  "case_digest": "fadc7ef844d11a7177591bb21c6b6dcc",
+  "claim_id": "without-ren-feb__stated",
+  "question": { "type": "outside", "month": "February" },
+  "assumption_set": "stated",
+  "assumptions": [ "at_most_one_move" ],
+  "records": [ "reg-jan", "reg-mar" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "elm",
+      "residence": [ "elm", "elm", "elm" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

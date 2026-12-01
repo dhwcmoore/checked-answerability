@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W12-register-and-visit",
+  "case_digest": "efadc3260a55dbc5250e4031f0785d5a",
+  "claim_id": "without-reg-mar-visit-mar__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "visits_find_residence", "at_most_one_move" ],
+  "records": [ "ren-jan", "ren-feb" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "ridge",
+      "residence": [ "ridge", "elm", "elm" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    },
+    {
+      "original_application": "elm",
+      "residence": [ "ridge", "ridge", "ridge" ],
+      "renewal_fresh": [ true, false, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

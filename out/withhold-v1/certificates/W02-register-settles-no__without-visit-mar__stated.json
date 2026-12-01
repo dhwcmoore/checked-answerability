@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W02-register-settles-no",
+  "case_digest": "92499a38a7039e60ef102e09f53f3232",
+  "claim_id": "without-visit-mar__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "at_most_one_move" ],
+  "records": [ "ren-jan", "reg-mar" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "quarry",
+      "residence": [ "quarry", "birch", "birch" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W13-two-routes",
+  "case_digest": "68676576b6c7fc32ed1ad99c543d125e",
+  "claim_id": "without-reg-jan-ren-mar__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "renewals_current", "at_most_one_move" ],
+  "records": [ "visit-jan", "reg-feb" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "canal",
+      "residence": [ "canal", "canal", "canal" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": false
+    },
+    {
+      "original_application": "canal",
+      "residence": [ "canal", "canal", "fern" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": false
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

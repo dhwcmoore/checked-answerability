@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W10-no-move-yes",
+  "case_digest": "c46902bd9543c2723fae286e9ed338ff",
+  "claim_id": "without-visit-mar__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "no_move" ],
+  "records": [ "reg-jan", "ren-feb" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "birch",
+      "residence": [ "quarry", "quarry", "quarry" ],
+      "renewal_fresh": [ true, false, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

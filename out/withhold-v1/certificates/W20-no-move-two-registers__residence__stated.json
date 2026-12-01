@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W20-no-move-two-registers",
+  "case_digest": "d177a1eb62f0a3304300a9984ff5b480",
+  "claim_id": "residence__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "no_move" ],
+  "records": [ "ren-jan", "visit-jan", "reg-feb", "reg-mar" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "birch",
+      "residence": [ "mill", "mill", "mill" ],
+      "renewal_fresh": [ false, true, true ],
+      "visits_reliable": false
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

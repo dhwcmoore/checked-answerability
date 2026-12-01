@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W05-visit-confirms-renewal",
+  "case_digest": "f10383ca46604fd93804ef446c8fc8c1",
+  "claim_id": "residence__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "visits_find_residence", "at_most_one_move" ],
+  "records": [ "reg-jan", "ren-mar", "visit-mar" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "birch",
+      "residence": [ "birch", "birch", "quarry" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W16-january-question",
+  "case_digest": "524e3fa7c1436e014d2675d9fba1b0a0",
+  "claim_id": "without-reg-jan__stated",
+  "question": { "type": "outside", "month": "January" },
+  "assumption_set": "stated",
+  "assumptions": [ "visits_find_residence", "at_most_one_move" ],
+  "records": [ "ren-jan", "visit-feb" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "canal",
+      "residence": [ "canal", "canal", "canal" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    },
+    {
+      "original_application": "canal",
+      "residence": [ "fern", "canal", "canal" ],
+      "renewal_fresh": [ false, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

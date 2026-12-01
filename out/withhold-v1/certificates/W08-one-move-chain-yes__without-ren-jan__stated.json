@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W08-one-move-chain-yes",
+  "case_digest": "012f29499b9e884d3f9f16d069c37793",
+  "claim_id": "without-ren-jan__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "at_most_one_move" ],
+  "records": [ "reg-jan", "reg-feb" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "elm",
+      "residence": [ "elm", "ridge", "ridge" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W19-no-move-register-and-visit",
+  "case_digest": "0898a1b7bba78a6f4cc8e34a9bdfa294",
+  "claim_id": "without-ren-feb-visit-mar__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "visits_find_residence", "no_move" ],
+  "records": [ "reg-jan", "ren-mar" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "canal",
+      "residence": [ "fern", "fern", "fern" ],
+      "renewal_fresh": [ true, true, false ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}
