@@ -59,6 +59,17 @@ type update_spec = {
   u_expect_ruled_out_all : bool option;
 }
 
+(* A withholding is the converse of an update: the same question under
+   the same assumptions, put to the case's records with the named ones
+   left out.  The records that remain keep their order. *)
+type withholding_spec = {
+  w_id : string;
+  w_label : string;
+  w_question : string;
+  w_withheld : string list;
+  w_expect : expectation option;
+}
+
 type case = {
   case_id : string;
   title : string;
@@ -71,6 +82,7 @@ type case = {
   family : string list;
   questions : question_spec list;
   updates : update_spec list;
+  withholdings : withholding_spec list;
 }
 
 (* ------------------------------------------------------------------ *)
@@ -254,13 +266,19 @@ let question_spec_of_json months j =
 (* ------------------------------------------------------------------ *)
 (* Claims                                                              *)
 
-(* A claim is one checked question, or one evidence update, under one
-   assumption set.  Its id is the step id and the set id joined by a
-   double underscore; case loading rejects any case in which two claims
-   would share an id.  Only steps whose reading the person has settled
-   are claims: a certificate can be bound to nothing else. *)
+(* A claim is one checked question, one evidence update, or one
+   withholding, under one assumption set.  Its id is the step id and the
+   set id joined by a double underscore; case loading rejects any case in
+   which two claims would share an id.  Only steps whose reading the
+   person has settled are claims: a certificate can be bound to nothing
+   else.  The records of a claim are the case's records, followed by the
+   added record for an update, or less the withheld records for a
+   withholding. *)
 
-type step = Step_question of question_spec | Step_update of update_spec
+type step = Step_question of question_spec | Step_update of update_spec | Step_withholding of withholding_spec
+
+(* The records a withholding leaves visible, in the order supplied. *)
+let visible_records c (w : withholding_spec) = List.filter (fun r -> not (List.mem r.rec_id w.w_withheld)) c.records
 
 type claim_ref = {
   cr_id : string;
@@ -302,7 +320,26 @@ let claims c : claim_ref list =
                 })
               c.sets)
   in
+  let on_withholding w =
+    match List.find_opt (fun q -> q.q_id = w.w_question) c.questions with
+    | None -> []
+    | Some q -> (
+        match settled_form q with
+        | None -> []
+        | Some f ->
+            List.map
+              (fun s ->
+                {
+                  cr_id = claim_id w.w_id s.set_id;
+                  cr_step = Step_withholding w;
+                  cr_set = s;
+                  cr_question = f;
+                  cr_records = visible_records c w;
+                })
+              c.sets)
+  in
   List.concat_map on_question c.questions @ List.concat_map on_update c.updates
+  @ List.concat_map on_withholding c.withholdings
 
 let find_claim c id = List.find_opt (fun cr -> cr.cr_id = id) (claims c)
 
@@ -373,6 +410,18 @@ let case_of_json (j : Yojson.Safe.t) : case =
                 (match J.member "expect_all_contrary_ruled_out" u with `Bool b -> Some b | _ -> None);
             })
           (list j "updates");
+      withholdings =
+        List.map
+          (fun w ->
+            {
+              w_id = str w "id";
+              w_label = str w "label";
+              w_question = str w "question";
+              w_withheld =
+                List.map (function `String s -> s | _ -> fail "withheld record ids must be strings") (list w "withheld");
+              w_expect = expectation_of_json (J.member "expect" w);
+            })
+          (list j "withholdings");
     }
   in
   (* Validate references now, so that later stages cannot fail on them. *)
@@ -385,14 +434,30 @@ let case_of_json (j : Yojson.Safe.t) : case =
       if not (List.exists (fun q -> q.q_id = u.u_question) c.questions) then
         fail "update %S refers to unknown question %S" u.u_id u.u_question)
     c.updates;
+  (* A withholding names its question and withholds at least one of the
+     case's own records; an update's added record cannot be withheld,
+     because it is not among the records the question was put to. *)
+  List.iter
+    (fun w ->
+      if not (List.exists (fun q -> q.q_id = w.w_question) c.questions) then
+        fail "withholding %S refers to unknown question %S" w.w_id w.w_question;
+      if w.w_withheld = [] then fail "withholding %S withholds no record" w.w_id;
+      List.iter
+        (fun id ->
+          if not (List.exists (fun r -> r.rec_id = id) c.records) then
+            fail "withholding %S withholds %S, which is not one of the case's records" w.w_id id)
+        w.w_withheld;
+      check_unique ("withheld record of " ^ w.w_id) w.w_withheld)
+    c.withholdings;
+  let step_ids =
+    List.map (fun q -> q.q_id) c.questions @ List.map (fun u -> u.u_id) c.updates
+    @ List.map (fun w -> w.w_id) c.withholdings
+  in
   check_unique "address id" (Array.to_list (Array.map (fun a -> a.a_id) c.addresses));
   check_unique "record id" (List.map (fun r -> r.rec_id) (c.records @ List.map (fun u -> u.u_record) c.updates));
   check_unique "assumption set id" (List.map (fun s -> s.set_id) c.sets);
-  check_unique "step id" (List.map (fun q -> q.q_id) c.questions @ List.map (fun u -> u.u_id) c.updates);
-  check_unique "claim id"
-    (List.concat_map
-       (fun id -> List.map (fun s -> claim_id id s.set_id) c.sets)
-       (List.map (fun q -> q.q_id) c.questions @ List.map (fun u -> u.u_id) c.updates));
+  check_unique "step id" step_ids;
+  check_unique "claim id" (List.concat_map (fun id -> List.map (fun s -> claim_id id s.set_id) c.sets) step_ids);
   c
 
 let load_case path = case_of_json (Yojson.Safe.from_file path)

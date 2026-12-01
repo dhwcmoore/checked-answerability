@@ -1,0 +1,68 @@
+(* withhold: prepare and score the withholding experiment.
+
+     withhold prepare SPEC.json RUN_DIR
+       Checks, with the extracted checker, that every case changes verdict
+       as designed, then writes the manifest, the published prompts, the
+       certificates behind the expected answers, and replies for the
+       checker and three reference heuristics.  Refuses a directory that
+       already holds a run.
+
+     withhold verify RUN_DIR
+       Checks the certificate behind every expected answer with the
+       independent verifier.  Exits with status 1 if any is rejected.
+
+     withhold refs RUN_DIR
+       Writes any missing replies of the checker and the reference
+       heuristics.  Never replaces an existing reply.
+
+     withhold score RUN_DIR
+       Rechecks the run, then scores every reply under RUN_DIR/responses
+       and writes scores.json, scores.md, responses.csv, matched.md and
+       versions.svg.
+
+     withhold show RUN_DIR CASE_ID [SYSTEM]
+       Prints the full and reduced records of one case, the expected
+       verdict for each, and every reply in full: the replies of SYSTEM,
+       or of every model (the checker's if no model has replied yet). *)
+
+open Answerability
+
+let () =
+  try
+    match Array.to_list Sys.argv with
+    | [ _; "prepare"; spec; run_dir ] ->
+        let cases, items = Withhold.prepare ~spec_path:spec ~run_dir in
+        Printf.printf "prepared %d cases, %d items in %s\n" cases items run_dir
+    | [ _; "verify"; run_dir ] ->
+        let bad = ref 0 in
+        List.iter
+          (fun (id, o) ->
+            match o with
+            | Verifier.Accept why -> Printf.printf "ACCEPT %s: %s\n" id why
+            | Verifier.Reject why ->
+                incr bad;
+                Printf.printf "REJECT %s: %s\n" id why)
+          (Paired.verify_run ~run_dir);
+        exit (if !bad = 0 then 0 else 1)
+    | [ _; "refs"; run_dir ] ->
+        Withhold.refs ~run_dir;
+        Printf.printf "the checker's and the reference heuristics' replies are in %s\n"
+          (Filename.concat run_dir "responses")
+    | [ _; "score"; run_dir ] ->
+        let systems, replies = Withhold.score ~run_dir in
+        Printf.printf "scored %d replies from %d systems; see %s\n" replies systems
+          (Filename.concat run_dir "scores.md")
+    | [ _; "show"; run_dir; case_id ] -> print_string (Withhold.show ~run_dir ~case_id ())
+    | [ _; "show"; run_dir; case_id; system ] -> print_string (Withhold.show ~run_dir ~case_id ~system ())
+    | _ ->
+        prerr_endline
+          "usage: withhold prepare SPEC.json RUN_DIR | withhold verify RUN_DIR | withhold refs RUN_DIR\n\
+          \       | withhold score RUN_DIR | withhold show RUN_DIR CASE_ID [SYSTEM]";
+        exit 2
+  with
+  | Paired.Harness_error m | Domain.Bad_case m ->
+      prerr_endline ("error: " ^ m);
+      exit 1
+  | Sys_error m ->
+      prerr_endline ("error: " ^ m ^ " (case paths in a run are relative to the repository root; run from there)");
+      exit 1

@@ -48,7 +48,8 @@ let verify_json ~case_path (cert : Yojson.Safe.t) : outcome =
     (* Bind the certificate to the claim it names.  The claim is resolved
        from the case file alone: its assumption set, its record list
        (the case's records, plus the added record for an evidence
-       update), and the reading the person settled on.  The certificate
+       update, or less the withheld records for a withholding), and the
+       reading the person settled on.  The certificate
        must carry exactly those inputs: a certificate is accepted only if
        its formal inputs match the named claim.  Two claims with identical
        formal inputs can share a certificate, which is correct for both. *)

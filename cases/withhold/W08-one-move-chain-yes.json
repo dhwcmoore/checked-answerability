@@ -1,0 +1,103 @@
+{
+  "case_id": "W08-one-move-chain-yes",
+  "title": "A move between January and February",
+  "summary": "January and February register entries differ, so the one permitted move has happened and March matches February. Without the January entry, the applicant may have been at the February address all along and moved in March.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "elm",
+      "label": "12 Elm St",
+      "inside": true
+    },
+    {
+      "id": "ridge",
+      "label": "4 Ridge Rd",
+      "inside": false
+    },
+    {
+      "id": "harbour",
+      "label": "9 Harbour Ln",
+      "inside": true
+    }
+  ],
+  "records": [
+    {
+      "id": "reg-jan",
+      "kind": "register",
+      "month": "January",
+      "address": "elm",
+      "description": "Benefit register entry recorded on 6 January."
+    },
+    {
+      "id": "ren-jan",
+      "kind": "renewal",
+      "month": "January",
+      "address": "harbour",
+      "description": "Renewal form received on 29 January."
+    },
+    {
+      "id": "reg-feb",
+      "kind": "register",
+      "month": "February",
+      "address": "ridge",
+      "description": "Benefit register entry recorded on 15 February."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions",
+      "assumptions": [
+        "at_most_one_move"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in March?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-ren-jan",
+      "label": "Withhold the January renewal form",
+      "question": "residence",
+      "withheld": [
+        "ren-jan"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      }
+    },
+    {
+      "id": "without-reg-jan",
+      "label": "Withhold the January register entry",
+      "question": "residence",
+      "withheld": [
+        "reg-jan"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ]
+}

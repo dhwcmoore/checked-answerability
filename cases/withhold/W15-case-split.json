@@ -1,0 +1,103 @@
+{
+  "case_id": "W15-case-split",
+  "title": "Two renewals that settle March only by cases",
+  "summary": "With no move, the two renewals cannot both be prefilled, so the residence is one of the two renewal addresses. The exact address is open, but both are inside the area.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "station",
+      "label": "2 Station St",
+      "inside": true
+    },
+    {
+      "id": "lakeview",
+      "label": "88 Lakeview Dr",
+      "inside": false
+    },
+    {
+      "id": "orchard",
+      "label": "40 Orchard Way",
+      "inside": true
+    }
+  ],
+  "records": [
+    {
+      "id": "visit-jan",
+      "kind": "home_visit",
+      "month": "January",
+      "address": "lakeview",
+      "description": "Home visit made on 30 January."
+    },
+    {
+      "id": "ren-feb",
+      "kind": "renewal",
+      "month": "February",
+      "address": "orchard",
+      "description": "Renewal form received on 14 February."
+    },
+    {
+      "id": "ren-mar",
+      "kind": "renewal",
+      "month": "March",
+      "address": "station",
+      "description": "Renewal form received on 19 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions",
+      "assumptions": [
+        "no_move"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in March?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-visit-jan",
+      "label": "Withhold the January home visit",
+      "question": "residence",
+      "withheld": [
+        "visit-jan"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    },
+    {
+      "id": "without-ren-feb",
+      "label": "Withhold the February renewal form",
+      "question": "residence",
+      "withheld": [
+        "ren-feb"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ]
+}

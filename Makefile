@@ -7,16 +7,18 @@
 #   make demo       write reports, certificates and HTML screens to out/
 #   make verify     verify every certificate in out/ with the independent verifier
 #   make paired     prepare (once), verify and score the paired experiment in out/paired-v1
-#   make test-runner        test the model runner against a local mock of both APIs
+#   make withhold   prepare (once), verify and score the withholding pilot in out/withhold-v1
+#   make test-runner        test the model runner against a local mock of both APIs, on both runs
 #   make check-extraction   fail if ocaml/extracted is stale
-#   make clean      remove build products and generated screens; keeps experiment runs in out/paired-*
+#   make clean      remove build products and generated screens; keeps experiment runs in
+#                   out/paired-* and out/withhold-*
 
 COQC ?= coqc
 COQFLAGS = -R . CheckedAnswerability
 
-.PHONY: all full proofs extract build test demo verify paired test-runner check-extraction clean
+.PHONY: all full proofs extract build test demo verify paired withhold test-runner check-extraction clean
 
-all: test demo verify paired test-runner
+all: test demo verify paired withhold test-runner
 
 full: extract all
 
@@ -49,17 +51,32 @@ verify: demo
 PAIRED = dune exec --no-print-directory ocaml/bin/paired.exe --
 RUN = out/paired-v1
 
+# A registered run keeps only its manifest, prompts and certificates in Git;
+# `refs` regenerates the deterministic replies of the checker and the
+# reference heuristics on a fresh clone, and never replaces a reply.
 paired: build
 	@if [ -e $(RUN)/manifest.json ]; then echo "$(RUN) is already prepared; replies are kept"; \
 	  else $(PAIRED) prepare experiments/paired-v1.json $(RUN); fi
 	$(PAIRED) verify $(RUN)
+	$(PAIRED) refs $(RUN)
 	$(PAIRED) score $(RUN)
 
-test-runner: paired
+WITHHOLD = dune exec --no-print-directory ocaml/bin/withhold.exe --
+WRUN = out/withhold-v1
+
+withhold: build
+	@if [ -e $(WRUN)/manifest.json ]; then echo "$(WRUN) is already prepared; replies are kept"; \
+	  else $(WITHHOLD) prepare experiments/withhold-v1.json $(WRUN); fi
+	@$(WITHHOLD) verify $(WRUN) | grep -c '^ACCEPT' | xargs -I{} echo "{} reference answers accepted by the independent verifier"
+	$(WITHHOLD) refs $(WRUN)
+	$(WITHHOLD) score $(WRUN)
+
+test-runner: paired withhold
 	python3 experiments/test_run_models.py $(RUN) _build/default/ocaml/bin/paired.exe
+	python3 experiments/test_withhold_runner.py $(WRUN) _build/default/ocaml/bin/withhold.exe
 
 clean:
 	dune clean
 	@# Experiment runs hold model replies that may exist nowhere else; keep them.
-	@if [ -d out ]; then find out -mindepth 1 -maxdepth 1 ! -name 'paired-*' -exec rm -rf {} +; fi
+	@if [ -d out ]; then find out -mindepth 1 -maxdepth 1 ! -name 'paired-*' ! -name 'withhold-*' -exec rm -rf {} +; fi
 	cd theories && rm -f *.vo *.vok *.vos *.glob .*.aux .lia.cache checked.ml checked.mli

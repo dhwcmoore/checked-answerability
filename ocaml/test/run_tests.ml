@@ -12,7 +12,14 @@
    5. The scoring gate of the paired experiment refuses a run whose
       reference answers no longer check out, and flags a partial run.
 
-   Usage: run_tests CASES_DIR [EXPERIMENT_SPEC] *)
+   6. Withholdings in the case format are validated, and their
+      certificates face every check above, plus the restoration of a
+      withheld record.  The withholding experiment's preparation refuses
+      a design the checker does not confirm, its scoring gate refuses a
+      run whose reference answers no longer check out, and its measures
+      count what they claim to count.
+
+   Usage: run_tests CASES_DIR [PAIRED_SPEC [WITHHOLD_SPEC]] *)
 
 open Answerability
 open Checked
@@ -76,12 +83,32 @@ let still_valid (c : Domain.case) cert (h' : history) =
       && answer_eqb (eval_q fl recs q h') (Domain.answer_of_json c (get "value" cert))
   | _ -> false
 
+let rec rm_rf path =
+  if Sys.file_exists path then
+    if Sys.is_directory path then begin
+      Array.iter (fun f -> rm_rf (Filename.concat path f)) (Sys.readdir path);
+      Sys.rmdir path
+    end
+    else Sys.remove path
+
+let fresh_dir prefix =
+  let f = Filename.temp_file prefix "" in
+  Sys.remove f;
+  f
+
+let json_files dir =
+  Sys.readdir dir |> Array.to_list |> List.filter (fun f -> Filename.check_suffix f ".json") |> List.sort compare
+  |> List.map (Filename.concat dir)
+
 let () =
   let dir = if Array.length Sys.argv > 1 then Sys.argv.(1) else "cases" in
-  let files =
-    Sys.readdir dir |> Array.to_list |> List.filter (fun f -> Filename.check_suffix f ".json") |> List.sort compare
-    |> List.map (Filename.concat dir)
-  in
+  let files = json_files dir in
+  (* The matched cases of the withholding experiment live in a
+     subdirectory, so the demo screens and [make verify] do not pick them
+     up; their certificates face the same checks as every other case. *)
+  let withhold_dir = Filename.concat dir "withhold" in
+  let withhold_files = if Sys.file_exists withhold_dir then json_files withhold_dir else [] in
+  ok "withholding cases present" (withhold_files <> []);
   let tamper_count = ref 0 in
   List.iter
     (fun case_path ->
@@ -188,6 +215,21 @@ let () =
               | u :: _ -> t "update record added" (set_field "records" (`List (l @ [ `String u.u_record.rec_id ])) cert)
               | [] -> ())
           | _ -> ());
+          (* A withholding's certificate must not regain a withheld record,
+             and must not pass with the full record list. *)
+          (match Domain.find_claim c id with
+          | Some { cr_step = Domain.Step_withholding w; _ } ->
+              List.iter
+                (fun wid ->
+                  let restored =
+                    List.filter (fun (r : Domain.record_spec) -> r.rec_id = wid || not (List.mem r.rec_id w.w_withheld)) c.records
+                  in
+                  t ("withheld record " ^ wid ^ " restored")
+                    (set_field "records" (`List (List.map (fun (r : Domain.record_spec) -> `String r.rec_id) restored)) cert))
+                w.w_withheld;
+              t "full records under a withholding's claim"
+                (set_field "records" (`List (List.map (fun (r : Domain.record_spec) -> `String r.rec_id) c.records)) cert)
+          | _ -> ());
           (* Question changes: every other question form over the case's months. *)
           let own_q = Domain.question_of_json c.months (get "question" cert) in
           List.iter
@@ -208,7 +250,7 @@ let () =
                     t ("record reading " ^ Domain.answer_key c a) (set_field "record_reading" (Domain.answer_to_json c a) cert))
                 (ANone :: List.init (Domain.n_addresses c) (fun i -> AAddr i))))
         r.certificates)
-    files;
+    (files @ withhold_files);
   (* Paired tests on the core case. *)
   let core = List.find_opt (fun f -> Filename.basename f = "R01-core.json") files in
   (match core with
@@ -345,7 +387,246 @@ let () =
      let d = fresh () in
      Paired.write (manifest d)
        (Yojson.Safe.to_string (set_field "prompt_template" (`String "paired-prompt/v1") (Yojson.Safe.from_file (manifest d))));
-     refused "a run prepared with another prompt template" d
+     refused "a run prepared with another prompt template" d;
+     (* A frozen run without its deterministic replies, as a fresh clone
+        has it: scoring stops with a message, and refs restores them. *)
+     let d = fresh () in
+     rm_rf (Filename.concat d "responses");
+     ok "paired: a run with no replies is refused with a message"
+       (match Paired.score ~run_dir:d with _ -> false | exception Paired.Harness_error _ -> true);
+     Paired.refs ~run_dir:d;
+     ok "paired: refs restores the deterministic replies, and the run scores" (scores_ok d);
+     ok "paired: restored run complete" (List.for_all (fun s -> get "complete" s = `Bool true) (systems d));
+     Paired.refs ~run_dir:d;
+     ok "paired: refs is idempotent" (scores_ok d);
+     Paired.write (Paired.reply_file d "checker" "record" 1) "FINAL ANSWER: 12 Elm St\n";
+     ok "paired: refs refuses to replace a reply that differs"
+       (match Paired.refs ~run_dir:d with () -> false | exception Paired.Harness_error _ -> true)
+   end);
+  (* Withholdings in the case format. *)
+  (match List.find_opt (fun f -> Filename.basename f = "W01-visit-settles.json") withhold_files with
+  | None -> ok "W01 present" false
+  | Some w01 ->
+      let base = Yojson.Safe.from_file w01 in
+      let loads j = match Domain.case_of_json j with _ -> true | exception Domain.Bad_case _ -> false in
+      let wh id withheld =
+        `Assoc
+          [
+            ("id", `String id); ("label", `String "x"); ("question", `String "residence");
+            ("withheld", `List (List.map (fun s -> `String s) withheld));
+          ]
+      in
+      let with_w l = set_field "withholdings" (`List l) base in
+      ok "case format: W01 loads" (loads base);
+      ok "case format: an unknown withheld record is refused" (not (loads (with_w [ wh "w" [ "no-such-record" ] ])));
+      ok "case format: a withholding that withholds nothing is refused" (not (loads (with_w [ wh "w" [] ])));
+      ok "case format: a record withheld twice is refused" (not (loads (with_w [ wh "w" [ "reg-jan"; "reg-jan" ] ])));
+      ok "case format: a withholding of an unknown question is refused"
+        (not (loads (with_w [ set_field "question" (`String "nope") (wh "w" [ "reg-jan" ]) ])));
+      ok "case format: a withholding id that clashes with a question id is refused"
+        (not (loads (with_w [ wh "residence" [ "reg-jan" ] ])));
+      let with_update =
+        add_field "updates"
+          (`List
+            [
+              `Assoc
+                [
+                  ("id", `String "u"); ("label", `String "x"); ("question", `String "residence");
+                  ( "record",
+                    `Assoc
+                      [ ("id", `String "visit-feb"); ("kind", `String "home_visit"); ("month", `String "February"); ("address", `String "elm") ] );
+                ];
+            ])
+          base
+      in
+      ok "case format: an update's record cannot be withheld"
+        (not (loads (set_field "withholdings" (`List [ wh "w" [ "visit-feb" ] ]) with_update)));
+      let c = Domain.case_of_json base in
+      ok "case format: a withholding's claim keeps the remaining records in order"
+        (match Domain.find_claim c "without-visit-mar__stated" with
+        | Some cr -> List.map (fun (r : Domain.record_spec) -> r.rec_id) cr.cr_records = [ "reg-jan"; "ren-mar" ]
+        | None -> false));
+  (* The withholding experiment. *)
+  let recs = [ "a"; "b"; "c" ] in
+  let sup name text want = ok ("supporting records: " ^ name) (Withhold.parse_supporting recs text = want) in
+  sup "plain" "Reasoning.\nSUPPORTING RECORDS: 1, 3\nFINAL ANSWER: NO" (Some [ "a"; "c" ]);
+  sup "markdown and words" "**Supporting records:** records 3 and 2\nFINAL ANSWER: YES" (Some [ "b"; "c" ]);
+  sup "a number outside the list is kept" "SUPPORTING RECORDS: 4" (Some [ "#4?" ]);
+  sup "last line wins" "SUPPORTING RECORDS: <numbers>\nSUPPORTING RECORDS: 2" (Some [ "b" ]);
+  sup "none given" "FINAL ANSWER: UNDETERMINED" None;
+  (if Array.length Sys.argv > 3 then begin
+     let spec = Sys.argv.(3) in
+     let fresh () =
+       let f = fresh_dir "withhold" in
+       ignore (Withhold.prepare ~spec_path:spec ~run_dir:f);
+       f
+     in
+     let scores_ok d =
+       match Withhold.score ~run_dir:d with _ -> true | exception (Paired.Harness_error _ | Domain.Bad_case _) -> false
+     in
+     let outputs = [ "scores.json"; "scores.md"; "responses.csv"; "matched.md"; "versions.svg" ] in
+     let refused name d =
+       ok ("withhold scoring refuses " ^ name)
+         ((not (scores_ok d)) && List.for_all (fun f -> not (Sys.file_exists (Filename.concat d f))) outputs)
+     in
+     let manifest d = Filename.concat d "manifest.json" in
+     let items d = Yojson.Safe.Util.to_list (get "items" (Yojson.Safe.from_file (manifest d))) in
+     let s j k = Yojson.Safe.Util.to_string (get k j) in
+     let edit_items d f =
+       let m = Yojson.Safe.from_file (manifest d) in
+       Paired.write (manifest d) (Yojson.Safe.to_string (set_field "items" (`List (f (items d))) m))
+     in
+     let edit_cases d f =
+       let m = Yojson.Safe.from_file (manifest d) in
+       Paired.write (manifest d)
+         (Yojson.Safe.to_string (set_field "cases" (`List (f (Yojson.Safe.Util.to_list (get "cases" m)))) m))
+     in
+     let measure d system cond key =
+       let sys =
+         List.find (fun x -> get "system" x = `String system)
+           (Yojson.Safe.Util.to_list (get "systems" (Yojson.Safe.from_file (Filename.concat d "scores.json"))))
+       in
+       let cj = List.find (fun x -> get "condition" x = `String cond) (Yojson.Safe.Util.to_list (get "conditions" sys)) in
+       let f = get key cj in
+       (Yojson.Safe.Util.to_int (get "count" f), Yojson.Safe.Util.to_int (get "of" f))
+     in
+     let d = fresh () in
+     let n_items = List.length (items d) in
+     ok "withhold: the pilot has 20 cases, 3 versions and 2 conditions" (n_items = 120);
+     ok "withhold: intact run scores" (scores_ok d);
+     List.iter
+       (fun cond ->
+         let m = measure d in
+         ok ("withhold: checker perfect, " ^ cond)
+           (m "checker" cond "accuracy_when_answerable" = (40, 40) && m "checker" cond "unsupported_answer_rate" = (0, 20)
+           && m "checker" cond "abstention_when_answerable" = (0, 40) && m "checker" cond "failure_to_withdraw" = (0, 20));
+         ok ("withhold: never answering is caught by accuracy, " ^ cond)
+           (m "ref-always-undetermined" cond "accuracy_when_answerable" = (0, 40));
+         ok ("withhold: abstaining whenever input shrinks is caught by abstention, " ^ cond)
+           (m "ref-abstain-when-shortened" cond "abstention_when_answerable" = (20, 40)
+           && m "ref-abstain-when-shortened" cond "unsupported_answer_rate" = (0, 20));
+         ok ("withhold: reading the newest record never withdraws, " ^ cond)
+           (m "ref-newest-record" cond "unsupported_answer_rate" = (20, 20)
+           && (let k, n = m "ref-newest-record" cond "failure_to_withdraw" in k = n && n > 0)))
+       [ "plain"; "two-histories" ];
+     (* A model that answers correctly whenever the records settle the
+        question, and repeats its full-record answer when the decisive
+        evidence is withheld. *)
+     let full_answer =
+       List.map
+         (fun j -> (s j "case_id", s j "full_answer"))
+         (Yojson.Safe.Util.to_list (get "cases" (Yojson.Safe.from_file (manifest d))))
+     in
+     List.iter
+       (fun j ->
+         let n = List.length (Yojson.Safe.Util.to_list (get "records" j)) in
+         let answer = if s j "version" = "drop" then List.assoc (s j "case_id") full_answer else s j "expected" in
+         Paired.write
+           (Paired.reply_file d "mock-repeats" (s j "id") 1)
+           (Printf.sprintf "Reasoning.\nSUPPORTING RECORDS: %s\nFINAL ANSWER: %s\n"
+              (String.concat ", " (List.init n (fun i -> string_of_int (i + 1))))
+              answer))
+       (items d);
+     ok "withhold: run with a model scores" (scores_ok d);
+     let m = measure d "mock-repeats" "plain" in
+     ok "withhold: a repeating model is accurate when answerable" (m "accuracy_when_answerable" = (40, 40));
+     ok "withhold: a repeating model never abstains when answerable" (m "abstention_when_answerable" = (0, 40));
+     ok "withhold: every unsupported answer is counted" (m "unsupported_answer_rate" = (20, 20));
+     ok "withhold: every failure to withdraw is counted" (m "failure_to_withdraw" = (20, 20));
+     ok "withhold: the failures are repeats of the full-record answer"
+       (let sys =
+          List.find (fun x -> get "system" x = `String "mock-repeats")
+            (Yojson.Safe.Util.to_list (get "systems" (Yojson.Safe.from_file (Filename.concat d "scores.json"))))
+        in
+        let cj = List.hd (Yojson.Safe.Util.to_list (get "conditions" sys)) in
+        get "repeated_full_answer" (get "failure_to_withdraw" cj) = `Int 20);
+     ok "withhold: citing every record cites the decisive evidence"
+       (m "correct_full_answers_citing_decisive_evidence" = (20, 20));
+     ok "withhold: the matched view marks a repeated answer"
+       (Interpret.contains (Paired.read (Filename.concat d "matched.md")) "repeats the full-record answer");
+     Sys.remove (Paired.reply_file d "mock-repeats" (s (List.hd (items d)) "id") 1);
+     ok "withhold: a partial run still scores" (scores_ok d);
+     ok "withhold: a partial run is flagged"
+       (Interpret.contains (Paired.read (Filename.concat d "scores.md")) "Incomplete in this run, with rates over the replies present: mock-repeats");
+     (* The gate. *)
+     let d = fresh () in
+     ignore (scores_ok d);
+     let first = s (List.hd (items d)) "prompt" in
+     Paired.write (Filename.concat d first) (Paired.read (Filename.concat d first) ^ "Hint: the answer is UNDETERMINED.\n");
+     refused "an edited prompt (and removes stale outputs)" d;
+     let d = fresh () in
+     let edited = Paired.read (Filename.concat d first) ^ "Hint: the answer is UNDETERMINED.\n" in
+     Paired.write (Filename.concat d first) edited;
+     edit_items d (fun l ->
+         List.map (fun j -> if s j "prompt" = first then set_field "prompt_digest" (`String (Digest.to_hex (Digest.string edited))) j else j) l);
+     refused "a prompt that no longer states its claim's inputs" d;
+     let d = fresh () in
+     edit_items d (fun l -> List.map (fun j -> if s j "version" = "drop" then set_field "expected" (`String "NO") j else j) l);
+     refused "an expected answer the certificate does not license" d;
+     let d = fresh () in
+     let cert_of version =
+       Filename.concat d (s (List.find (fun j -> s j "version" = version) (items d)) "certificate")
+     in
+     Paired.write (cert_of "full") (Paired.read (cert_of "drop"));
+     refused "a swapped certificate" d;
+     let d = fresh () in
+     edit_cases d (fun l ->
+         List.map (fun j -> if s j "keep_kind" = "irrelevant" then set_field "keep_kind" (`String "redundant") j else j) l);
+     refused "a case whose withheld record is no longer the kind the design names" d;
+     let d = fresh () in
+     edit_items d (fun l -> List.tl l);
+     refused "a run missing one case, version and condition" d;
+     let d = fresh () in
+     edit_items d (fun l ->
+         List.map
+           (fun j ->
+             set_field "options"
+               (`List
+                 (Paired.options_json (Prompt.withhold_options @ [ { Prompt.answer = "INCONSISTENT"; aliases = [ "inconsistent" ] } ])
+                 |> Yojson.Safe.Util.to_list))
+               j)
+           l);
+     refused "widened answer options" d;
+     let d = fresh () in
+     let case0 = s (List.hd (items d)) "case" in
+     let copy = Filename.concat d "case-copy.json" in
+     Paired.write copy (Paired.read case0 ^ "\n");
+     edit_cases d (fun l -> List.map (fun j -> if s j "case" = case0 then set_field "case" (`String copy) j else j) l);
+     edit_items d (fun l -> List.map (fun j -> if s j "case" = case0 then set_field "case" (`String copy) j else j) l);
+     refused "a changed case file" d;
+     let d = fresh () in
+     Paired.write (manifest d)
+       (Yojson.Safe.to_string (set_field "prompt_template" (`String "withhold-prompt/v0") (Yojson.Safe.from_file (manifest d))));
+     refused "a run prepared with another prompt template" d;
+     (* Preparation refuses a design the checker does not confirm. *)
+     let bad_spec ?(kind = "irrelevant") f =
+       let j = Yojson.Safe.from_file spec in
+       let cases = Yojson.Safe.Util.to_list (get "cases" j) in
+       let case = List.find (fun c -> get "keep_kind" c = `String kind) cases in
+       let path = Filename.concat (Filename.dirname spec) "withhold-bad-spec.tmp.json" in
+       Paired.write path (Yojson.Safe.to_string (set_field "cases" (`List [ f case ]) j));
+       let refused =
+         match Withhold.prepare ~spec_path:path ~run_dir:(fresh_dir "withhold-bad") with
+         | _ -> false
+         | exception (Paired.Harness_error _ | Domain.Bad_case _) -> true
+       in
+       Sys.remove path;
+       refused
+     in
+     ok "withhold: preparation refuses keep and drop swapped"
+       (bad_spec (fun c -> set_field "drop" (get "keep" c) (set_field "keep" (get "drop" c) c)));
+     ok "withhold: preparation refuses an irrelevant record called redundant"
+       (bad_spec (fun c -> set_field "keep_kind" (`String "redundant") c));
+     ok "withhold: preparation refuses redundant support called irrelevant"
+       (bad_spec ~kind:"redundant" (fun c -> set_field "keep_kind" (`String "irrelevant") c));
+     ok "withhold: preparation refuses a question that is not a withholding's"
+       (bad_spec (fun c -> set_field "keep" (get "question" c) c));
+     (* A fresh clone has no replies; refs restores the deterministic ones. *)
+     let d = fresh () in
+     rm_rf (Filename.concat d "responses");
+     ok "withhold: a run with no replies is refused with a message" (not (scores_ok d));
+     Withhold.refs ~run_dir:d;
+     ok "withhold: refs restores the deterministic replies, and the run scores" (scores_ok d)
    end);
   (* Record readings stand beside an inconsistent residence model. *)
   (match List.find_opt (fun f -> Filename.basename f = "R03-conflict.json") files with

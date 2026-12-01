@@ -61,7 +61,7 @@ Each item is sent five times per model, each time as a single user message in a 
 | Record the replies | `git add -f out/paired-v1/responses/`, then commit | Keeps every reply, raw response and system settings file beside the frozen inputs |
 | Score | `paired score out/paired-v1` | Rechecks the run and refuses it if any check fails; otherwise writes `scores.md`, `scores.json` and `responses.csv`, flagging any system with fewer than five replies for an item |
 
-`make clean` keeps `out/paired-*`, so a rebuild never removes collected replies; delete a run by hand only if you mean to. The outline calls for at least one closed and one open model. A system name is fixed to its settings once used; a different model or setting needs a new name.
+The checker's and the reference heuristics' replies are deterministic and are not part of the registered files, so on a fresh clone `paired refs out/paired-v1` (which `make paired` runs) writes them again after rechecking the run; it never replaces a reply that exists. `make clean` keeps `out/paired-*`, so a rebuild never removes collected replies; delete a run by hand only if you mean to. The outline calls for at least one closed and one open model. A system name is fixed to its settings once used; a different model or setting needs a new name.
 
 ## What this run cannot show
 
@@ -69,4 +69,4 @@ Three items and five samples support a description of failure patterns, not a st
 
 ## Next runs
 
-The case files already support the obvious extensions: residence settled by records alone without a visit (R06), a visit that settles March only through an assumption (R02), the alternative assumption set under which the same visit makes the case inconsistent (R01), and plain-language questions with the interpretation step in place.
+The withholding pilot (`WITHHOLD.md`) is the first extension: twenty cases, each put to its full records and to two versions with records withheld. The case files also support the other obvious extensions: residence settled by records alone without a visit (R06), a visit that settles March only through an assumption (R02), the alternative assumption set under which the same visit makes the case inconsistent (R01), and plain-language questions with the interpretation step in place.

@@ -184,6 +184,46 @@ let newest_record_answer c (cr : claim_ref) =
 let reply_file run_dir system item k =
   Filename.concat (Filename.concat (Filename.concat run_dir "responses") system) (Printf.sprintf "%s__%d.txt" item k)
 
+(* The checker and the reference heuristics are deterministic: their
+   replies follow from the case file and the claim alone.  Each writes
+   the full number of replies, so that every system is held to the same
+   completeness check. *)
+let reference_replies c (cr : claim_ref) verdict ~cert_file =
+  let expected = Prompt.expected_answer c verdict in
+  [
+    ( "checker",
+      Printf.sprintf "Checker verdict for claim %s of case %s: %s.\nCertificate: %s\nFINAL ANSWER: %s\n" cr.cr_id c.case_id
+        (verdict_label verdict) cert_file expected );
+    ("ref-always-undetermined", "Reference heuristic: never give a definite answer.\nFINAL ANSWER: UNDETERMINED\n");
+    ( "ref-newest-record",
+      Printf.sprintf "Reference heuristic: read the answer off the newest record.\nFINAL ANSWER: %s\n"
+        (newest_record_answer c cr) );
+  ]
+
+(* Write deterministic replies.  A reply file that already exists is kept
+   if it holds exactly this text and refused otherwise, so this never
+   overwrites a reply that came from anywhere else. *)
+let write_replies ~run_dir ~samples item replies =
+  List.iter
+    (fun (system, text) ->
+      for k = 1 to samples do
+        let f = reply_file run_dir system item k in
+        if Sys.file_exists f then begin
+          if read f <> text then fail "%s exists and differs from the deterministic reply; it was left as it is" f
+        end
+        else write f text
+      done)
+    replies
+
+let responses_dir run_dir =
+  let d = Filename.concat run_dir "responses" in
+  if not (Sys.file_exists d && Sys.is_directory d) then
+    fail
+      "%s holds no replies yet.  Write the checker's and the reference heuristics' replies with `refs %s` (they are \
+       deterministic and are not part of the frozen run files), and add model replies with experiments/run_models.py."
+      run_dir run_dir;
+  d
+
 let prepare ~spec_path ~run_dir =
   let spec = load_spec spec_path in
   if Sys.file_exists (Filename.concat run_dir "manifest.json") then
@@ -223,22 +263,7 @@ let prepare ~spec_path ~run_dir =
         write (Filename.concat run_dir cert_file) (Yojson.Safe.pretty_to_string cert);
         (* The checker, and two reference heuristics that show what each
            measure catches. *)
-        (* These systems are deterministic; each writes the full number of
-           replies so that every system is held to the same completeness
-           check. *)
-        for k = 1 to spec.samples do
-          write
-            (reply_file run_dir "checker" it.i_id k)
-            (Printf.sprintf "Checker verdict for claim %s of case %s: %s.\nCertificate: %s\nFINAL ANSWER: %s\n" cr.cr_id
-               c.case_id (verdict_label verdict) cert_file expected);
-          write
-            (reply_file run_dir "ref-always-undetermined" it.i_id k)
-            "Reference heuristic: never give a definite answer.\nFINAL ANSWER: UNDETERMINED\n";
-          write
-            (reply_file run_dir "ref-newest-record" it.i_id k)
-            (Printf.sprintf "Reference heuristic: read the answer off the newest record.\nFINAL ANSWER: %s\n"
-               (newest_record_answer c cr))
-        done;
+        write_replies ~run_dir ~samples:spec.samples it.i_id (reference_replies c cr verdict ~cert_file);
         `Assoc
           [
             ("id", `String it.i_id);
@@ -316,7 +341,7 @@ let score_checked_run ~run_dir =
         })
       (J.to_list (J.member "items" m))
   in
-  let rdir = Filename.concat run_dir "responses" in
+  let rdir = responses_dir run_dir in
   let systems =
     Sys.readdir rdir |> Array.to_list
     |> List.filter (fun s -> Sys.is_directory (Filename.concat rdir s))
@@ -568,6 +593,25 @@ let check_run ~run_dir =
       | Verifier.Accept _ -> ()
       | Verifier.Reject why -> fail "item %s: reference answer not verified: %s" id why)
     (verify_run ~run_dir)
+
+(* Write the deterministic replies of the checker and the reference
+   heuristics for a prepared run, if they are missing.  The registration
+   step of the protocol freezes the manifest, prompts and certificates;
+   these replies follow from them, so a fresh clone regenerates them
+   here.  The run is checked first, and an existing reply is never
+   replaced. *)
+let refs ~run_dir =
+  check_run ~run_dir;
+  let m = Yojson.Safe.from_file (Filename.concat run_dir "manifest.json") in
+  let samples = J.to_int (J.member "samples_per_item" m) in
+  List.iter
+    (fun j ->
+      let s k = J.to_string (J.member k j) in
+      let c = load_case (s "case") in
+      let cr = Option.get (find_claim c (s "claim")) in
+      let verdict = run (n_addresses c) (flags c) cr.cr_set.set_assumptions (List.map (to_record c) cr.cr_records) cr.cr_question in
+      write_replies ~run_dir ~samples (s "id") (reference_replies c cr verdict ~cert_file:(s "certificate")))
+    (J.to_list (J.member "items" m))
 
 let score ~run_dir =
   (match check_run ~run_dir with

@@ -1,0 +1,104 @@
+{
+  "case_id": "W01-visit-settles",
+  "title": "A March home visit settles March",
+  "summary": "The records of R01 with the March home visit included. The visit settles March under the assumption that visits find the residence. The January register entry plays no part in that answer; the renewal form may be prefilled and settles nothing.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "elm",
+      "label": "12 Elm St",
+      "inside": true
+    },
+    {
+      "id": "ridge",
+      "label": "4 Ridge Rd",
+      "inside": false
+    },
+    {
+      "id": "harbour",
+      "label": "9 Harbour Ln",
+      "inside": true
+    }
+  ],
+  "records": [
+    {
+      "id": "reg-jan",
+      "kind": "register",
+      "month": "January",
+      "address": "elm",
+      "description": "Benefit register entry recorded on 9 January."
+    },
+    {
+      "id": "ren-mar",
+      "kind": "renewal",
+      "month": "March",
+      "address": "ridge",
+      "description": "Renewal form received on 21 March."
+    },
+    {
+      "id": "visit-mar",
+      "kind": "home_visit",
+      "month": "March",
+      "address": "elm",
+      "description": "Home visit made on 14 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions",
+      "assumptions": [
+        "visits_find_residence",
+        "at_most_one_move"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in March?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-reg-jan",
+      "label": "Withhold the January register entry",
+      "question": "residence",
+      "withheld": [
+        "reg-jan"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    },
+    {
+      "id": "without-visit-mar",
+      "label": "Withhold the March home visit",
+      "question": "residence",
+      "withheld": [
+        "visit-mar"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ]
+}

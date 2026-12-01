@@ -1,3 +1,22 @@
-(executables
- (names answer verify paired)
+; One stanza per executable, so that a reference to a library module such
+; as Paired never links the main module of the same name in this directory.
+
+(executable
+ (name answer)
+ (modules answer)
+ (libraries answerability yojson))
+
+(executable
+ (name verify)
+ (modules verify)
+ (libraries answerability yojson))
+
+(executable
+ (name paired)
+ (modules paired)
+ (libraries answerability yojson))
+
+(executable
+ (name withhold)
+ (modules withhold)
  (libraries answerability yojson))

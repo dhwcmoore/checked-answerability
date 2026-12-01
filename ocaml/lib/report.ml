@@ -44,11 +44,30 @@ type update_claim = {
   family_after : family_result option;
 }
 
+(* A withholding is evaluated under every assumption set on the records
+   it leaves visible.  [w_full] is the verdict on the case's full records
+   under the same set, for comparison. *)
+type withholding_eval = {
+  w_set : assumption_set;
+  w_input : input;
+  w_result : result;
+  w_full : result;
+  w_dependence : dependence;
+  w_cert_id : string;
+}
+
+type withholding_claim = {
+  wspec : withholding_spec;
+  w_question_form : question option;
+  w_evals : withholding_eval list;  (* primary set first; empty unless the reading is settled *)
+}
+
 type case_report = {
   case : case;
   digest : string;
   claims : claim list;
   updates : update_claim list;
+  withholdings : withholding_claim list;
   certificates : (string * Yojson.Safe.t) list;
 }
 
@@ -118,6 +137,28 @@ let build_update c claims (u : update_spec) : update_claim =
       { uspec = u; question = Some s.final; u_evals; family_after }
   | _ -> { uspec = u; question = None; u_evals = []; family_after = None }
 
+let build_withholding c claims (w : withholding_spec) : withholding_claim =
+  let cl = List.find (fun cl -> cl.spec.q_id = w.w_question) claims in
+  match cl.outcome with
+  | Interpret.Settled s ->
+      let w_evals =
+        List.map
+          (fun set ->
+            let full = { assumptions = set.set_assumptions; record_specs = c.records; question = s.final } in
+            let inp = { full with record_specs = visible_records c w } in
+            {
+              w_set = set;
+              w_input = inp;
+              w_result = evaluate c inp;
+              w_full = evaluate c full;
+              w_dependence = dependence c inp;
+              w_cert_id = claim_id w.w_id set.set_id;
+            })
+          (sets_primary_first c)
+      in
+      { wspec = w; w_question_form = Some s.final; w_evals }
+  | _ -> { wspec = w; w_question_form = None; w_evals = [] }
+
 (* ------------------------------------------------------------------ *)
 (* Certificates                                                        *)
 
@@ -176,7 +217,16 @@ let build path : case_report =
           uc.u_evals)
       updates
   in
-  { case = c; digest; claims; updates; certificates = certs_claims @ certs_updates }
+  let withholdings = List.map (build_withholding c claims) c.withholdings in
+  let certs_withholdings =
+    List.concat_map
+      (fun wc ->
+        List.map
+          (fun we -> (we.w_cert_id, certificate c digest ~claim_id:we.w_cert_id ~set:we.w_set we.w_input we.w_result))
+          wc.w_evals)
+      withholdings
+  in
+  { case = c; digest; claims; updates; withholdings; certificates = certs_claims @ certs_updates @ certs_withholdings }
 
 (* ------------------------------------------------------------------ *)
 (* Machine-readable report                                             *)
@@ -355,6 +405,37 @@ let to_json (r : case_report) : Yojson.Safe.t =
                    ("family_after", family_json c uc.family_after);
                  ])
              r.updates) );
+      ( "withholdings",
+        `List
+          (List.map
+             (fun wc ->
+               `Assoc
+                 [
+                   ("id", `String wc.wspec.w_id);
+                   ("label", `String wc.wspec.w_label);
+                   ("question", `String wc.wspec.w_question);
+                   ("withheld", `List (List.map (fun id -> `String id) wc.wspec.w_withheld));
+                   ( "per_set",
+                     `List
+                       (List.map
+                          (fun we ->
+                            `Assoc
+                              [
+                                ("assumption_set", `String we.w_set.set_id);
+                                ("full_records", status_json c (status_of we.w_full.verdict));
+                                ("withheld", status_json c (status_of we.w_result.verdict));
+                                ("visible_records", `List (List.map (fun r -> `String r.rec_id) we.w_input.record_specs));
+                                ( "records_that_matter",
+                                  `List
+                                    (List.map
+                                       (fun (r, s) ->
+                                         `Assoc [ ("record", `String r.rec_id); ("without_it", status_json c s) ])
+                                       we.w_dependence.record_effects) );
+                                ("certificate", `String (we.w_cert_id ^ ".json"));
+                              ])
+                          wc.w_evals) );
+                 ])
+             r.withholdings) );
     ]
 
 (* ------------------------------------------------------------------ *)
@@ -445,5 +526,17 @@ let expectation_failures (r : case_report) : string list * int =
     in
     after @ ruled
   in
-  let fails = List.concat_map claim_failures r.claims @ List.concat_map update_failures r.updates in
+  let withholding_failures wc =
+    let w = wc.wspec in
+    match (w.w_expect, wc.w_evals) with
+    | Some e, we :: _ ->
+        let st, v = status_pair c (status_of we.w_result.verdict) in
+        tick (check_expect c (w.w_id ^ " with records withheld") e st v)
+    | Some _, [] -> tick [ Printf.sprintf "%s: withholding %s was not evaluated" c.case_id w.w_id ]
+    | None, _ -> []
+  in
+  let fails =
+    List.concat_map claim_failures r.claims @ List.concat_map update_failures r.updates
+    @ List.concat_map withholding_failures r.withholdings
+  in
   (fails, !checked)

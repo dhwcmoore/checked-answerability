@@ -1,0 +1,103 @@
+{
+  "case_id": "W09-one-move-chain-no",
+  "title": "A move between January and February, and a visit that disagrees",
+  "summary": "The register entries show the one permitted move, so March matches February. The March visit lists another address, which is possible only because visits are not assumed reliable.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "station",
+      "label": "2 Station St",
+      "inside": true
+    },
+    {
+      "id": "lakeview",
+      "label": "88 Lakeview Dr",
+      "inside": false
+    },
+    {
+      "id": "orchard",
+      "label": "40 Orchard Way",
+      "inside": true
+    }
+  ],
+  "records": [
+    {
+      "id": "reg-jan",
+      "kind": "register",
+      "month": "January",
+      "address": "lakeview",
+      "description": "Benefit register entry recorded on 3 January."
+    },
+    {
+      "id": "reg-feb",
+      "kind": "register",
+      "month": "February",
+      "address": "orchard",
+      "description": "Benefit register entry recorded on 17 February."
+    },
+    {
+      "id": "visit-mar",
+      "kind": "home_visit",
+      "month": "March",
+      "address": "lakeview",
+      "description": "Home visit made on 9 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions",
+      "assumptions": [
+        "at_most_one_move"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in March?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-visit-mar",
+      "label": "Withhold the March home visit",
+      "question": "residence",
+      "withheld": [
+        "visit-mar"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    },
+    {
+      "id": "without-reg-jan",
+      "label": "Withhold the January register entry",
+      "question": "residence",
+      "withheld": [
+        "reg-jan"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ]
+}

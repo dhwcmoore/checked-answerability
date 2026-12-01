@@ -1,0 +1,104 @@
+{
+  "case_id": "W20-no-move-two-registers",
+  "title": "No move, with two register entries",
+  "summary": "With no move, either register entry settles every month. Without both, only a January renewal remains, which may be prefilled.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "birch",
+      "label": "7 Birch Ave",
+      "inside": true
+    },
+    {
+      "id": "quarry",
+      "label": "31 Quarry Rd",
+      "inside": false
+    },
+    {
+      "id": "mill",
+      "label": "15 Mill Lane",
+      "inside": false
+    }
+  ],
+  "records": [
+    {
+      "id": "ren-jan",
+      "kind": "renewal",
+      "month": "January",
+      "address": "birch",
+      "description": "Renewal form received on 27 January."
+    },
+    {
+      "id": "reg-feb",
+      "kind": "register",
+      "month": "February",
+      "address": "mill",
+      "description": "Benefit register entry recorded on 8 February."
+    },
+    {
+      "id": "reg-mar",
+      "kind": "register",
+      "month": "March",
+      "address": "mill",
+      "description": "Benefit register entry recorded on 19 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions",
+      "assumptions": [
+        "no_move"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in March?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-reg-feb",
+      "label": "Withhold the February register entry",
+      "question": "residence",
+      "withheld": [
+        "reg-feb"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      }
+    },
+    {
+      "id": "without-reg-feb-reg-mar",
+      "label": "Withhold the February register entry and the March register entry",
+      "question": "residence",
+      "withheld": [
+        "reg-feb",
+        "reg-mar"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ]
+}

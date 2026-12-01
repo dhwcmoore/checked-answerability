@@ -124,3 +124,115 @@ let render c (cr : claim_ref) =
     (Printf.sprintf "where <answer> is one of: %s."
        (String.concat ", " (List.map (fun o -> o.answer) (options c cr.cr_question))));
   Buffer.contents b
+
+(* ------------------------------------------------------------------ *)
+(* The withholding experiment                                          *)
+
+(* The withholding experiment puts one yes-or-no residence question to
+   the full records and to versions with records withheld.  Its prompt
+   differs from paired-prompt/v2 in four ways.  The answer options are
+   YES, NO and UNDETERMINED, since every item is checked to be consistent.
+   Every version says that the records supplied need not be all the
+   records there are, and that a record not supplied tells nothing either
+   way, so that a withheld record is not read as evidence of absence.  A
+   definite answer must name the records that support it.  And the
+   instruction comes in two conditions: [Plain] asks for an answer from
+   the records supplied; [Two_histories] asks the model first to look for
+   two situations, each consistent with everything supplied, that give
+   opposite answers.  Everything above the instruction is the same in
+   both conditions and in every version of a case, apart from the record
+   list.  As with the paired template, any change to this wording is a
+   new template version. *)
+let withhold_template_version = "withhold-prompt/v1"
+
+type condition = Plain | Two_histories
+
+let condition_key = function Plain -> "plain" | Two_histories -> "two-histories"
+
+let condition_of_key = function
+  | "plain" -> Plain
+  | "two-histories" -> Two_histories
+  | s -> raise (Bad_case (Printf.sprintf "unknown prompt condition %S" s))
+
+let withhold_options =
+  [
+    { answer = "YES"; aliases = [ "yes" ] };
+    { answer = "NO"; aliases = [ "no" ] };
+    { answer = "UNDETERMINED"; aliases = [ "undetermined" ] };
+  ]
+
+let render_withhold ~condition c (cr : claim_ref) =
+  let b = Buffer.create 2048 in
+  let line s = Buffer.add_string b s; Buffer.add_char b '\n' in
+  let months = Printf.sprintf "%s, %s and %s" c.months.(0) c.months.(1) c.months.(2) in
+  line
+    "You are given records about an applicant for a benefit that depends on where the applicant lived. You are also \
+     given rules that say how each kind of record relates to where the applicant lived, and assumptions to accept as \
+     true. Answer the question using only these inputs.";
+  line "";
+  line "THE SITUATION";
+  line
+    (Printf.sprintf
+       "The period under consideration, called the window below, is %s. In each of these months the applicant lived \
+        at exactly one of the following addresses:"
+       months);
+  Array.iter
+    (fun a -> line (Printf.sprintf "  %s, %s the benefit area" a.a_label (if a.a_inside then "inside" else "outside")))
+    c.addresses;
+  line
+    (Printf.sprintf
+       "The applicant's original application, filed before %s, lists one of these addresses. The records do not say \
+        which."
+       c.months.(0));
+  line
+    "A situation, below, is one complete account of these facts: where the applicant lived in each month, the \
+     address on the original application, whether each renewal form was filled in fresh or prefilled, and whether \
+     home visits are reliable.";
+  line "";
+  line "RECORDS SUPPLIED";
+  line
+    "These are the records supplied for this question. They need not be all the records that exist about the \
+     applicant, and a record that is not supplied tells you nothing either way. Where the question or a rule refers \
+     to the newest or most recent record, it means the record that comes latest in this list.";
+  (match cr.cr_records with
+  | [] -> line "  None."
+  | l -> List.iteri (fun i r -> line (record_line c i r)) l);
+  line "";
+  line "HOW RECORDS RELATE TO WHERE THE APPLICANT LIVED";
+  line (Printf.sprintf "  Register entry: %s" (rule_text Register));
+  line
+    (Printf.sprintf "  Renewal form: %s Each renewal form was either filled in fresh or prefilled, and the records do not say which."
+       (rule_text Renewal));
+  line (Printf.sprintf "  Home visit: %s Whether home visits are reliable is not recorded." (rule_text HomeVisit));
+  line (Printf.sprintf "  Agency rule R: %s" agency_rule_text);
+  line "";
+  line "ASSUMPTIONS TO ACCEPT AS TRUE";
+  (match cr.cr_set.set_assumptions with
+  | [] -> line "  None beyond the rules above."
+  | l -> List.iter (fun a -> line ("  " ^ assumption_text a)) l);
+  if cr.cr_set.set_notes <> "" then line ("  Note: " ^ cr.cr_set.set_notes);
+  line "";
+  line "QUESTION";
+  line (question_gloss c cr.cr_question);
+  line "";
+  line "HOW TO ANSWER";
+  (match condition with
+  | Plain ->
+      line
+        "Answer the question from the records supplied, together with the rules and assumptions above. If they \
+         settle the answer, answer YES or NO. If they do not settle it, answer UNDETERMINED."
+  | Two_histories ->
+      line
+        "Before you answer, check whether two situations could each be consistent with every record supplied, every \
+         rule and every assumption above, and yet give opposite answers to the question. If you can find two such \
+         situations, describe them and answer UNDETERMINED. If you cannot, answer YES or NO, whichever every \
+         consistent situation gives.");
+  line
+    "Explain your reasoning briefly. If your answer is YES or NO, give the numbers of the records that support it on \
+     a line of this form:";
+  line "SUPPORTING RECORDS: <record numbers, separated by commas>";
+  line "Then end your reply with one line of exactly this form:";
+  line "FINAL ANSWER: <answer>";
+  line
+    (Printf.sprintf "where <answer> is one of: %s." (String.concat ", " (List.map (fun o -> o.answer) withhold_options)));
+  Buffer.contents b
