@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A03-flagged-visits-find-residence",
+  "case_digest": "cf4a40abb43882b80cd07b39f98aa19f",
+  "claim_id": "residence__without",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "without",
+  "assumptions": [ "prior_matches_first", "renewals_current" ],
+  "records": [ "reg-jan", "visit-mar" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "fern",
+      "residence": [ "fern", "fern", "fern" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": false
+    },
+    {
+      "original_application": "fern",
+      "residence": [ "fern", "fern", "canal" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

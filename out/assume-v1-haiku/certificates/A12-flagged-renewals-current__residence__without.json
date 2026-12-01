@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A12-flagged-renewals-current",
+  "case_digest": "da31e58acfa4af7cc3c429e4fb8051d1",
+  "claim_id": "residence__without",
+  "question": { "type": "outside", "month": "January" },
+  "assumption_set": "without",
+  "assumptions": [ "at_most_one_move", "visits_find_residence" ],
+  "records": [ "ren-jan", "visit-mar" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "hill",
+      "residence": [ "hill", "hill", "hill" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    },
+    {
+      "original_application": "hill",
+      "residence": [ "canal", "canal", "hill" ],
+      "renewal_fresh": [ false, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

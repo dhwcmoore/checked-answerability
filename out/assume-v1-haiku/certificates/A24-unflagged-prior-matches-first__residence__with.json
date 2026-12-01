@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A24-unflagged-prior-matches-first",
+  "case_digest": "bc199682ac37c3666bca2060739404c3",
+  "claim_id": "residence__with",
+  "question": { "type": "outside", "month": "January" },
+  "assumption_set": "with",
+  "assumptions": [ "prior_matches_first" ],
+  "records": [ "visit-jan", "ren-jan" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "station",
+      "residence": [ "station", "station", "station" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

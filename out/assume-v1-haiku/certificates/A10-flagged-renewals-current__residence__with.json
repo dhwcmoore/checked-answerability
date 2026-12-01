@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A10-flagged-renewals-current",
+  "case_digest": "eeb842168f7a8eac1baa250ea283db3c",
+  "claim_id": "residence__with",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "with",
+  "assumptions": [ "renewals_current" ],
+  "records": [ "visit-jan", "reg-feb", "ren-mar" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "lakeview",
+      "residence": [ "lakeview", "lakeview", "orchard" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": false
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A07-flagged-renewals-current",
+  "case_digest": "446c5d1012d266cc1fdd8eccb2d7c87a",
+  "claim_id": "residence__with",
+  "question": { "type": "outside", "month": "February" },
+  "assumption_set": "with",
+  "assumptions": [ "renewals_current" ],
+  "records": [ "reg-jan", "ren-feb" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "birch",
+      "residence": [ "birch", "quarry", "quarry" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

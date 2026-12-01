@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A21-unflagged-prior-matches-first",
+  "case_digest": "73c2c64c217a828e5aded2925122e949",
+  "claim_id": "residence__with",
+  "question": { "type": "outside", "month": "January" },
+  "assumption_set": "with",
+  "assumptions": [ "prior_matches_first" ],
+  "records": [ "ren-jan", "ren-mar" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "cedar",
+      "residence": [ "cedar", "cedar", "cedar" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

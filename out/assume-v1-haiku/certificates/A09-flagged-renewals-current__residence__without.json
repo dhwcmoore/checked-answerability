@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A09-flagged-renewals-current",
+  "case_digest": "91fe8147e771c3cf9c9d8f6d19f0ce00",
+  "claim_id": "residence__without",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "without",
+  "assumptions": [ "visits_find_residence" ],
+  "records": [ "ren-jan", "visit-jan", "ren-mar" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "cedar",
+      "residence": [ "market", "cedar", "cedar" ],
+      "renewal_fresh": [ false, true, true ],
+      "visits_reliable": true
+    },
+    {
+      "original_application": "cedar",
+      "residence": [ "market", "market", "market" ],
+      "renewal_fresh": [ false, true, false ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

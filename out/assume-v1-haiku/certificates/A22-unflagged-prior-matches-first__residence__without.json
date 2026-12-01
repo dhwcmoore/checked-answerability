@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A22-unflagged-prior-matches-first",
+  "case_digest": "30b198f9b84aaefd23e8fa109b8d9bc5",
+  "claim_id": "residence__without",
+  "question": { "type": "outside", "month": "February" },
+  "assumption_set": "without",
+  "assumptions": [ "moved_in_window" ],
+  "records": [ "reg-jan", "ren-feb" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "harbour",
+      "residence": [ "harbour", "elm", "elm" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    },
+    {
+      "original_application": "elm",
+      "residence": [ "harbour", "ridge", "ridge" ],
+      "renewal_fresh": [ true, false, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

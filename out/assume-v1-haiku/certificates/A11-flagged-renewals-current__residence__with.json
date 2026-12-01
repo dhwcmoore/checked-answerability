@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "A11-flagged-renewals-current",
+  "case_digest": "c4127998e63bfad7fc5bf6a9f9f372d7",
+  "claim_id": "residence__with",
+  "question": { "type": "outside", "month": "February" },
+  "assumption_set": "with",
+  "assumptions": [ "renewals_current" ],
+  "records": [ "ren-jan", "ren-feb", "visit-mar" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "fern",
+      "residence": [ "fern", "canal", "canal" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}
