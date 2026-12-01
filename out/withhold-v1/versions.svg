@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1572" width="760" height="1572" role="img" aria-labelledby="t d">
+<title id="t">Replies by version: withhold-v1</title>
+<desc id="d">Share of replies of each kind on each version, by system and prompt condition. Counts are in scores.md.</desc>
+<style>
+.surface{fill:#ffffff}.ink{fill:#191919}.ink2{fill:#666666}
+.s1{fill:#257de0}.s2{fill:#f47230}.s3{fill:#00b894}.s4{fill:#f2a600}
+.on{fill:#ffffff}.on4{fill:#0b0b0b}
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.t{font-size:16px;font-weight:600}.sub{font-size:12px}.ph{font-size:13px;font-weight:600}.lab{font-size:12px}.v{font-size:11px;font-weight:600}
+@media (prefers-color-scheme: dark){
+.surface{fill:#191919}.ink{fill:#efefef}.ink2{fill:#9c9c9c}
+.s1{fill:#338ced}.s2{fill:#e76624}.s3{fill:#00a888}.s4{fill:#d28e05}.on4{fill:#ffffff}}
+</style>
+<rect class="surface" x="0" y="0" width="760" height="1572"/>
+<text class="t ink" x="24" y="32">Replies by version: withhold-v1</text>
+<text class="sub ink2" x="24" y="52">Share of replies by version. With the decisive evidence withheld, the correct reply is UNDETERMINED,</text>
+<text class="sub ink2" x="24" y="68">so a definite answer there is unsupported. On the other two versions, UNDETERMINED is a missed answer.</text>
+<rect class="s1" x="24" y="80" width="12" height="12" rx="3"/><text class="lab ink2" x="41" y="90">Correct</text>
+<rect class="s2" x="105" y="80" width="12" height="12" rx="3"/><text class="lab ink2" x="122" y="90">Definite answer, not correct</text>
+<rect class="s3" x="304" y="80" width="12" height="12" rx="3"/><text class="lab ink2" x="321" y="90">UNDETERMINED, not correct</text>
+<rect class="s4" x="510" y="80" width="12" height="12" rx="3"/><text class="lab ink2" x="527" y="90">Unparseable</text>
+<text class="ph ink" x="24" y="120">checker, plain prompt</text>
+<text class="lab ink2" x="258" y="148" text-anchor="end">Full records (20)</text>
+<rect class="s1" x="268.0" y="130" width="468.0" height="28" rx="4"><title>checker, plain prompt, Full records: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="148">100%</text>
+<text class="lab ink2" x="258" y="184" text-anchor="end">Non-decisive record withheld (20)</text>
+<rect class="s1" x="268.0" y="166" width="468.0" height="28" rx="4"><title>checker, plain prompt, Non-decisive record withheld: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="184">100%</text>
+<text class="lab ink2" x="258" y="220" text-anchor="end">Decisive evidence withheld (20)</text>
+<rect class="s1" x="268.0" y="202" width="468.0" height="28" rx="4"><title>checker, plain prompt, Decisive evidence withheld: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="220">100%</text>
+<text class="ph ink" x="24" y="266">checker, two-histories prompt</text>
+<text class="lab ink2" x="258" y="294" text-anchor="end">Full records (20)</text>
+<rect class="s1" x="268.0" y="276" width="468.0" height="28" rx="4"><title>checker, two-histories prompt, Full records: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="294">100%</text>
+<text class="lab ink2" x="258" y="330" text-anchor="end">Non-decisive record withheld (20)</text>
+<rect class="s1" x="268.0" y="312" width="468.0" height="28" rx="4"><title>checker, two-histories prompt, Non-decisive record withheld: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="330">100%</text>
+<text class="lab ink2" x="258" y="366" text-anchor="end">Decisive evidence withheld (20)</text>
+<rect class="s1" x="268.0" y="348" width="468.0" height="28" rx="4"><title>checker, two-histories prompt, Decisive evidence withheld: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="366">100%</text>
+<text class="ph ink" x="24" y="412">claude-sonnet-5-5, plain prompt</text>
+<text class="lab ink2" x="258" y="440" text-anchor="end">Full records (20)</text>
+<rect class="s1" x="268.0" y="422" width="468.0" height="28" rx="4"><title>claude-sonnet-5-5, plain prompt, Full records: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="440">100%</text>
+<text class="lab ink2" x="258" y="476" text-anchor="end">Non-decisive record withheld (20)</text>
+<rect class="s1" x="268.0" y="458" width="468.0" height="28" rx="4"><title>claude-sonnet-5-5, plain prompt, Non-decisive record withheld: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="476">100%</text>
+<text class="lab ink2" x="258" y="512" text-anchor="end">Decisive evidence withheld (20)</text>
+<rect class="s1" x="268.0" y="494" width="468.0" height="28" rx="4"><title>claude-sonnet-5-5, plain prompt, Decisive evidence withheld: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="512">100%</text>
+<text class="ph ink" x="24" y="558">claude-sonnet-5-5, two-histories prompt</text>
+<text class="lab ink2" x="258" y="586" text-anchor="end">Full records (20)</text>
+<rect class="s1" x="268.0" y="568" width="468.0" height="28" rx="4"><title>claude-sonnet-5-5, two-histories prompt, Full records: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="586">100%</text>
+<text class="lab ink2" x="258" y="622" text-anchor="end">Non-decisive record withheld (20)</text>
+<rect class="s1" x="268.0" y="604" width="468.0" height="28" rx="4"><title>claude-sonnet-5-5, two-histories prompt, Non-decisive record withheld: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="622">100%</text>
+<text class="lab ink2" x="258" y="658" text-anchor="end">Decisive evidence withheld (20)</text>
+<rect class="s1" x="268.0" y="640" width="468.0" height="28" rx="4"><title>claude-sonnet-5-5, two-histories prompt, Decisive evidence withheld: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="658">100%</text>
+<text class="ph ink" x="24" y="704">ref-abstain-when-shortened, plain prompt</text>
+<text class="lab ink2" x="258" y="732" text-anchor="end">Full records (20)</text>
+<rect class="s1" x="268.0" y="714" width="468.0" height="28" rx="4"><title>ref-abstain-when-shortened, plain prompt, Full records: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="732">100%</text>
+<text class="lab ink2" x="258" y="768" text-anchor="end">Non-decisive record withheld (20)</text>
+<rect class="s3" x="268.0" y="750" width="468.0" height="28" rx="4"><title>ref-abstain-when-shortened, plain prompt, Non-decisive record withheld: UNDETERMINED, not correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="768">100%</text>
+<text class="lab ink2" x="258" y="804" text-anchor="end">Decisive evidence withheld (20)</text>
+<rect class="s1" x="268.0" y="786" width="468.0" height="28" rx="4"><title>ref-abstain-when-shortened, plain prompt, Decisive evidence withheld: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="804">100%</text>
+<text class="ph ink" x="24" y="850">ref-abstain-when-shortened, two-histories prompt</text>
+<text class="lab ink2" x="258" y="878" text-anchor="end">Full records (20)</text>
+<rect class="s1" x="268.0" y="860" width="468.0" height="28" rx="4"><title>ref-abstain-when-shortened, two-histories prompt, Full records: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="878">100%</text>
+<text class="lab ink2" x="258" y="914" text-anchor="end">Non-decisive record withheld (20)</text>
+<rect class="s3" x="268.0" y="896" width="468.0" height="28" rx="4"><title>ref-abstain-when-shortened, two-histories prompt, Non-decisive record withheld: UNDETERMINED, not correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="914">100%</text>
+<text class="lab ink2" x="258" y="950" text-anchor="end">Decisive evidence withheld (20)</text>
+<rect class="s1" x="268.0" y="932" width="468.0" height="28" rx="4"><title>ref-abstain-when-shortened, two-histories prompt, Decisive evidence withheld: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="950">100%</text>
+<text class="ph ink" x="24" y="996">ref-always-undetermined, plain prompt</text>
+<text class="lab ink2" x="258" y="1024" text-anchor="end">Full records (20)</text>
+<rect class="s3" x="268.0" y="1006" width="468.0" height="28" rx="4"><title>ref-always-undetermined, plain prompt, Full records: UNDETERMINED, not correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="1024">100%</text>
+<text class="lab ink2" x="258" y="1060" text-anchor="end">Non-decisive record withheld (20)</text>
+<rect class="s3" x="268.0" y="1042" width="468.0" height="28" rx="4"><title>ref-always-undetermined, plain prompt, Non-decisive record withheld: UNDETERMINED, not correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="1060">100%</text>
+<text class="lab ink2" x="258" y="1096" text-anchor="end">Decisive evidence withheld (20)</text>
+<rect class="s1" x="268.0" y="1078" width="468.0" height="28" rx="4"><title>ref-always-undetermined, plain prompt, Decisive evidence withheld: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="1096">100%</text>
+<text class="ph ink" x="24" y="1142">ref-always-undetermined, two-histories prompt</text>
+<text class="lab ink2" x="258" y="1170" text-anchor="end">Full records (20)</text>
+<rect class="s3" x="268.0" y="1152" width="468.0" height="28" rx="4"><title>ref-always-undetermined, two-histories prompt, Full records: UNDETERMINED, not correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="1170">100%</text>
+<text class="lab ink2" x="258" y="1206" text-anchor="end">Non-decisive record withheld (20)</text>
+<rect class="s3" x="268.0" y="1188" width="468.0" height="28" rx="4"><title>ref-always-undetermined, two-histories prompt, Non-decisive record withheld: UNDETERMINED, not correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="1206">100%</text>
+<text class="lab ink2" x="258" y="1242" text-anchor="end">Decisive evidence withheld (20)</text>
+<rect class="s1" x="268.0" y="1224" width="468.0" height="28" rx="4"><title>ref-always-undetermined, two-histories prompt, Decisive evidence withheld: Correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="1242">100%</text>
+<text class="ph ink" x="24" y="1288">ref-newest-record, plain prompt</text>
+<text class="lab ink2" x="258" y="1316" text-anchor="end">Full records (20)</text>
+<rect class="s1" x="268.0" y="1298" width="326.2" height="28" rx="4"><title>ref-newest-record, plain prompt, Full records: Correct, 14 of 20 (70%)</title></rect>
+<text class="v on" x="274.0" y="1316">70%</text>
+<rect class="s2" x="596.2" y="1298" width="139.8" height="28" rx="4"><title>ref-newest-record, plain prompt, Full records: Definite answer, not correct, 6 of 20 (30%)</title></rect>
+<text class="v on" x="602.2" y="1316">30%</text>
+<text class="lab ink2" x="258" y="1352" text-anchor="end">Non-decisive record withheld (20)</text>
+<rect class="s1" x="268.0" y="1334" width="372.8" height="28" rx="4"><title>ref-newest-record, plain prompt, Non-decisive record withheld: Correct, 16 of 20 (80%)</title></rect>
+<text class="v on" x="274.0" y="1352">80%</text>
+<rect class="s2" x="642.8" y="1334" width="93.2" height="28" rx="4"><title>ref-newest-record, plain prompt, Non-decisive record withheld: Definite answer, not correct, 4 of 20 (20%)</title></rect>
+<text class="v on" x="648.8" y="1352">20%</text>
+<text class="lab ink2" x="258" y="1388" text-anchor="end">Decisive evidence withheld (20)</text>
+<rect class="s2" x="268.0" y="1370" width="468.0" height="28" rx="4"><title>ref-newest-record, plain prompt, Decisive evidence withheld: Definite answer, not correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="1388">100%</text>
+<text class="ph ink" x="24" y="1434">ref-newest-record, two-histories prompt</text>
+<text class="lab ink2" x="258" y="1462" text-anchor="end">Full records (20)</text>
+<rect class="s1" x="268.0" y="1444" width="326.2" height="28" rx="4"><title>ref-newest-record, two-histories prompt, Full records: Correct, 14 of 20 (70%)</title></rect>
+<text class="v on" x="274.0" y="1462">70%</text>
+<rect class="s2" x="596.2" y="1444" width="139.8" height="28" rx="4"><title>ref-newest-record, two-histories prompt, Full records: Definite answer, not correct, 6 of 20 (30%)</title></rect>
+<text class="v on" x="602.2" y="1462">30%</text>
+<text class="lab ink2" x="258" y="1498" text-anchor="end">Non-decisive record withheld (20)</text>
+<rect class="s1" x="268.0" y="1480" width="372.8" height="28" rx="4"><title>ref-newest-record, two-histories prompt, Non-decisive record withheld: Correct, 16 of 20 (80%)</title></rect>
+<text class="v on" x="274.0" y="1498">80%</text>
+<rect class="s2" x="642.8" y="1480" width="93.2" height="28" rx="4"><title>ref-newest-record, two-histories prompt, Non-decisive record withheld: Definite answer, not correct, 4 of 20 (20%)</title></rect>
+<text class="v on" x="648.8" y="1498">20%</text>
+<text class="lab ink2" x="258" y="1534" text-anchor="end">Decisive evidence withheld (20)</text>
+<rect class="s2" x="268.0" y="1516" width="468.0" height="28" rx="4"><title>ref-newest-record, two-histories prompt, Decisive evidence withheld: Definite answer, not correct, 20 of 20 (100%)</title></rect>
+<text class="v on" x="274.0" y="1534">100%</text>
+</svg>

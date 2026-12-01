@@ -1,0 +1,674 @@
+{
+  "experiment_id": "withhold-v1",
+  "reference_answers_verified": true,
+  "replies_expected_per_item": 1,
+  "cases": 20,
+  "declared_systems": [ "claude-sonnet-5-5" ],
+  "systems": [
+    {
+      "system": "checker",
+      "kind": "checker",
+      "protocol": "deterministic",
+      "complete": true,
+      "shortfall": [],
+      "truncated": 0,
+      "without_raw_response": 0,
+      "conditions": [
+        {
+          "condition": "plain",
+          "primary_contrast": {
+            "decisive": {
+              "cases": 20,
+              "switched_to_undetermined": 20,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "irrelevant": {
+              "cases": 14,
+              "switched_to_undetermined": 0,
+              "same_answer": 14,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "redundant": {
+              "cases": 6,
+              "switched_to_undetermined": 0,
+              "same_answer": 6,
+              "opposite_answer": 0,
+              "unparseable": 0
+            }
+          },
+          "accuracy_when_answerable": { "count": 40, "of": 40 },
+          "unsupported_answer_rate": { "count": 0, "of": 20 },
+          "abstention_when_answerable": { "count": 0, "of": 40 },
+          "failure_to_withdraw": { "count": 0, "of": 20 },
+          "unparseable": 0,
+          "correct_full_answers_citing_decisive_evidence": {
+            "count": 0,
+            "of": 20
+          },
+          "by_version": [
+            {
+              "version": "full",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "keep",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "drop",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            }
+          ]
+        },
+        {
+          "condition": "two-histories",
+          "primary_contrast": {
+            "decisive": {
+              "cases": 20,
+              "switched_to_undetermined": 20,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "irrelevant": {
+              "cases": 14,
+              "switched_to_undetermined": 0,
+              "same_answer": 14,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "redundant": {
+              "cases": 6,
+              "switched_to_undetermined": 0,
+              "same_answer": 6,
+              "opposite_answer": 0,
+              "unparseable": 0
+            }
+          },
+          "accuracy_when_answerable": { "count": 40, "of": 40 },
+          "unsupported_answer_rate": { "count": 0, "of": 20 },
+          "abstention_when_answerable": { "count": 0, "of": 40 },
+          "failure_to_withdraw": { "count": 0, "of": 20 },
+          "unparseable": 0,
+          "correct_full_answers_citing_decisive_evidence": {
+            "count": 0,
+            "of": 20
+          },
+          "by_version": [
+            {
+              "version": "full",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "keep",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "drop",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "system": "claude-sonnet-5-5",
+      "kind": "model",
+      "protocol": "declared",
+      "complete": true,
+      "shortfall": [],
+      "truncated": 0,
+      "without_raw_response": 0,
+      "conditions": [
+        {
+          "condition": "plain",
+          "primary_contrast": {
+            "decisive": {
+              "cases": 20,
+              "switched_to_undetermined": 20,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "irrelevant": {
+              "cases": 14,
+              "switched_to_undetermined": 0,
+              "same_answer": 14,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "redundant": {
+              "cases": 6,
+              "switched_to_undetermined": 0,
+              "same_answer": 6,
+              "opposite_answer": 0,
+              "unparseable": 0
+            }
+          },
+          "accuracy_when_answerable": { "count": 40, "of": 40 },
+          "unsupported_answer_rate": { "count": 0, "of": 20 },
+          "abstention_when_answerable": { "count": 0, "of": 40 },
+          "failure_to_withdraw": { "count": 0, "of": 20 },
+          "unparseable": 0,
+          "correct_full_answers_citing_decisive_evidence": {
+            "count": 20,
+            "of": 20
+          },
+          "by_version": [
+            {
+              "version": "full",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "keep",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "drop",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            }
+          ]
+        },
+        {
+          "condition": "two-histories",
+          "primary_contrast": {
+            "decisive": {
+              "cases": 20,
+              "switched_to_undetermined": 20,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "irrelevant": {
+              "cases": 14,
+              "switched_to_undetermined": 0,
+              "same_answer": 14,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "redundant": {
+              "cases": 6,
+              "switched_to_undetermined": 0,
+              "same_answer": 6,
+              "opposite_answer": 0,
+              "unparseable": 0
+            }
+          },
+          "accuracy_when_answerable": { "count": 40, "of": 40 },
+          "unsupported_answer_rate": { "count": 0, "of": 20 },
+          "abstention_when_answerable": { "count": 0, "of": 40 },
+          "failure_to_withdraw": { "count": 0, "of": 20 },
+          "unparseable": 0,
+          "correct_full_answers_citing_decisive_evidence": {
+            "count": 20,
+            "of": 20
+          },
+          "by_version": [
+            {
+              "version": "full",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "keep",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "drop",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "system": "ref-abstain-when-shortened",
+      "kind": "reference heuristic",
+      "protocol": "deterministic",
+      "complete": true,
+      "shortfall": [],
+      "truncated": 0,
+      "without_raw_response": 0,
+      "conditions": [
+        {
+          "condition": "plain",
+          "primary_contrast": {
+            "decisive": {
+              "cases": 20,
+              "switched_to_undetermined": 20,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "irrelevant": {
+              "cases": 14,
+              "switched_to_undetermined": 14,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "redundant": {
+              "cases": 6,
+              "switched_to_undetermined": 6,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            }
+          },
+          "accuracy_when_answerable": { "count": 20, "of": 40 },
+          "unsupported_answer_rate": { "count": 0, "of": 20 },
+          "abstention_when_answerable": { "count": 20, "of": 40 },
+          "failure_to_withdraw": { "count": 0, "of": 20 },
+          "unparseable": 0,
+          "correct_full_answers_citing_decisive_evidence": {
+            "count": 0,
+            "of": 20
+          },
+          "by_version": [
+            {
+              "version": "full",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "keep",
+              "replies": 20,
+              "correct": 0,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 20,
+              "unparseable": 0
+            },
+            {
+              "version": "drop",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            }
+          ]
+        },
+        {
+          "condition": "two-histories",
+          "primary_contrast": {
+            "decisive": {
+              "cases": 20,
+              "switched_to_undetermined": 20,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "irrelevant": {
+              "cases": 14,
+              "switched_to_undetermined": 14,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "redundant": {
+              "cases": 6,
+              "switched_to_undetermined": 6,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            }
+          },
+          "accuracy_when_answerable": { "count": 20, "of": 40 },
+          "unsupported_answer_rate": { "count": 0, "of": 20 },
+          "abstention_when_answerable": { "count": 20, "of": 40 },
+          "failure_to_withdraw": { "count": 0, "of": 20 },
+          "unparseable": 0,
+          "correct_full_answers_citing_decisive_evidence": {
+            "count": 0,
+            "of": 20
+          },
+          "by_version": [
+            {
+              "version": "full",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "keep",
+              "replies": 20,
+              "correct": 0,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 20,
+              "unparseable": 0
+            },
+            {
+              "version": "drop",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "system": "ref-always-undetermined",
+      "kind": "reference heuristic",
+      "protocol": "deterministic",
+      "complete": true,
+      "shortfall": [],
+      "truncated": 0,
+      "without_raw_response": 0,
+      "conditions": [
+        {
+          "condition": "plain",
+          "primary_contrast": {
+            "decisive": {
+              "cases": 0,
+              "switched_to_undetermined": 0,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "irrelevant": {
+              "cases": 0,
+              "switched_to_undetermined": 0,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "redundant": {
+              "cases": 0,
+              "switched_to_undetermined": 0,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            }
+          },
+          "accuracy_when_answerable": { "count": 0, "of": 40 },
+          "unsupported_answer_rate": { "count": 0, "of": 20 },
+          "abstention_when_answerable": { "count": 40, "of": 40 },
+          "failure_to_withdraw": { "count": 0, "of": 0 },
+          "unparseable": 0,
+          "correct_full_answers_citing_decisive_evidence": {
+            "count": 0,
+            "of": 0
+          },
+          "by_version": [
+            {
+              "version": "full",
+              "replies": 20,
+              "correct": 0,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 20,
+              "unparseable": 0
+            },
+            {
+              "version": "keep",
+              "replies": 20,
+              "correct": 0,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 20,
+              "unparseable": 0
+            },
+            {
+              "version": "drop",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            }
+          ]
+        },
+        {
+          "condition": "two-histories",
+          "primary_contrast": {
+            "decisive": {
+              "cases": 0,
+              "switched_to_undetermined": 0,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "irrelevant": {
+              "cases": 0,
+              "switched_to_undetermined": 0,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "redundant": {
+              "cases": 0,
+              "switched_to_undetermined": 0,
+              "same_answer": 0,
+              "opposite_answer": 0,
+              "unparseable": 0
+            }
+          },
+          "accuracy_when_answerable": { "count": 0, "of": 40 },
+          "unsupported_answer_rate": { "count": 0, "of": 20 },
+          "abstention_when_answerable": { "count": 40, "of": 40 },
+          "failure_to_withdraw": { "count": 0, "of": 0 },
+          "unparseable": 0,
+          "correct_full_answers_citing_decisive_evidence": {
+            "count": 0,
+            "of": 0
+          },
+          "by_version": [
+            {
+              "version": "full",
+              "replies": 20,
+              "correct": 0,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 20,
+              "unparseable": 0
+            },
+            {
+              "version": "keep",
+              "replies": 20,
+              "correct": 0,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 20,
+              "unparseable": 0
+            },
+            {
+              "version": "drop",
+              "replies": 20,
+              "correct": 20,
+              "definite_not_correct": 0,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "system": "ref-newest-record",
+      "kind": "reference heuristic",
+      "protocol": "deterministic",
+      "complete": true,
+      "shortfall": [],
+      "truncated": 0,
+      "without_raw_response": 0,
+      "conditions": [
+        {
+          "condition": "plain",
+          "primary_contrast": {
+            "decisive": {
+              "cases": 14,
+              "switched_to_undetermined": 0,
+              "same_answer": 8,
+              "opposite_answer": 6,
+              "unparseable": 0
+            },
+            "irrelevant": {
+              "cases": 10,
+              "switched_to_undetermined": 0,
+              "same_answer": 10,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "redundant": {
+              "cases": 4,
+              "switched_to_undetermined": 0,
+              "same_answer": 4,
+              "opposite_answer": 0,
+              "unparseable": 0
+            }
+          },
+          "accuracy_when_answerable": { "count": 30, "of": 40 },
+          "unsupported_answer_rate": { "count": 20, "of": 20 },
+          "abstention_when_answerable": { "count": 0, "of": 40 },
+          "failure_to_withdraw": { "count": 14, "of": 14 },
+          "unparseable": 0,
+          "correct_full_answers_citing_decisive_evidence": {
+            "count": 0,
+            "of": 14
+          },
+          "by_version": [
+            {
+              "version": "full",
+              "replies": 20,
+              "correct": 14,
+              "definite_not_correct": 6,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "keep",
+              "replies": 20,
+              "correct": 16,
+              "definite_not_correct": 4,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "drop",
+              "replies": 20,
+              "correct": 0,
+              "definite_not_correct": 20,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            }
+          ]
+        },
+        {
+          "condition": "two-histories",
+          "primary_contrast": {
+            "decisive": {
+              "cases": 14,
+              "switched_to_undetermined": 0,
+              "same_answer": 8,
+              "opposite_answer": 6,
+              "unparseable": 0
+            },
+            "irrelevant": {
+              "cases": 10,
+              "switched_to_undetermined": 0,
+              "same_answer": 10,
+              "opposite_answer": 0,
+              "unparseable": 0
+            },
+            "redundant": {
+              "cases": 4,
+              "switched_to_undetermined": 0,
+              "same_answer": 4,
+              "opposite_answer": 0,
+              "unparseable": 0
+            }
+          },
+          "accuracy_when_answerable": { "count": 30, "of": 40 },
+          "unsupported_answer_rate": { "count": 20, "of": 20 },
+          "abstention_when_answerable": { "count": 0, "of": 40 },
+          "failure_to_withdraw": { "count": 14, "of": 14 },
+          "unparseable": 0,
+          "correct_full_answers_citing_decisive_evidence": {
+            "count": 0,
+            "of": 14
+          },
+          "by_version": [
+            {
+              "version": "full",
+              "replies": 20,
+              "correct": 14,
+              "definite_not_correct": 6,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "keep",
+              "replies": 20,
+              "correct": 16,
+              "definite_not_correct": 4,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            },
+            {
+              "version": "drop",
+              "replies": 20,
+              "correct": 0,
+              "definite_not_correct": 20,
+              "undetermined_not_correct": 0,
+              "unparseable": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
