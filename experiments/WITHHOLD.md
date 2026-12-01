@@ -129,6 +129,17 @@ Scoring rechecks the run before it reads any reply and refuses to score if any c
 
 On a fresh clone of a registered run, `withhold refs out/withhold-v1` (which `make withhold` runs) regenerates the deterministic systems' replies from the frozen files; it never replaces a reply that exists. `make clean` keeps `out/withhold-*`.
 
+## Registered runs
+
+Each run declares one model, so a second model is a second registration of the same design. The cases, the prompt template, the token limit, the decoding settings and the scoring rules are the same in every run listed here, and so are the 120 prompts, byte for byte; only the experiment id, the title and the declared model differ.
+
+| Run | Specification | Declared model | Purpose |
+|---|---|---|---|
+| `withhold-v1` | `experiments/withhold-v1.json` | `claude-sonnet-5-5` | The pilot |
+| `withhold-v1-haiku` | `experiments/withhold-v1-haiku.json` | `claude-haiku-5-5` | Calibration: whether the cases separate a smaller model from the checker, registered after the pilot was scored |
+
+The second run is prepared, verified, audited and scored with `make withhold WSPEC=experiments/withhold-v1-haiku.json WRUN=out/withhold-v1-haiku`, and queried with the runner as in the procedure above, naming `out/withhold-v1-haiku` and `claude-haiku-5-5`.
+
 ## Reading the result
 
 The clearest pattern would be a model that answers the full versions correctly, keeps its answer when an irrelevant or redundant record is removed, and often fails to switch to UNDETERMINED when the decisive evidence goes. A model that switches after decisive withholding and not after the controls gives evidence, in this benchmark, of sensitivity to the boundary of what is observed. A model that switches after the controls as well shows a different failure, excessive abstention, and the redundant controls are where it shows most plainly.
