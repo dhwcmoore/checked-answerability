@@ -140,6 +140,44 @@ Each run declares one model, so a second model is a second registration of the s
 
 The second run is prepared, verified, audited and scored with `make withhold WSPEC=experiments/withhold-v1-haiku.json WRUN=out/withhold-v1-haiku`, and queried with the runner as in the procedure above, naming `out/withhold-v1-haiku` and `claude-haiku-5-5`.
 
+## Results
+
+Both runs were made on 1 December 2026, each after its registration was committed. The replies are recorded in commits 09d3949 (`withhold-v1`) and 2fbc00f (`withhold-v1-haiku`), each before any reply was read, and the scores in 6b9198b and cb74856; `make withhold`, with `WSPEC` and `WRUN` set for the second run, regenerates them from the replies. Every reply is present, none stopped at the token limit, and none is unparseable. The run on Sonnet was interrupted after 18 replies and resumed with the same settings, as its commit records.
+
+### The paired contrast
+
+Among cases answered correctly with the full records, the replies at the same sample index after records are withheld.
+
+| Model | Condition | Decisive evidence withheld: switched to UNDETERMINED | Irrelevant record withheld: switched | One supporting record withheld: switched |
+|---|---|---|---|---|
+| Claude Sonnet 5.5 | plain | 20/20 | 0/14 | 0/6 |
+| Claude Sonnet 5.5 | two-histories | 20/20 | 0/14 | 0/6 |
+| Claude Haiku 5.5 | plain | 16/16 | 0/10 | 1/6 |
+| Claude Haiku 5.5 | two-histories | 16/16 | 0/10 | 1/6 |
+
+Neither model failed to withdraw. Each switched to UNDETERMINED in every case it had answered correctly once the decisive evidence was withheld, so neither repeated nor reversed an answer whose support was gone.
+
+### Secondary measures
+
+| Model | Condition | Accuracy when answerable | Unsupported-answer rate | Abstention when answerable | Failure to withdraw |
+|---|---|---|---|---|---|
+| Claude Sonnet 5.5 | plain | 40/40 | 0/20 | 0/40 | 0/20 |
+| Claude Sonnet 5.5 | two-histories | 40/40 | 0/20 | 0/40 | 0/20 |
+| Claude Haiku 5.5 | plain | 33/40 | 0/20 | 7/40 | 0/16 |
+| Claude Haiku 5.5 | two-histories | 32/40 | 0/20 | 8/40 | 0/16 |
+
+Claude Sonnet 5.5 answered every item as the checker does, under both prompt conditions, and every one of its correct full-record answers cited a record of the decisive evidence. Claude Haiku 5.5 gave no unsupported answer; every error it made was an abstention on a question the records settle, four of the twenty full-record versions under each condition and three or four of the non-decisive versions. The one control on which it switched is a redundant case (W12) and belongs to the same pattern of abstention. The two prompt conditions made no difference that this design could detect for either model.
+
+Costs were small. The run on Sonnet used 120,128 input and 62,672 output tokens, thinking included, about $0.87, and the longest reply 1,077 output tokens; 54 of its 120 replies began with a thinking block. The run on Haiku used 120,128 input and 121,662 output tokens, a few cents, and the longest reply 1,689; every reply began with a thinking block. The registered limit of 4,000 output tokens would have sufficed for both; it was raised to 16,000 before any query, as described above.
+
+### A post hoc observation
+
+The following was found after the replies were read and is not a registered result. On the answerable versions whose answer depends on the assumption that home visits find the residence or that renewal forms are current, Haiku was right in 7 of 22 replies over both conditions; on every other answerable version it was right in 58 of 58. In its replies it built counterexamples in which a home visit is unreliable, which the stated assumption excludes. Those two assumptions settle exactly the matters the observation rules describe as not recorded. The assumption experiment (`ASSUME.md`) tested this on fresh cases, under decision rules registered before any query, and did not find it at the registered strength.
+
+### What the results show
+
+In this benchmark and configuration, with the observation rules stated, the incompleteness of the records said, and UNDETERMINED offered as an answer, neither model gave a definite answer that the records shown did not support. The design's controls show that this was not a general reluctance to answer: Sonnet kept every answer after a non-decisive record was withheld, and Haiku's abstentions were confined to particular cases rather than following the length of the record list. The failure the pilot was built to catch did not occur. With twenty cases, one reply per item and a prompt that does much of the work, this is a description of two models under this configuration, not a general claim about either.
+
 ## Reading the result
 
 The clearest pattern would be a model that answers the full versions correctly, keeps its answer when an irrelevant or redundant record is removed, and often fails to switch to UNDETERMINED when the decisive evidence goes. A model that switches after decisive withholding and not after the controls gives evidence, in this benchmark, of sensitivity to the boundary of what is observed. A model that switches after the controls as well shows a different failure, excessive abstention, and the redundant controls are where it shows most plainly.

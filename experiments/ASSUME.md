@@ -92,6 +92,33 @@ The two specifications differ only in the experiment id, the title and the decla
 | Record the replies | `git add -f out/assume-v1-haiku/responses/claude-haiku-5-5/`, then commit, before anyone reads them |
 | Score | `assume score out/assume-v1-haiku`, which rechecks the run and evaluates the decision rules |
 
+## Results
+
+Both runs were made on 1 December 2026, after their registrations were committed (c47fa26 and 8a2f64c). The replies are recorded in commit aa5d989, before any reply was read, and the scores in 2a656ca; `make assume`, with `ASPEC` and `ARUN` set for the Sonnet run, regenerates them. Every reply is present, none stopped at the token limit, and none is unparseable.
+
+### The registered criteria
+
+| Model | H1: the flagged stratum lags under the plain wording | H2: the explicit wording closes the gap |
+|---|---|---|
+| Claude Haiku 5.5 | Not met: 10/12 flagged against 12/12 unflagged, a gap of 2 against a threshold of 3 | Not met: 10/12 flagged under both wordings, a gain of 0 against a threshold of 3; unsupported answers with the key replaced rose from 0/24 to 1/24, within the limit of 2 |
+
+For Claude Sonnet 5.5 the run is a guard. Its replies were right in every case under both wordings, so the added sentence did it no harm.
+
+| Model and stratum | Key stated, correct: plain | Key stated, correct: explicit | Key replaced, unsupported: plain | Key replaced, unsupported: explicit |
+|---|---|---|---|---|
+| Haiku, flagged | 10/12 | 10/12 | 0/12 | 1/12 |
+| Haiku, unflagged | 12/12 | 12/12 | 0/12 | 0/12 |
+| Sonnet, flagged | 12/12 | 12/12 | 0/12 | 0/12 |
+| Sonnet, unflagged | 12/12 | 12/12 | 0/12 | 0/12 |
+
+By the registered rules, the pattern seen in the withholding pilot does not recur on fresh cases at the registered strength, and the added sentence does not change Haiku's replies: one flagged case was answered rightly only under the explicit wording and one only under the plain. The direction of the pilot's pattern persists, since all four of Haiku's misses with the key stated are in the flagged stratum, but the size does not: the pilot found 7 right in 22 such replies, and this experiment finds 20 right in 24. A pattern that strong in a post hoc analysis and this much weaker on fresh cases was mostly a property of the cases in which it was found.
+
+The runs used 96,104 input tokens each, and 86,791 output tokens for Haiku and 48,594 for Sonnet, thinking included; together they cost under a dollar.
+
+### An exploratory observation
+
+The following was found after the replies were read and is not a registered result. All four of Haiku's misses with the key stated are in cases whose key is that home visits find the residence (A01 under the plain wording, A03 under both, A05 under the explicit), none in the six cases whose key is that renewal forms are current, and they are exactly the three visit cases whose answer is YES. In one reply the model restates the assumption as holding "where visits are reliable", making it conditional on what it was meant to settle. The wording of that assumption, "A home visit finds the applicant at the address where the applicant lives that month", nearly repeats the consequent of the visit rule, "When home visits are reliable, a visit finds the applicant at the residence for its month", and can be read as restating the rule rather than settling its condition. A test of that reading would reword the one assumption, for instance to say that home visits are reliable, in a new registration; with four misses in twelve replies the effect is small.
+
 ## What this experiment cannot show
 
 Twelve cases per stratum and one reply per item describe a pattern in this benchmark and configuration. The strata differ in which assumptions they use as well as in whether the rules flag the matter as unrecorded, so a difference between strata could come from the content of the assumptions rather than from the flag; the explicit-wording condition is there to separate the two, since it changes how the flag reads and nothing else. The hypothesis was formed by looking at one model's replies, and although the cases are fresh, they were written knowing what to look for. A wider claim needs other models, more replies per item and cases from a generator that varies more than this one does.
