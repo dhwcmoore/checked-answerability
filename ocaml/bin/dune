@@ -1,0 +1,3 @@
+(executables
+ (names answer verify paired)
+ (libraries answerability yojson))

@@ -1,0 +1,113 @@
+{
+  "case_id": "R05-interpretation",
+  "title": "Readings that need the person asking",
+  "summary": "Same records as the core case. One question has two readings that ask for different kinds of fact, so the system shows both and waits; the same question is then shown again after the person chooses the reading about residence. One question asks about intentions, which the model does not represent. Two have a single proposed reading and wait for confirmation, with no verdict shown until then.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "elm",
+      "label": "12 Elm St",
+      "inside": true
+    },
+    {
+      "id": "ridge",
+      "label": "4 Ridge Rd",
+      "inside": false
+    },
+    {
+      "id": "harbour",
+      "label": "9 Harbour Ln",
+      "inside": true
+    }
+  ],
+  "records": [
+    {
+      "id": "reg-jan",
+      "kind": "register",
+      "month": "January",
+      "address": "elm",
+      "description": "Register entry, 9 January."
+    },
+    {
+      "id": "ren-mar",
+      "kind": "renewal",
+      "month": "March",
+      "address": "ridge",
+      "description": "Renewal form, 21 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions",
+      "assumptions": [
+        "visits_find_residence",
+        "at_most_one_move"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "listed",
+      "user_text": "Was the applicant living at the listed address?",
+      "intended_use": "inform",
+      "proposal": {
+        "type": "newest_listed"
+      },
+      "expect": {
+        "status": "awaiting_clarification"
+      },
+      "expect_interpretation": "awaiting_clarification"
+    },
+    {
+      "id": "voluntary",
+      "user_text": "Was the applicant's move voluntary?",
+      "intended_use": "inform",
+      "expect": {
+        "status": "unsupported"
+      },
+      "expect_interpretation": "unsupported"
+    },
+    {
+      "id": "january",
+      "user_text": "Where did the applicant live in January?",
+      "intended_use": "inform",
+      "expect": {
+        "status": "awaiting_confirmation"
+      },
+      "expect_interpretation": "awaiting_confirmation"
+    },
+    {
+      "id": "renewal",
+      "user_text": "What does the renewal form say?",
+      "intended_use": "inform",
+      "expect": {
+        "status": "awaiting_confirmation"
+      },
+      "expect_interpretation": "awaiting_confirmation"
+    },
+    {
+      "id": "listed-chosen",
+      "user_text": "Was the applicant living at the listed address?",
+      "intended_use": "inform",
+      "proposal": {
+        "type": "newest_listed"
+      },
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "residence",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "underdetermined"
+      },
+      "expect_interpretation": "confirmed"
+    }
+  ]
+}

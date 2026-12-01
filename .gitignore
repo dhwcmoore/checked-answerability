@@ -1,0 +1,11 @@
+_build/
+out/
+theories/*.vo
+theories/*.vok
+theories/*.vos
+theories/*.glob
+theories/.*.aux
+theories/.lia.cache
+theories/checked.ml
+theories/checked.mli
+experiments/__pycache__/

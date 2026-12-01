@@ -1,0 +1,4 @@
+(library
+ (name answerability)
+ (libraries checked yojson)
+ (flags (:standard -w -32-27-26-33-37-69)))

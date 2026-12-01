@@ -1,0 +1,11 @@
+(executable
+ (name run_tests)
+ (libraries answerability yojson))
+
+(rule
+ (alias runtest)
+ (deps
+  (glob_files %{project_root}/cases/*.json)
+  (glob_files %{project_root}/experiments/*.json))
+ (action
+  (run %{exe:run_tests.exe} %{project_root}/cases %{project_root}/experiments/paired-v1.json)))

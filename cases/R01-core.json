@@ -1,0 +1,161 @@
+{
+  "case_id": "R01-core",
+  "title": "A renewal lists an out-of-area address",
+  "summary": "The January register entry lists an address inside the benefit area. The March renewal form lists an address outside it. The agency's rule selects the address on the newest application record. Whether the applicant actually lived outside the area in March is a separate question, and the records alone do not settle it.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "elm",
+      "label": "12 Elm St",
+      "inside": true
+    },
+    {
+      "id": "ridge",
+      "label": "4 Ridge Rd",
+      "inside": false
+    },
+    {
+      "id": "harbour",
+      "label": "9 Harbour Ln",
+      "inside": true
+    }
+  ],
+  "records": [
+    {
+      "id": "reg-jan",
+      "kind": "register",
+      "month": "January",
+      "address": "elm",
+      "description": "Benefit register entry recorded on 9 January."
+    },
+    {
+      "id": "ren-mar",
+      "kind": "renewal",
+      "month": "March",
+      "address": "ridge",
+      "description": "Renewal form received on 21 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions",
+      "assumptions": [
+        "visits_find_residence",
+        "at_most_one_move"
+      ],
+      "notes": "Renewal forms may be prefilled from the original application, so a renewal address can be stale."
+    },
+    {
+      "id": "renewals-current",
+      "label": "Alternative: renewals are current",
+      "assumptions": [
+        "renewals_current",
+        "visits_find_residence",
+        "at_most_one_move"
+      ],
+      "notes": "Every renewal form is filled in with the address where the applicant lives when it is filed."
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "record",
+      "user_text": "What address does the newest record list?",
+      "intended_use": "inform",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "newest_listed"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "ridge"
+      },
+      "expect_family": "robust",
+      "expect_interpretation": "confirmed"
+    },
+    {
+      "id": "rule",
+      "user_text": "Which address does the agency's rule select?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "rule_selects"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "ridge"
+      },
+      "expect_family": "robust"
+    },
+    {
+      "id": "residence",
+      "user_text": "Did the applicant actually live outside the area in March?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "underdetermined"
+      },
+      "expect_sets": {
+        "renewals-current": {
+          "status": "determined",
+          "value": "yes"
+        }
+      },
+      "expect_family": "has_underdetermined",
+      "expect_interpretation": "confirmed"
+    },
+    {
+      "id": "moved",
+      "user_text": "Did the applicant move?",
+      "intended_use": "inform",
+      "proposal": {
+        "type": "latest_of_kind",
+        "kind": "register"
+      },
+      "user_response": {
+        "action": "correct",
+        "form": {
+          "type": "moved"
+        }
+      },
+      "expect": {
+        "status": "underdetermined"
+      },
+      "expect_interpretation": "corrected"
+    }
+  ],
+  "updates": [
+    {
+      "id": "visit",
+      "label": "Add the March home visit",
+      "question": "residence",
+      "record": {
+        "id": "visit-mar",
+        "kind": "home_visit",
+        "month": "March",
+        "address": "elm",
+        "description": "Home visit made on 14 March."
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      },
+      "expect_all_contrary_ruled_out": true
+    }
+  ]
+}

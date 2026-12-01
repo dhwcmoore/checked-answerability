@@ -1,0 +1,116 @@
+{
+  "case_id": "R03-conflict",
+  "title": "Conflicting observations give no answer",
+  "summary": "A March register entry lists an address inside the area, and a March home visit found the applicant at an address outside it. Under the stated assumptions no history fits both, so the checker gives no answer about residence. What each record lists, and what rule R selects, still stand, because they are read from the records alone. Weakening the visit rule restores consistency.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "elm",
+      "label": "12 Elm St",
+      "inside": true
+    },
+    {
+      "id": "ridge",
+      "label": "4 Ridge Rd",
+      "inside": false
+    }
+  ],
+  "records": [
+    {
+      "id": "reg-jan",
+      "kind": "register",
+      "month": "January",
+      "address": "elm",
+      "description": "Register entry, 9 January."
+    },
+    {
+      "id": "reg-mar",
+      "kind": "register",
+      "month": "March",
+      "address": "elm",
+      "description": "Register entry, 3 March."
+    },
+    {
+      "id": "visit-mar",
+      "kind": "home_visit",
+      "month": "March",
+      "address": "ridge",
+      "description": "Home visit, 18 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions",
+      "assumptions": [
+        "visits_find_residence"
+      ]
+    },
+    {
+      "id": "visits-weak",
+      "label": "Alternative: a visit may not find the residence",
+      "assumptions": [],
+      "notes": "A visit can find the applicant somewhere other than the residence."
+    }
+  ],
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in March?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "inconsistent"
+      },
+      "expect_sets": {
+        "visits-weak": {
+          "status": "determined",
+          "value": "no"
+        }
+      },
+      "expect_family": "has_inconsistent"
+    },
+    {
+      "id": "record",
+      "user_text": "What address does the newest record list?",
+      "intended_use": "inform",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "newest_listed"
+        }
+      },
+      "expect": {
+        "status": "inconsistent",
+        "record_reading": "ridge"
+      },
+      "expect_family": "has_inconsistent"
+    },
+    {
+      "id": "rule",
+      "user_text": "Which address does the agency's rule select?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "rule_selects"
+        }
+      },
+      "expect": {
+        "status": "inconsistent",
+        "record_reading": "elm"
+      },
+      "expect_family": "has_inconsistent"
+    }
+  ]
+}

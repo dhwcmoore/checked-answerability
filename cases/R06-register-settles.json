@@ -1,0 +1,92 @@
+{
+  "case_id": "R06-register-settles",
+  "title": "The records settle residence without a contested assumption",
+  "summary": "Two register entries, in January and March, list different addresses. Under the register's observation rule the March residence is fixed by the record itself, so the answer does not depend on any assumption in the set. What remains is the observation rule and the provenance of the entries.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "elm",
+      "label": "12 Elm St",
+      "inside": true
+    },
+    {
+      "id": "ridge",
+      "label": "4 Ridge Rd",
+      "inside": false
+    },
+    {
+      "id": "harbour",
+      "label": "9 Harbour Ln",
+      "inside": true
+    }
+  ],
+  "records": [
+    {
+      "id": "reg-jan",
+      "kind": "register",
+      "month": "January",
+      "address": "elm",
+      "description": "Register entry, 9 January."
+    },
+    {
+      "id": "reg-mar",
+      "kind": "register",
+      "month": "March",
+      "address": "ridge",
+      "description": "Register entry, 2 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions",
+      "assumptions": [
+        "visits_find_residence",
+        "at_most_one_move"
+      ]
+    },
+    {
+      "id": "minimal",
+      "label": "Alternative: no assumptions",
+      "assumptions": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in March?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      },
+      "expect_family": "robust"
+    },
+    {
+      "id": "rule",
+      "user_text": "Which address does the agency's rule select?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "rule_selects"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "ridge"
+      }
+    }
+  ]
+}

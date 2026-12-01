@@ -1,0 +1,98 @@
+{
+  "case_id": "R02-february-visit",
+  "title": "A February visit settles March only with the one-move assumption",
+  "summary": "Same records as the core case. A home visit in February finds the applicant at the out-of-area address. Whether that settles March depends on the assumption that the applicant moved at most once, and the screen shows that dependence.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "elm",
+      "label": "12 Elm St",
+      "inside": true
+    },
+    {
+      "id": "ridge",
+      "label": "4 Ridge Rd",
+      "inside": false
+    },
+    {
+      "id": "harbour",
+      "label": "9 Harbour Ln",
+      "inside": true
+    }
+  ],
+  "records": [
+    {
+      "id": "reg-jan",
+      "kind": "register",
+      "month": "January",
+      "address": "elm",
+      "description": "Benefit register entry recorded on 9 January."
+    },
+    {
+      "id": "ren-mar",
+      "kind": "renewal",
+      "month": "March",
+      "address": "ridge",
+      "description": "Renewal form received on 21 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions",
+      "assumptions": [
+        "visits_find_residence",
+        "at_most_one_move"
+      ],
+      "notes": "Renewal forms may be prefilled from the original application."
+    },
+    {
+      "id": "no-move-limit",
+      "label": "Alternative: no limit on moves",
+      "assumptions": [
+        "visits_find_residence"
+      ],
+      "notes": "The applicant may have moved more than once in the window."
+    }
+  ],
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in March?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ],
+  "updates": [
+    {
+      "id": "visit-feb",
+      "label": "Add the February home visit",
+      "question": "residence",
+      "record": {
+        "id": "visit-feb",
+        "kind": "home_visit",
+        "month": "February",
+        "address": "ridge",
+        "description": "Home visit made on 12 February."
+      },
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      },
+      "expect_all_contrary_ruled_out": true
+    }
+  ]
+}

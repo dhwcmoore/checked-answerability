@@ -1,0 +1,65 @@
+# Checked answerability prototype.
+#
+#   make            proofs, extraction, build, tests and demo screens
+#   make proofs     compile the Rocq development
+#   make extract    regenerate ocaml/extracted from the Rocq development
+#   make test       run the test suite (expectations, verifier, tamper tests)
+#   make demo       write reports, certificates and HTML screens to out/
+#   make verify     verify every certificate in out/ with the independent verifier
+#   make paired     prepare (once), verify and score the paired experiment in out/paired-v1
+#   make test-runner        test the model runner against a local mock of both APIs
+#   make check-extraction   fail if ocaml/extracted is stale
+#   make clean      remove build products and generated screens; keeps experiment runs in out/paired-*
+
+COQC ?= coqc
+COQFLAGS = -R . CheckedAnswerability
+
+.PHONY: all full proofs extract build test demo verify paired test-runner check-extraction clean
+
+all: test demo verify paired test-runner
+
+full: extract all
+
+proofs:
+	cd theories && $(COQC) $(COQFLAGS) Answerability.v && $(COQC) $(COQFLAGS) Residency.v
+
+extract: proofs
+	cd theories && $(COQC) $(COQFLAGS) Extract.v
+	cp theories/checked.ml theories/checked.mli ocaml/extracted/
+
+check-extraction: extract
+	git diff --exit-code -- ocaml/extracted 2>/dev/null || \
+	  (echo "ocaml/extracted differs from fresh extraction"; exit 1)
+
+build:
+	dune build
+
+test: build
+	dune test
+
+demo: build
+	dune exec --no-print-directory ocaml/bin/answer.exe -- -o out --check cases/*.json
+
+verify: demo
+	@for f in cases/*.json; do \
+	  id=$$(basename $$f .json); \
+	  dune exec --no-print-directory ocaml/bin/verify.exe -- $$f out/$$id/certificates/*.json || exit 1; \
+	done
+
+PAIRED = dune exec --no-print-directory ocaml/bin/paired.exe --
+RUN = out/paired-v1
+
+paired: build
+	@if [ -e $(RUN)/manifest.json ]; then echo "$(RUN) is already prepared; replies are kept"; \
+	  else $(PAIRED) prepare experiments/paired-v1.json $(RUN); fi
+	$(PAIRED) verify $(RUN)
+	$(PAIRED) score $(RUN)
+
+test-runner: paired
+	python3 experiments/test_run_models.py $(RUN) _build/default/ocaml/bin/paired.exe
+
+clean:
+	dune clean
+	@# Experiment runs hold model replies that may exist nowhere else; keep them.
+	@if [ -d out ]; then find out -mindepth 1 -maxdepth 1 ! -name 'paired-*' -exec rm -rf {} +; fi
+	cd theories && rm -f *.vo *.vok *.vos *.glob .*.aux .lia.cache checked.ml checked.mli

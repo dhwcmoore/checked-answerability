@@ -1,0 +1,5 @@
+; Code extracted from the Rocq development in ../../theories.
+; Regenerate with `make extract`; do not edit by hand.
+(library
+ (name checked)
+ (flags (:standard -w -a)))

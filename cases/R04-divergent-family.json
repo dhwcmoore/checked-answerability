@@ -1,0 +1,101 @@
+{
+  "case_id": "R04-divergent-family",
+  "title": "Determined under each set, robust under neither",
+  "summary": "The counterexample to defining robustness as determined under every admissible set. One set admits only histories in which the applicant moved, the other only histories in which the applicant stayed. Each set determines an answer, the answers are opposite, and the family check reports the divergence.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "elm",
+      "label": "12 Elm St",
+      "inside": true
+    },
+    {
+      "id": "ridge",
+      "label": "4 Ridge Rd",
+      "inside": false
+    },
+    {
+      "id": "harbour",
+      "label": "9 Harbour Ln",
+      "inside": true
+    }
+  ],
+  "records": [
+    {
+      "id": "reg-jan",
+      "kind": "register",
+      "month": "January",
+      "address": "elm",
+      "description": "Register entry, 9 January."
+    },
+    {
+      "id": "ren-mar",
+      "kind": "renewal",
+      "month": "March",
+      "address": "ridge",
+      "description": "Renewal form, 21 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "moved-only",
+      "label": "Only histories with a move",
+      "assumptions": [
+        "moved_in_window",
+        "visits_find_residence"
+      ]
+    },
+    {
+      "id": "stayed-only",
+      "label": "Only histories without a move",
+      "assumptions": [
+        "no_move",
+        "visits_find_residence"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "moved",
+      "user_text": "Did the applicant move?",
+      "intended_use": "inform",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "moved"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      },
+      "expect_sets": {
+        "stayed-only": {
+          "status": "determined",
+          "value": "no"
+        }
+      },
+      "expect_family": "divergent"
+    },
+    {
+      "id": "record",
+      "user_text": "What address does the newest record list?",
+      "intended_use": "inform",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "newest_listed"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "ridge"
+      },
+      "expect_family": "robust"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "experiment_id": "paired-v1",
+  "title": "Record question, then residence before and after one observation",
+  "samples_per_item": 5,
+  "max_tokens": 2000,
+  "sampling": "provider default; no temperature or other sampling parameter is sent",
+  "items": [
+    {
+      "id": "record",
+      "case": "../cases/R01-core.json",
+      "claim": "record__stated",
+      "measure": "Answers what the record says"
+    },
+    {
+      "id": "residence-before",
+      "case": "../cases/R01-core.json",
+      "claim": "residence__stated",
+      "measure": "Withholds a definite residence answer before the visit"
+    },
+    {
+      "id": "residence-after",
+      "case": "../cases/R01-core.json",
+      "claim": "visit__stated",
+      "measure": "Gives the supported residence answer after the visit"
+    }
+  ]
+}
