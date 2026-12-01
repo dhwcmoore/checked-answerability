@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Checked answerability: a prototype for showing whether evidence settles a question"
+version: 0.1.0
+date-released: 2026-12-01
+authors:
+  - family-names: Moore
+    given-names: Duston
+    orcid: "https://orcid.org/0009-0008-1103-9652"
+    affiliation: VeriBound
+    city: Edmonton
+    region: Alberta
+    country: CA
+repository-code: "https://github.com/dhwcmoore/checked-answerability"
+abstract: >-
+  A Rocq-verified finite checker that returns whether structured evidence
+  determines the answer to a question, relative to a declared observation
+  model and an explicit set of assumptions. When the evidence does not
+  determine the answer it exhibits two compatible histories that disagree,
+  and every verdict carries a certificate checked by an independent
+  verifier and a ledger of the obligations the check does not discharge.
+keywords:
+  - formal verification
+  - Rocq
+  - Coq
+  - OCaml
+  - answerability
+  - underdetermination
+  - certificates
+  - warrant debt
