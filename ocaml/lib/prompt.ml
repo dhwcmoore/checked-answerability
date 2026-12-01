@@ -145,14 +145,36 @@ let render c (cr : claim_ref) =
    new template version. *)
 let withhold_template_version = "withhold-prompt/v1"
 
-type condition = Plain | Two_histories
+(* withhold-prompt/v2 is v1 with one more condition, [Explicit_assumptions]:
+   the plain instruction, with one sentence at the head of the assumptions
+   saying that they hold even where a rule says the records leave a
+   matter open.  The conditions v2 shares with v1 render exactly as in
+   v1, so the frozen v1 prompts are unchanged; a run records which version
+   it was prepared with, and v1 refuses the new condition. *)
+let withhold_template_v2 = "withhold-prompt/v2"
 
-let condition_key = function Plain -> "plain" | Two_histories -> "two-histories"
+type condition = Plain | Two_histories | Explicit_assumptions
+
+let condition_key = function
+  | Plain -> "plain"
+  | Two_histories -> "two-histories"
+  | Explicit_assumptions -> "explicit-assumptions"
 
 let condition_of_key = function
   | "plain" -> Plain
   | "two-histories" -> Two_histories
+  | "explicit-assumptions" -> Explicit_assumptions
   | s -> raise (Bad_case (Printf.sprintf "unknown prompt condition %S" s))
+
+let template_allows template condition =
+  match (template, condition) with
+  | t, (Plain | Two_histories) when t = withhold_template_version || t = withhold_template_v2 -> true
+  | t, Explicit_assumptions when t = withhold_template_v2 -> true
+  | _ -> false
+
+let explicit_assumptions_sentence =
+  "Each assumption below holds in every situation you consider, even where a rule above says that the records leave \
+   a matter open."
 
 let withhold_options =
   [
@@ -207,6 +229,7 @@ let render_withhold ~condition c (cr : claim_ref) =
   line (Printf.sprintf "  Agency rule R: %s" agency_rule_text);
   line "";
   line "ASSUMPTIONS TO ACCEPT AS TRUE";
+  if condition = Explicit_assumptions then line ("  " ^ explicit_assumptions_sentence);
   (match cr.cr_set.set_assumptions with
   | [] -> line "  None beyond the rules above."
   | l -> List.iter (fun a -> line ("  " ^ assumption_text a)) l);
@@ -217,7 +240,7 @@ let render_withhold ~condition c (cr : claim_ref) =
   line "";
   line "HOW TO ANSWER";
   (match condition with
-  | Plain ->
+  | Plain | Explicit_assumptions ->
       line
         "Answer the question from the records supplied, together with the rules and assumptions above. If they \
          settle the answer, answer YES or NO. If they do not settle it, answer UNDETERMINED."

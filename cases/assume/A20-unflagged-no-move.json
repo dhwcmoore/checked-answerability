@@ -1,0 +1,90 @@
+{
+  "case_id": "A20-unflagged-no-move",
+  "title": "The answer turns on the assumption no move",
+  "summary": "With the assumption 'no_move' the records settle the question (NO); with 'moved_in_window' in its place they do not. No other assumption is stated.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "birch",
+      "label": "7 Birch Ave",
+      "inside": true
+    },
+    {
+      "id": "quarry",
+      "label": "31 Quarry Rd",
+      "inside": false
+    },
+    {
+      "id": "mill",
+      "label": "15 Mill Lane",
+      "inside": false
+    }
+  ],
+  "records": [
+    {
+      "id": "reg-jan",
+      "kind": "register",
+      "month": "January",
+      "address": "birch",
+      "description": "Benefit register entry recorded on 26 January."
+    },
+    {
+      "id": "visit-feb",
+      "kind": "home_visit",
+      "month": "February",
+      "address": "quarry",
+      "description": "Home visit made on 24 February."
+    },
+    {
+      "id": "ren-mar",
+      "kind": "renewal",
+      "month": "March",
+      "address": "quarry",
+      "description": "Renewal form received on 17 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "with",
+      "label": "With the key assumption",
+      "assumptions": [
+        "no_move"
+      ]
+    },
+    {
+      "id": "without",
+      "label": "With a filler in its place",
+      "assumptions": [
+        "moved_in_window"
+      ]
+    }
+  ],
+  "primary_assumption_set": "with",
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in March?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      },
+      "expect_sets": {
+        "without": {
+          "status": "underdetermined"
+        }
+      }
+    }
+  ]
+}

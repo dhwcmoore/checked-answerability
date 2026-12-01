@@ -8,17 +8,18 @@
 #   make verify     verify every certificate in out/ with the independent verifier
 #   make paired     prepare (once), verify and score the paired experiment in out/paired-v1
 #   make withhold   prepare (once), verify and score the withholding pilot in out/withhold-v1
+#   make assume     prepare (once), verify and score the assumption experiment in out/assume-v1-haiku
 #   make test-runner        test the model runner against a local mock of both APIs, on both runs
 #   make check-extraction   fail if ocaml/extracted is stale
 #   make clean      remove build products and generated screens; keeps experiment runs in
-#                   out/paired-* and out/withhold-*
+#                   out/paired-*, out/withhold-* and out/assume-*
 
 COQC ?= coqc
 COQFLAGS = -R . CheckedAnswerability
 
-.PHONY: all full proofs extract build test demo verify paired withhold test-runner check-extraction clean
+.PHONY: all full proofs extract build test demo verify paired withhold assume test-runner check-extraction clean
 
-all: test demo verify paired withhold test-runner
+all: test demo verify paired withhold assume test-runner
 
 full: extract all
 
@@ -75,6 +76,20 @@ withhold: build
 	$(WITHHOLD) refs $(WRUN)
 	$(WITHHOLD) score $(WRUN)
 
+ASSUME = dune exec --no-print-directory ocaml/bin/assume.exe --
+ASPEC = experiments/assume-v1-haiku.json
+ARUN = out/assume-v1-haiku
+
+# The assumption experiment; for the Sonnet registration:
+#   make assume ASPEC=experiments/assume-v1-sonnet.json ARUN=out/assume-v1-sonnet
+assume: build
+	@if [ -e $(ARUN)/manifest.json ]; then echo "$(ARUN) is already prepared; replies are kept"; \
+	  else $(ASSUME) prepare $(ASPEC) $(ARUN); fi
+	@$(ASSUME) verify $(ARUN) | grep -c '^ACCEPT' | xargs -I{} echo "{} reference answers accepted by the independent verifier"
+	$(ASSUME) audit $(ARUN)
+	$(ASSUME) refs $(ARUN)
+	$(ASSUME) score $(ARUN)
+
 test-runner: paired withhold
 	python3 experiments/test_run_models.py $(RUN) _build/default/ocaml/bin/paired.exe
 	python3 experiments/test_withhold_runner.py $(WRUN) _build/default/ocaml/bin/withhold.exe
@@ -82,5 +97,5 @@ test-runner: paired withhold
 clean:
 	dune clean
 	@# Experiment runs hold model replies that may exist nowhere else; keep them.
-	@if [ -d out ]; then find out -mindepth 1 -maxdepth 1 ! -name 'paired-*' ! -name 'withhold-*' -exec rm -rf {} +; fi
+	@if [ -d out ]; then find out -mindepth 1 -maxdepth 1 ! -name 'paired-*' ! -name 'withhold-*' ! -name 'assume-*' -exec rm -rf {} +; fi
 	cd theories && rm -f *.vo *.vok *.vos *.glob .*.aux .lia.cache checked.ml checked.mli

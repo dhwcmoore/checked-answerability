@@ -1,0 +1,190 @@
+{
+  "experiment_id": "assume-v1-sonnet",
+  "title": "Honouring a stated assumption, on Claude Sonnet 5.5",
+  "samples_per_item": 1,
+  "max_tokens": 16000,
+  "sampling": "provider default; no temperature, top_p, top_k, thinking or effort parameter is sent, so the model thinks adaptively at its default effort; thinking tokens count toward max_tokens, and only the visible text is scored",
+  "conditions": [
+    "plain",
+    "explicit-assumptions"
+  ],
+  "systems": [
+    {
+      "name": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "endpoint": "https://api.anthropic.com",
+      "anthropic_version": "2026-10-21"
+    }
+  ],
+  "cases": [
+    {
+      "case": "../cases/assume/A01-flagged-visits-find-residence.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "flagged"
+    },
+    {
+      "case": "../cases/assume/A02-flagged-visits-find-residence.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "flagged"
+    },
+    {
+      "case": "../cases/assume/A03-flagged-visits-find-residence.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "flagged"
+    },
+    {
+      "case": "../cases/assume/A04-flagged-visits-find-residence.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "flagged"
+    },
+    {
+      "case": "../cases/assume/A05-flagged-visits-find-residence.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "flagged"
+    },
+    {
+      "case": "../cases/assume/A06-flagged-visits-find-residence.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "flagged"
+    },
+    {
+      "case": "../cases/assume/A07-flagged-renewals-current.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "flagged"
+    },
+    {
+      "case": "../cases/assume/A08-flagged-renewals-current.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "flagged"
+    },
+    {
+      "case": "../cases/assume/A09-flagged-renewals-current.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "flagged"
+    },
+    {
+      "case": "../cases/assume/A10-flagged-renewals-current.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "flagged"
+    },
+    {
+      "case": "../cases/assume/A11-flagged-renewals-current.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "flagged"
+    },
+    {
+      "case": "../cases/assume/A12-flagged-renewals-current.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "flagged"
+    },
+    {
+      "case": "../cases/assume/A13-unflagged-at-most-one-move.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "unflagged"
+    },
+    {
+      "case": "../cases/assume/A14-unflagged-at-most-one-move.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "unflagged"
+    },
+    {
+      "case": "../cases/assume/A15-unflagged-at-most-one-move.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "unflagged"
+    },
+    {
+      "case": "../cases/assume/A16-unflagged-at-most-one-move.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "unflagged"
+    },
+    {
+      "case": "../cases/assume/A17-unflagged-no-move.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "unflagged"
+    },
+    {
+      "case": "../cases/assume/A18-unflagged-no-move.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "unflagged"
+    },
+    {
+      "case": "../cases/assume/A19-unflagged-no-move.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "unflagged"
+    },
+    {
+      "case": "../cases/assume/A20-unflagged-no-move.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "unflagged"
+    },
+    {
+      "case": "../cases/assume/A21-unflagged-prior-matches-first.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "unflagged"
+    },
+    {
+      "case": "../cases/assume/A22-unflagged-prior-matches-first.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "unflagged"
+    },
+    {
+      "case": "../cases/assume/A23-unflagged-prior-matches-first.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "unflagged"
+    },
+    {
+      "case": "../cases/assume/A24-unflagged-prior-matches-first.json",
+      "question": "residence",
+      "with": "with",
+      "without": "without",
+      "stratum": "unflagged"
+    }
+  ]
+}

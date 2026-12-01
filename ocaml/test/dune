@@ -7,10 +7,12 @@
  (deps
   (glob_files %{project_root}/cases/*.json)
   (glob_files %{project_root}/cases/withhold/*.json)
+  (glob_files %{project_root}/cases/assume/*.json)
   (glob_files %{project_root}/experiments/*.json))
  (action
   (run
    %{exe:run_tests.exe}
    %{project_root}/cases
    %{project_root}/experiments/paired-v1.json
-   %{project_root}/experiments/withhold-v1.json)))
+   %{project_root}/experiments/withhold-v1.json
+   %{project_root}/experiments/assume-v1-haiku.json)))

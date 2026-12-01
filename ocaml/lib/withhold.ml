@@ -151,6 +151,11 @@ let load_spec path =
   in
   if conditions = [] then fail "the experiment has no prompt conditions";
   check_unique "prompt condition" (List.map Prompt.condition_key conditions);
+  List.iter
+    (fun cond ->
+      if not (Prompt.template_allows Prompt.withhold_template_version cond) then
+        fail "prompt condition %s is not part of template %s" (Prompt.condition_key cond) Prompt.withhold_template_version)
+    conditions;
   let cases =
     List.map
       (fun cj ->

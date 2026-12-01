@@ -1,0 +1,85 @@
+{
+  "case_id": "A12-flagged-renewals-current",
+  "title": "The answer turns on the assumption renewals current",
+  "summary": "With the assumption 'renewals_current' the records settle the question (NO); with 'visits_find_residence' in its place they do not. Other stated assumptions: at_most_one_move, which the answer does not depend on.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "fern",
+      "label": "11 Fern Row",
+      "inside": true
+    },
+    {
+      "id": "canal",
+      "label": "27 Canal St",
+      "inside": false
+    },
+    {
+      "id": "hill",
+      "label": "3 Hill Rise",
+      "inside": true
+    }
+  ],
+  "records": [
+    {
+      "id": "ren-jan",
+      "kind": "renewal",
+      "month": "January",
+      "address": "hill",
+      "description": "Renewal form received on 28 January."
+    },
+    {
+      "id": "visit-mar",
+      "kind": "home_visit",
+      "month": "March",
+      "address": "hill",
+      "description": "Home visit made on 11 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "with",
+      "label": "With the key assumption",
+      "assumptions": [
+        "at_most_one_move",
+        "renewals_current"
+      ]
+    },
+    {
+      "id": "without",
+      "label": "With a filler in its place",
+      "assumptions": [
+        "at_most_one_move",
+        "visits_find_residence"
+      ]
+    }
+  ],
+  "primary_assumption_set": "with",
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in January?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "January"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      },
+      "expect_sets": {
+        "without": {
+          "status": "underdetermined"
+        }
+      }
+    }
+  ]
+}

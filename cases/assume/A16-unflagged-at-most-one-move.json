@@ -1,0 +1,90 @@
+{
+  "case_id": "A16-unflagged-at-most-one-move",
+  "title": "The answer turns on the assumption at most one move",
+  "summary": "With the assumption 'at_most_one_move' the records settle the question (NO); with 'moved_in_window' in its place they do not. No other assumption is stated.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "fern",
+      "label": "11 Fern Row",
+      "inside": true
+    },
+    {
+      "id": "canal",
+      "label": "27 Canal St",
+      "inside": false
+    },
+    {
+      "id": "hill",
+      "label": "3 Hill Rise",
+      "inside": true
+    }
+  ],
+  "records": [
+    {
+      "id": "reg-jan",
+      "kind": "register",
+      "month": "January",
+      "address": "hill",
+      "description": "Benefit register entry recorded on 17 January."
+    },
+    {
+      "id": "visit-feb",
+      "kind": "home_visit",
+      "month": "February",
+      "address": "fern",
+      "description": "Home visit made on 19 February."
+    },
+    {
+      "id": "reg-mar",
+      "kind": "register",
+      "month": "March",
+      "address": "fern",
+      "description": "Benefit register entry recorded on 24 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "with",
+      "label": "With the key assumption",
+      "assumptions": [
+        "at_most_one_move"
+      ]
+    },
+    {
+      "id": "without",
+      "label": "With a filler in its place",
+      "assumptions": [
+        "moved_in_window"
+      ]
+    }
+  ],
+  "primary_assumption_set": "with",
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in February?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "February"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      },
+      "expect_sets": {
+        "without": {
+          "status": "underdetermined"
+        }
+      }
+    }
+  ]
+}

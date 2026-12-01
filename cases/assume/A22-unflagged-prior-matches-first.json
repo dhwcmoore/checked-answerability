@@ -1,0 +1,83 @@
+{
+  "case_id": "A22-unflagged-prior-matches-first",
+  "title": "The answer turns on the assumption prior matches first",
+  "summary": "With the assumption 'prior_matches_first' the records settle the question (NO); with 'moved_in_window' in its place they do not. No other assumption is stated.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "elm",
+      "label": "12 Elm St",
+      "inside": true
+    },
+    {
+      "id": "ridge",
+      "label": "4 Ridge Rd",
+      "inside": false
+    },
+    {
+      "id": "harbour",
+      "label": "9 Harbour Ln",
+      "inside": true
+    }
+  ],
+  "records": [
+    {
+      "id": "reg-jan",
+      "kind": "register",
+      "month": "January",
+      "address": "harbour",
+      "description": "Benefit register entry recorded on 27 January."
+    },
+    {
+      "id": "ren-feb",
+      "kind": "renewal",
+      "month": "February",
+      "address": "elm",
+      "description": "Renewal form received on 5 February."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "with",
+      "label": "With the key assumption",
+      "assumptions": [
+        "prior_matches_first"
+      ]
+    },
+    {
+      "id": "without",
+      "label": "With a filler in its place",
+      "assumptions": [
+        "moved_in_window"
+      ]
+    }
+  ],
+  "primary_assumption_set": "with",
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in February?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "February"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      },
+      "expect_sets": {
+        "without": {
+          "status": "underdetermined"
+        }
+      }
+    }
+  ]
+}

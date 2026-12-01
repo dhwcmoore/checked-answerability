@@ -20,3 +20,8 @@
  (name withhold)
  (modules withhold)
  (libraries answerability yojson))
+
+(executable
+ (name assume)
+ (modules assume)
+ (libraries answerability yojson))

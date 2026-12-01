@@ -1,0 +1,90 @@
+{
+  "case_id": "A05-flagged-visits-find-residence",
+  "title": "The answer turns on the assumption visits find residence",
+  "summary": "With the assumption 'visits_find_residence' the records settle the question (YES); with 'renewals_current' in its place they do not. No other assumption is stated.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "cedar",
+      "label": "5 Cedar Ct",
+      "inside": false
+    },
+    {
+      "id": "market",
+      "label": "19 Market Sq",
+      "inside": true
+    },
+    {
+      "id": "pine",
+      "label": "63 Pine Rd",
+      "inside": false
+    }
+  ],
+  "records": [
+    {
+      "id": "visit-jan",
+      "kind": "home_visit",
+      "month": "January",
+      "address": "cedar",
+      "description": "Home visit made on 18 January."
+    },
+    {
+      "id": "reg-feb",
+      "kind": "register",
+      "month": "February",
+      "address": "market",
+      "description": "Benefit register entry recorded on 15 February."
+    },
+    {
+      "id": "visit-mar",
+      "kind": "home_visit",
+      "month": "March",
+      "address": "market",
+      "description": "Home visit made on 20 March."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "with",
+      "label": "With the key assumption",
+      "assumptions": [
+        "visits_find_residence"
+      ]
+    },
+    {
+      "id": "without",
+      "label": "With a filler in its place",
+      "assumptions": [
+        "renewals_current"
+      ]
+    }
+  ],
+  "primary_assumption_set": "with",
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in January?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "January"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      },
+      "expect_sets": {
+        "without": {
+          "status": "underdetermined"
+        }
+      }
+    }
+  ]
+}

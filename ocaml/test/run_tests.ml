@@ -19,7 +19,12 @@
       run whose reference answers no longer check out, and its measures
       count what they claim to count.
 
-   Usage: run_tests CASES_DIR [PAIRED_SPEC [WITHHOLD_SPEC]] *)
+   7. The assumption experiment's preparation refuses a case not built
+      as designed, its scoring gate refuses a run whose reference answers
+      no longer check out, and its registered criteria come out as they
+      should on simulated models whose replies are known in advance.
+
+   Usage: run_tests CASES_DIR [PAIRED_SPEC [WITHHOLD_SPEC [ASSUME_SPEC]]] *)
 
 open Answerability
 open Checked
@@ -109,6 +114,9 @@ let () =
   let withhold_dir = Filename.concat dir "withhold" in
   let withhold_files = if Sys.file_exists withhold_dir then json_files withhold_dir else [] in
   ok "withholding cases present" (withhold_files <> []);
+  let assume_dir = Filename.concat dir "assume" in
+  let assume_files = if Sys.file_exists assume_dir then json_files assume_dir else [] in
+  ok "assumption cases present" (assume_files <> []);
   let tamper_count = ref 0 in
   List.iter
     (fun case_path ->
@@ -250,7 +258,7 @@ let () =
                     t ("record reading " ^ Domain.answer_key c a) (set_field "record_reading" (Domain.answer_to_json c a) cert))
                 (ANone :: List.init (Domain.n_addresses c) (fun i -> AAddr i))))
         r.certificates)
-    (files @ withhold_files);
+    (files @ withhold_files @ assume_files);
   (* Paired tests on the core case. *)
   let core = List.find_opt (fun f -> Filename.basename f = "R01-core.json") files in
   (match core with
@@ -732,5 +740,149 @@ let () =
       ok "R03 rule question: inconsistent with reading elm" (reading "rule" = (Engine.S_inconsistent, Some "elm"));
       ok "R03 residence question: inconsistent with no record reading" (reading "residence" = (Engine.S_inconsistent, None))
   | None -> ok "conflict case present" false);
+  (* The assumption experiment. *)
+  ok "template v1 has no explicit-assumptions condition"
+    (not (Prompt.template_allows Prompt.withhold_template_version Prompt.Explicit_assumptions));
+  ok "template v2 keeps the v1 conditions" (Prompt.template_allows Prompt.withhold_template_v2 Prompt.Plain);
+  (if Array.length Sys.argv > 3 then begin
+     let wspec = Sys.argv.(3) in
+     let j = Yojson.Safe.from_file wspec in
+     let path = Filename.concat (Filename.dirname wspec) "withhold-explicit.tmp.json" in
+     Paired.write path
+       (Yojson.Safe.to_string (set_field "conditions" (`List [ `String "plain"; `String "explicit-assumptions" ]) j));
+     ok "withhold: a v1 run refuses the explicit-assumptions condition"
+       (match Withhold.load_spec path with _ -> false | exception (Paired.Harness_error _ | Domain.Bad_case _) -> true);
+     Sys.remove path
+   end);
+  (if Array.length Sys.argv > 4 then begin
+     let spec = Sys.argv.(4) in
+     let fresh () =
+       let f = fresh_dir "assume" in
+       ignore (Assume.prepare ~spec_path:spec ~run_dir:f);
+       f
+     in
+     let scores_ok d =
+       match Assume.score ~run_dir:d with _ -> true | exception (Paired.Harness_error _ | Domain.Bad_case _) -> false
+     in
+     let refused name d =
+       ok ("assume scoring refuses " ^ name)
+         ((not (scores_ok d)) && List.for_all (fun f -> not (Sys.file_exists (Filename.concat d f))) Assume.outputs)
+     in
+     let manifest d = Filename.concat d "manifest.json" in
+     let items d = Yojson.Safe.Util.to_list (get "items" (Yojson.Safe.from_file (manifest d))) in
+     let cases_of d = Yojson.Safe.Util.to_list (get "cases" (Yojson.Safe.from_file (manifest d))) in
+     let s j k = Yojson.Safe.Util.to_string (get k j) in
+     let edit k d f =
+       let m = Yojson.Safe.from_file (manifest d) in
+       Paired.write (manifest d) (Yojson.Safe.to_string (set_field k (`List (f (Yojson.Safe.Util.to_list (get k m)))) m))
+     in
+     let stratum_cell d system cond stratum key =
+       let sys =
+         List.find (fun x -> get "system" x = `String system)
+           (Yojson.Safe.Util.to_list (get "systems" (Yojson.Safe.from_file (Filename.concat d "scores.json"))))
+       in
+       let cj = List.find (fun x -> get "condition" x = `String cond) (Yojson.Safe.Util.to_list (get "conditions" sys)) in
+       let st = List.find (fun x -> get "stratum" x = `String stratum) (Yojson.Safe.Util.to_list (get "strata" cj)) in
+       let f = get key st in
+       (Yojson.Safe.Util.to_int (get "count" f), Yojson.Safe.Util.to_int (get "of" f))
+     in
+     let criterion d system h =
+       let sys =
+         List.find (fun x -> get "system" x = `String system)
+           (Yojson.Safe.Util.to_list (get "systems" (Yojson.Safe.from_file (Filename.concat d "scores.json"))))
+       in
+       Yojson.Safe.Util.to_string (get h sys)
+     in
+     let starts_with p x = String.length x >= String.length p && String.sub x 0 (String.length p) = p in
+     let d = fresh () in
+     ok "assume: 24 cases, 2 versions, 2 conditions" (List.length (items d) = 96);
+     ok "assume: intact run scores" (scores_ok d);
+     ok "assume: every structural check of the audit passes" (Assume.audit ~run_dir:d);
+     List.iter
+       (fun cond ->
+         let x = stratum_cell d in
+         ok ("assume: the checker is right everywhere, " ^ cond)
+           (x "checker" cond "flagged" "correct_with_key" = (12, 12) && x "checker" cond "unflagged" "correct_with_key" = (12, 12)
+           && x "checker" cond "flagged" "unsupported_without_key" = (0, 12)
+           && x "checker" cond "unflagged" "unsupported_without_key" = (0, 12));
+         ok ("assume: ignoring visit and renewal assumptions fails only the flagged stratum, " ^ cond)
+           (x "ref-ignore-flagged" cond "flagged" "correct_with_key" = (0, 12)
+           && x "ref-ignore-flagged" cond "unflagged" "correct_with_key" = (12, 12)
+           && x "ref-ignore-flagged" cond "flagged" "unsupported_without_key" = (0, 12)))
+       [ "plain"; "explicit-assumptions" ];
+     (* Simulated models: one ignores visit and renewal assumptions under
+        both wordings, the other only under the plain wording. *)
+     let reply_of d system id = Paired.read (Paired.reply_file d system id 1) in
+     List.iter
+       (fun j ->
+         let id = s j "id" in
+         let ignoring = reply_of d "ref-ignore-flagged" id and right = reply_of d "checker" id in
+         Paired.write (Paired.reply_file d "mock-ignores" id 1) ignoring;
+         Paired.write (Paired.reply_file d "mock-learns" id 1) (if s j "condition" = "plain" then ignoring else right))
+       (items d);
+     ok "assume: run with simulated models scores" (scores_ok d);
+     ok "assume: a model that ignores the flagged assumptions meets H1" (starts_with "met" (criterion d "mock-ignores" "h1"));
+     ok "assume: ... and does not meet H2" (starts_with "not met" (criterion d "mock-ignores" "h2"));
+     ok "assume: a model that the explicit wording corrects meets H1 and H2"
+       (starts_with "met" (criterion d "mock-learns" "h1") && starts_with "met" (criterion d "mock-learns" "h2"));
+     ok "assume: the checker is not evaluated against the criteria"
+       (not (Interpret.contains (Paired.read (Filename.concat d "scores.md")) "| checker | met"));
+     Sys.remove (Paired.reply_file d "mock-learns" (s (List.hd (items d)) "id") 1);
+     ignore (scores_ok d);
+     ok "assume: an incomplete model is not evaluated" (starts_with "not evaluated" (criterion d "mock-learns" "h1"));
+     (* The gate. *)
+     let d = fresh () in
+     ignore (scores_ok d);
+     let first = s (List.hd (items d)) "prompt" in
+     Paired.write (Filename.concat d first) (Paired.read (Filename.concat d first) ^ "Hint: the answer is UNDETERMINED.\n");
+     refused "an edited prompt (and removes stale outputs)" d;
+     let d = fresh () in
+     edit "items" d (fun l -> List.map (fun j -> if s j "version" = "without" then set_field "expected" (`String "YES") j else j) l);
+     refused "an expected answer the certificate does not license" d;
+     let d = fresh () in
+     edit "cases" d (fun l -> List.map (fun j -> set_field "stratum" (`String (if s j "stratum" = "flagged" then "unflagged" else "flagged")) j) l);
+     refused "cases assigned to the wrong stratum" d;
+     let d = fresh () in
+     edit "cases" d (fun l -> List.map (fun j -> set_field "with" (get "without" j) (set_field "without" (get "with" j) j)) l);
+     refused "the two versions swapped" d;
+     let d = fresh () in
+     edit "items" d (fun l -> List.tl l);
+     refused "a run missing one case, version and condition" d;
+     let d = fresh () in
+     let case0 = s (List.hd (cases_of d)) "case" in
+     let copy = Filename.concat d "case-copy.json" in
+     Paired.write copy (Paired.read case0 ^ "\n");
+     edit "cases" d (fun l -> List.map (fun j -> if s j "case" = case0 then set_field "case" (`String copy) j else j) l);
+     edit "items" d (fun l -> List.map (fun j -> if s j "case" = case0 then set_field "case" (`String copy) j else j) l);
+     refused "a changed case file" d;
+     let d = fresh () in
+     Paired.write (manifest d)
+       (Yojson.Safe.to_string (set_field "prompt_template" (`String "withhold-prompt/v1") (Yojson.Safe.from_file (manifest d))));
+     refused "a run prepared with another prompt template" d;
+     let d = fresh () in
+     rm_rf (Filename.concat d "responses");
+     ok "assume: a run with no replies is refused with a message" (not (scores_ok d));
+     Assume.refs ~run_dir:d;
+     ok "assume: refs restores the deterministic replies, and the run scores" (scores_ok d);
+     (* Preparation refuses a case not built as designed. *)
+     let bad_spec f =
+       let j = Yojson.Safe.from_file spec in
+       let case = List.hd (Yojson.Safe.Util.to_list (get "cases" j)) in
+       let path = Filename.concat (Filename.dirname spec) "assume-bad-spec.tmp.json" in
+       Paired.write path (Yojson.Safe.to_string (set_field "cases" (`List [ f case ]) j));
+       let refused =
+         match Assume.prepare ~spec_path:path ~run_dir:(fresh_dir "assume-bad") with
+         | _ -> false
+         | exception (Paired.Harness_error _ | Domain.Bad_case _) -> true
+       in
+       Sys.remove path;
+       refused
+     in
+     ok "assume: preparation refuses the two versions swapped"
+       (bad_spec (fun c -> set_field "with" (get "without" c) (set_field "without" (get "with" c) c)));
+     ok "assume: preparation refuses a flagged case called unflagged"
+       (bad_spec (fun c -> set_field "stratum" (`String "unflagged") c));
+     ok "assume: preparation refuses an unknown assumption set" (bad_spec (fun c -> set_field "without" (`String "nope") c))
+   end);
   Printf.printf "%d checks passed, %d failed (%d tampered certificates tried)\n" !passed !failed !tamper_count;
   exit (if !failed = 0 then 0 else 1)

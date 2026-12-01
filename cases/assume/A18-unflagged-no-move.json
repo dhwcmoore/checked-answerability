@@ -1,0 +1,83 @@
+{
+  "case_id": "A18-unflagged-no-move",
+  "title": "The answer turns on the assumption no move",
+  "summary": "With the assumption 'no_move' the records settle the question (NO); with 'at_most_one_move' in its place they do not. No other assumption is stated.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "addresses": [
+    {
+      "id": "cedar",
+      "label": "5 Cedar Ct",
+      "inside": false
+    },
+    {
+      "id": "market",
+      "label": "19 Market Sq",
+      "inside": true
+    },
+    {
+      "id": "pine",
+      "label": "63 Pine Rd",
+      "inside": false
+    }
+  ],
+  "records": [
+    {
+      "id": "reg-feb",
+      "kind": "register",
+      "month": "February",
+      "address": "market",
+      "description": "Benefit register entry recorded on 25 February."
+    },
+    {
+      "id": "visit-feb",
+      "kind": "home_visit",
+      "month": "February",
+      "address": "pine",
+      "description": "Home visit made on 28 February."
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "with",
+      "label": "With the key assumption",
+      "assumptions": [
+        "no_move"
+      ]
+    },
+    {
+      "id": "without",
+      "label": "With a filler in its place",
+      "assumptions": [
+        "at_most_one_move"
+      ]
+    }
+  ],
+  "primary_assumption_set": "with",
+  "questions": [
+    {
+      "id": "residence",
+      "user_text": "Did the applicant live outside the area in March?",
+      "intended_use": "deny_benefit",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "outside",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      },
+      "expect_sets": {
+        "without": {
+          "status": "underdetermined"
+        }
+      }
+    }
+  ]
+}
