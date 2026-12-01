@@ -1,0 +1,13 @@
+The records do not settle where the applicant lived in January.
+
+- Record 1 is a register entry, which lists the residence in its own month. So the applicant lived at 15 Mill Lane in February.
+- Record 2 is a renewal form listing 15 Mill Lane. Whether it was filled in fresh or prefilled, it adds nothing about January. If fresh, it just confirms February. If prefilled, it only says the original application listed Mill Lane.
+- Rule R only describes how the agency selects an address. It is not a rule about where the applicant actually lived, so it does not help.
+- The assumption allows at most one change of residence in the window. That leaves several possibilities for January:
+  - 7 Birch Ave in January, then a move to Mill Lane for February and March (inside the area).
+  - 31 Quarry Rd in January, then a move to Mill Lane (outside).
+  - 15 Mill Lane in all three months (outside).
+
+All three fit the records, and they give different answers (the first inside, the other two outside). So the answer cannot be determined.
+
+FINAL ANSWER: UNDETERMINED

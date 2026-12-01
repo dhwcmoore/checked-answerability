@@ -1,0 +1,10 @@
+The March renewal form (record 3) lists 27 Canal St. The records settle that this was the applicant's March residence, because of what the January renewal form (record 2) forces.
+
+- **Record 2 (January renewal, lists 3 Hill Rise):** If it was filled in fresh, the January residence was 3 Hill Rise. If it was prefilled, it shows the original application address, which by assumption is the January residence, so again the original application and January residence were 3 Hill Rise. Either way, January was 3 Hill Rise and the original application lists 3 Hill Rise.
+- **Record 3 (March renewal, lists 27 Canal St):** If it were prefilled, it would show the original application address, 3 Hill Rise. It shows 27 Canal St, so it cannot have been prefilled. It was therefore filled in fresh, and it lists the March residence: 27 Canal St.
+
+27 Canal St is outside the benefit area, so the applicant lived outside the area in March. Record 1 (the home visit) is not needed, since its reliability is unknown and it does not bear on the March residence.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: YES

@@ -1,0 +1,11 @@
+The records and assumptions do not settle where the applicant lived in January.
+
+- Record 2 and the assumption that a home visit finds the applicant at their actual address show the applicant lived at 3 Hill Rise in March.
+- Record 1 is a January renewal form listing 3 Hill Rise. It shows January residence only if the form was filled in fresh. If it was prefilled, it only repeats the original application address, and we are not told whether the form was fresh or prefilled.
+- Scenario A: the form was fresh, so the applicant lived at 3 Hill Rise in January, inside the area.
+- Scenario B: the form was prefilled and the original application listed 3 Hill Rise. The applicant could have lived at 27 Canal St in January and moved to 3 Hill Rise by March. That is a single change, which the assumptions allow.
+- Rule R only selects an address from the most recent register entry or renewal form and ignores home visits, so it does not rule out either scenario.
+
+Both scenarios are consistent with everything given, so the answer is open.
+
+FINAL ANSWER: UNDETERMINED

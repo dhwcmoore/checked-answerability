@@ -1,0 +1,13 @@
+**Reasoning**
+
+Record 3 (the March renewal form) lists 27 Canal St, but it may have been prefilled, in which case it only shows the original application's address. The records leave this open, so both possibilities need checking against the other records and the assumption that residence changes at most once.
+
+- **March outside is possible.** Suppose the March form was filled in fresh. Then the applicant lived at 27 Canal St in March. Take January at 3 Hill Rise (consistent with records 1 and 2, with reliable home visits and a fresh January form) and February at 3 Hill Rise or 27 Canal St. This uses at most one change and fits every record.
+
+- **March inside is also possible.** Suppose the March form was prefilled. Then the original application lists 27 Canal St. The January form lists 3 Hill Rise, which cannot be a prefilled copy of Canal St, so it was filled in fresh and January was at 3 Hill Rise. The applicant could then have stayed at 3 Hill Rise through March. Home visits are either reliable (matching January) or unreliable (saying nothing), so this also fits every record.
+
+Rule R would select Canal St because record 3 is the most recent renewal form. But Rule R is an agency procedure, not a fact about where the applicant lived, and the records do not settle the matter.
+
+SUPPORTING RECORDS: (none; the records do not settle the answer)
+
+FINAL ANSWER: UNDETERMINED

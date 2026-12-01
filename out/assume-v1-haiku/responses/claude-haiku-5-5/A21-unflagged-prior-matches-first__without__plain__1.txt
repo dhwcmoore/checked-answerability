@@ -1,0 +1,12 @@
+The records do not settle whether the applicant lived outside the area in January.
+
+- **Record 1 (January renewal form, lists 5 Cedar Ct):** If it was filled in fresh, January's residence was 5 Cedar Ct, which is outside the area. If it was prefilled, it only shows that the original application lists 5 Cedar Ct, and says nothing about January's residence.
+- **Record 2 (March renewal form, lists 5 Cedar Ct):** If it was filled in fresh, March's residence was 5 Cedar Ct. Since the residence does not change in the window, January would also have been outside. If it was prefilled, it again only reflects the original application.
+
+Consider a situation where the applicant lived at 19 Market Sq (inside the area) in all three months. Both renewal forms would then have been prefilled, and the original application would list 5 Cedar Ct. Every record matches this, and no record contradicts it. Home visits are not supplied, so nothing rules this out.
+
+Consider another situation where the applicant lived at 5 Cedar Ct in all three months, with the January form filled in fresh. Every record matches this too, and it puts the applicant outside the area in January.
+
+Both situations fit all the records and the assumption, so the answer is undetermined. Rule R selects 5 Cedar Ct because record 2 is the most recent, but it is an agency selection rule, not a statement of where the applicant actually lived, so it does not settle the question.
+
+FINAL ANSWER: UNDETERMINED

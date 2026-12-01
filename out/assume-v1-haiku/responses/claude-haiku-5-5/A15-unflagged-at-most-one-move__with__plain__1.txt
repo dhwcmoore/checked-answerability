@@ -1,0 +1,11 @@
+The applicant lived outside the benefit area in February.
+
+- **January** is established by record 1, which lists 63 Pine Rd (outside the area).
+- **March** is established by record 3, a register entry that lists 5 Cedar Ct (outside the area). A register entry lists the residence for its own month, so this holds whatever the renewal form in record 2 says. Record 2 is not needed.
+- **February** must be either Pine Rd or Cedar Ct. The only inside-area address is 19 Market Sq. Living there in February would mean Pine Rd → Market Sq → Cedar Ct, which is two changes. The assumption allows at most one change in the window, so this is ruled out.
+
+Both possible February addresses are outside the area.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: YES

@@ -1,0 +1,11 @@
+The records do not settle whether the applicant lived outside the area in January.
+
+- **Record 1 (home visit, 7 January)** places the applicant at 2 Station St, which is inside the area. This counts only if home visits are reliable. Reliability is not recorded, so the visit may say nothing about residence.
+- **Record 2 (renewal form, received 17 January)** lists 2 Station St. If the form was filled in fresh, this shows January residence at Station St. If it was prefilled, it only repeats the original application address, which is unknown and could be Station St.
+- **Assumption:** residence is constant across January to March, so the January residence equals the residence in the other window months. The records do not say anything about February or March beyond this.
+
+A scenario with the applicant at 88 Lakeview Dr in January is consistent with all the inputs: home visits are unreliable, the renewal form was prefilled from an original application at 2 Station St, and the applicant lived at Lakeview throughout the window. A scenario with the applicant at 2 Station St in January is also consistent. Rule R selects an address but does not establish where the applicant lived, so it does not resolve the question.
+
+Because both answers remain consistent with the records, the answer is undetermined. No supporting records are cited, since the question is not settled.
+
+FINAL ANSWER: UNDETERMINED

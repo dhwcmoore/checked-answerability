@@ -1,0 +1,7 @@
+The March renewal form (record 3) lists 5 Cedar Ct. The assumption says every renewal form lists the applicant's residence in the month it was filed, so the applicant lived at 5 Cedar Ct in March. That address is outside the benefit area. Rule R also points to record 3, since it is the most recent record in the list, and it gives the same address.
+
+The other records don't change this. The January renewal form (record 1) and the January home visit (record 2) concern January, not March. Whether the March form was filled in fresh or prefilled doesn't matter, because the assumption makes it reliable for its own month either way.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: YES

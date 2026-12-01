@@ -1,0 +1,14 @@
+The records do not settle where the applicant lived in March.
+
+- **January (record 1):** The assumption says a home visit finds the applicant where they live that month, so the applicant lived at 40 Orchard Way in January. This does not bear on March.
+- **February (record 2):** A register entry lists the residence in its month, so the applicant lived at 88 Lakeview Dr in February. This also does not fix March.
+- **March (record 3):** The renewal form lists 40 Orchard Way, but it may be fresh or prefilled, and the records do not say which.
+  - If it was fresh, the applicant lived at 40 Orchard Way in March, which is inside the area, so the answer would be NO.
+  - If it was prefilled, it only shows that the original application listed 40 Orchard Way. Nothing then fixes the March residence, and it could be 88 Lakeview Dr (outside), 2 Station St, or 40 Orchard Way. The answer could then be YES.
+- **Rule R:** It only selects an address for the agency's purposes and is not evidence of where the applicant actually lived. It also does not resolve whether the form was fresh or prefilled.
+
+Both possibilities are consistent with the records, so the answer cannot be determined.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

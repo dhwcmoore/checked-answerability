@@ -1,0 +1,10 @@
+The records do not settle where the applicant lived in January.
+
+- **Record 1 (January renewal, 2 Station St):** If the form was filled in fresh, the applicant lived at 2 Station St, which is inside the area. If it was prefilled, it only shows that the original application listed 2 Station St, and says nothing about where the applicant actually lived in January.
+- **Record 2 (February register entry):** This shows the applicant lived at 40 Orchard Way in February, but it says nothing about January.
+- **Record 3 (March renewal, 40 Orchard Way):** If January's form was prefilled, the original application listed 2 Station St. March's form then cannot be prefilled, because a prefilled form would list 2 Station St. So it must be fresh, and the applicant lived at 40 Orchard Way in March. That is consistent with the other records.
+- **Rule R and the home-visit assumption:** Rule R only selects an address and does not describe where the applicant lived. No home visit record is supplied, so the assumption about visits adds nothing.
+
+The January renewal could have been prefilled, in which case the applicant could have lived at 88 Lakeview Dr (outside the area) in January. It could equally have been fresh, in which case the applicant lived at 2 Station St (inside the area). Both fit the records.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,12 @@
+The records do not settle where the applicant lived in March.
+
+- **February:** Record 1 is a register entry, and a register entry lists the residence in the month of the entry. So the applicant lived at 19 Market Sq in February, which is inside the area.
+- **Record 2:** The home visit placed the applicant at 63 Pine Rd in February. That conflicts with the register entry, so home visits must be unreliable in the true situation, and the visit tells us nothing about residence.
+- **March:** The applicant changes residence at most once in the window. If the move came after February, the applicant could be at 5 Cedar Ct or 63 Pine Rd in March, both outside the area. If there was no move, the applicant stayed at 19 Market Sq, inside the area. No supplied record covers March.
+- **Rule R:** It would select 19 Market Sq as the most recent register entry. But it is an agency selection rule, not a statement of where the applicant actually lived, so it does not settle March.
+
+Both outcomes are consistent with the records, so the answer is undetermined.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

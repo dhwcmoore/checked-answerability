@@ -1,0 +1,12 @@
+The records do not settle where the applicant lived in January.
+
+- The assumption says every renewal form lists the applicant's residence in the month it was filed. Record 3 was received on 9 February and lists 7 Birch Ave, so the applicant lived at 7 Birch Ave in February.
+- Record 2, the February home visit, found the applicant at 15 Mill Lane. If home visits were reliable, that would mean the applicant lived at Mill Lane in February, which contradicts the conclusion above. So home visits must be unreliable.
+- When home visits are unreliable, a visit says nothing about residence. Record 1, the January visit at 7 Birch Ave, therefore tells us nothing about January.
+- No other supplied record bears on January. Rule R is an agency selection rule and does not describe where the applicant actually lived, and the original application's address is unknown.
+
+The applicant could have lived at any of the three addresses in January.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

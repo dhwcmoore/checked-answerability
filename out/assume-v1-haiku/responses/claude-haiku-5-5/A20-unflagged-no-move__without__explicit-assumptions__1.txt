@@ -1,0 +1,10 @@
+The question is whether the applicant lived outside the benefit area in March. Only 7 Birch Ave is inside, so the answer turns on whether March was spent at Birch Ave.
+
+- **Record 3 (March renewal form)** lists 31 Quarry Rd. If the form was filled in fresh, March residence was Quarry Rd, which is outside. If it was prefilled, it shows the original application address, which the records do not give. The original address would then be Quarry Rd, but that says nothing about where the applicant actually lived in March.
+- **Agency rule R** picks the most recent record, which is record 3, giving Quarry Rd. But rule R describes how the agency selects an address, not where the applicant lived. It does not settle the residence question.
+- **Record 2 (February home visit)** places the applicant at Quarry Rd only if home visits are reliable, which the records do not say.
+- **Record 1 (January register)** places the applicant at Birch Ave in January.
+
+Both answers are consistent with all the records and assumptions. In one situation, the renewal form is filled in fresh, March is Quarry Rd, and the answer is YES. In another, the form is prefilled from a Quarry Rd original, February is Quarry Rd with reliable visits, and March is Birch Ave, which satisfies the requirement that residence changes at least once. That gives an answer of NO. Since the records do not fix the answer, the result is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

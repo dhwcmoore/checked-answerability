@@ -1,0 +1,11 @@
+The records fix January and February but say nothing about March.
+
+- Record 2 is a register entry, so it gives the January residence as 4 Ridge Rd.
+- Record 3 is a register entry, so it gives the February residence as 9 Harbour Ln.
+- Record 1, the January renewal form, lists 9 Harbour Ln. That conflicts with the January residence, so the form must have been prefilled. This means the original application listed 9 Harbour Ln. It tells us nothing about March.
+- The assumption that the residence changes at least once is already met by the move from January to February. It puts no constraint on March.
+- Rule R describes which address the agency selects. It does not say where the applicant actually lived, so it does not settle March either.
+
+No supplied record covers March. The applicant could have stayed at 9 Harbour Ln (inside the area), moved to 12 Elm St (inside), or moved back to 4 Ridge Rd (outside). All three are consistent with the records, so the answer is not settled.
+
+FINAL ANSWER: UNDETERMINED

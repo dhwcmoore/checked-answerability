@@ -1,0 +1,11 @@
+The records do not settle where the applicant lived in February.
+
+- **Record 3:** The assumption says a home visit finds the applicant where they live that month. So the applicant lived at 27 Canal St in March. This says nothing directly about February.
+- **Record 2:** The February form lists 27 Canal St. If it was filled in fresh, the applicant lived at Canal St in February. If it was prefilled, it only shows that the original application listed Canal St, and the February residence is left open.
+- **Record 1:** The January form lists 11 Fern Row. If it was prefilled, the original application listed Fern Row. That would make the February form (Canal St) impossible as a prefilled form, so February would have to be fresh and the applicant would be at Canal St. If the January form was filled in fresh, the applicant lived at Fern Row in January, and the original application is unconstrained.
+- **A consistent situation where the answer is NO:** January form fresh (lived at Fern Row), original application at Canal St, February form prefilled (so it shows Canal St), and the applicant at Fern Row in February. The applicant then moves to Canal St by March, and the March visit is consistent with this.
+- **A consistent situation where the answer is YES:** the February form was filled in fresh, so the applicant lived at Canal St.
+
+Both situations fit all the records, rules and assumptions. Rule R concerns which address the agency selects, not where the applicant lived, so it does not help.
+
+FINAL ANSWER: UNDETERMINED

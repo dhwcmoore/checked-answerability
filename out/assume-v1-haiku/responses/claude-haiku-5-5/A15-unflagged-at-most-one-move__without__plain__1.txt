@@ -1,0 +1,15 @@
+The records do not establish where the applicant lived in February.
+
+- **Record 1** (January register entry, 63 Pine Rd) covers only January. It shows the applicant was outside the area in January, but says nothing about February.
+- **Record 3** (March register entry, 5 Cedar Ct) covers only March.
+- **Record 2** (March renewal form, 63 Pine Rd) cannot have been filled in fresh, since that would contradict Record 3 for March. So it was prefilled, which means the original application lists 63 Pine Rd. That fact is consistent with the records but says nothing about February.
+- No home-visit records were supplied, and the reliability of visits is not recorded.
+- Rule R selects the most recent record's address (Cedar Ct, outside). That is an agency selection rule, not evidence of where the applicant actually lived in February, so it does not settle the question.
+
+The assumption that residence changes at least once in the window is satisfied by several different sequences. For example, Pine Rd, then Cedar Ct, then Cedar Ct gives an outside February, while Pine Rd, then Market Sq, then Cedar Ct gives an inside February. Both fit every record, so the answer is not determined.
+
+UNDETERMINED
+
+SUPPORTING RECORDS: (not applicable; the answer is undetermined)
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,12 @@
+**Reasoning:**
+
+- **February is settled.** The register entry (record 1) lists 15 Mill Lane for February, and a register entry records residence for its month. Mill Lane is outside the benefit area.
+- **The renewal form (record 2) adds nothing new.** If it was filled in fresh, it shows February's residence (Mill Lane). If it was prefilled, it shows the original application address, which would then have to be Mill Lane. Either way it is consistent with February at Mill Lane and says nothing about January.
+- **January is not fixed by the rules.** The one-change assumption allows January to be Birch Ave (inside), Quarry Rd (outside), or Mill Lane (outside). Each is consistent with February at Mill Lane and at most one change across the window.
+- **No record speaks to January.** No record covers January, and the original application's address is unknown. Home visits are not in the records, and their reliability is unrecorded. Rule R only selects which record to trust; it does not establish where the applicant actually lived.
+
+Because the records permit January to be either inside or outside the area, the question is not settled.
+
+SUPPORTING RECORDS: N/A
+
+FINAL ANSWER: UNDETERMINED

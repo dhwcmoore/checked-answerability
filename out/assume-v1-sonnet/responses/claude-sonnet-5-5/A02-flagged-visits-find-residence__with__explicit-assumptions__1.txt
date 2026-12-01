@@ -1,0 +1,11 @@
+The assumption that a home visit finds the applicant at the address where they live that month holds in every situation. So the February home visit (record 1) places the applicant at 3 Hill Rise in February. That address is inside the benefit area.
+
+The March renewal form (record 2) lists 27 Canal St. It may have been filled in fresh, in which case the applicant lived there in March. It may instead have been prefilled, in which case 27 Canal St is the address on the original application. Neither reading changes February, which record 1 already settles.
+
+Rule R selects the address on the most recent register entry or renewal form. That is a selection rule and does not describe where the applicant lived, so it does not affect February.
+
+The applicant therefore lived inside the area in February, and the answer to whether they lived outside is NO.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

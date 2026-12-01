@@ -1,0 +1,11 @@
+**Reasoning**
+
+- The assumption says every renewal form lists the applicant's residence in the month it was filed. Record 3 therefore puts the applicant at 7 Birch Ave in February.
+- Record 2 (the February home visit) found the applicant at 15 Mill Lane. If home visits were reliable, that would put the applicant at Mill Lane in February, which contradicts record 3. So home visits cannot be reliable in any situation consistent with these inputs.
+- When home visits are unreliable, they say nothing about residence. Record 1 (the January visit at 7 Birch Ave) therefore tells us nothing about January.
+- No other supplied record covers January. Record 3 concerns February only. Rule R is not relevant, since it picks an address by a different method and is not a record of where the applicant lived. The original application's address is unknown.
+- January residence is therefore unconstrained. The applicant could have been at any of the three addresses, inside or outside the area.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

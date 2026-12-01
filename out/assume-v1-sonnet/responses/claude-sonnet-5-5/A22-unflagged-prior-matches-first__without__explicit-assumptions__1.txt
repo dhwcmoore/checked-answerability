@@ -1,0 +1,10 @@
+The records do not settle where the applicant lived in February.
+
+- Record 1 puts the applicant at 9 Harbour Ln in January, which is inside the area.
+- Record 2 is a February renewal form listing 12 Elm St. It was either filled in fresh or prefilled, and we are not told which.
+  - **If fresh:** the applicant lived at 12 Elm St in February, which is inside the area. This fits the assumption that the residence changes at least once, since January was Harbour Ln.
+  - **If prefilled:** the form only shows that the original application listed 12 Elm St. The applicant's February address is then open. For example, Harbour Ln in January, 4 Ridge Rd in February and any address in March is consistent with every record, rule and assumption. February could equally be Harbour Ln or Elm St.
+
+Both an inside and an outside February address are consistent with everything given, so the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

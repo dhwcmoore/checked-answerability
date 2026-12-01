@@ -1,0 +1,6 @@
+January's residence is settled by the February and March register entries together with the one-change assumption. Record 2 places the applicant at 5 Cedar Ct in February, and record 3 places them at 19 Market Sq in March. That means the residence changed between February and March. Since the residence changes at most once in the window, January cannot differ from February. If January were Market Sq or 63 Pine Rd, there would be two changes (January to February, then February to March), which the assumption rules out. So January was 5 Cedar Ct, which is outside the benefit area.
+
+The January renewal form (record 1) is not needed. Whether it was filled in fresh or prefilled, the conclusion holds. Rule R and the home-visit rules are also not needed.
+
+SUPPORTING RECORDS: 2, 3
+FINAL ANSWER: YES

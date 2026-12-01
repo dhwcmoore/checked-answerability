@@ -1,0 +1,16 @@
+The records don't settle January's residence, so the answer is UNDETERMINED.
+
+- **Record 1 (January renewal form, lists 19 Market Sq)** is the only record that bears on January. If the form was filled in fresh, it shows January at Market Sq, which is inside the area. If it was prefilled, it shows only the original application address, which would then be Market Sq, and says nothing about January. The records don't say which, so this record doesn't settle January.
+- **Record 2 (February register, Cedar Ct)** and **Record 3 (March register, Market Sq)** concern other months. Under the assumption that residence changes at least once in the window, they don't fix January.
+- **Rule R** selects the address on the most recent record, which is Record 3 (Market Sq). That is an agency selection rule, not a statement of where the applicant actually lived, so it doesn't settle January.
+- **Home visits** are not recorded as reliable or unreliable, so they add nothing.
+
+Both answers remain consistent with all inputs:
+- If the January form was filled in fresh, January was at Market Sq (inside), and the answer is NO.
+- If it was prefilled (original application at Market Sq), January could be Cedar Ct, with February at Cedar Ct and March at Market Sq. That satisfies the register entries and the change assumption, so January outside is possible.
+
+Because both are possible, the records do not determine the answer.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

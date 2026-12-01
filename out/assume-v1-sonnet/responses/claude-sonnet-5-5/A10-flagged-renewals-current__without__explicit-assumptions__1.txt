@@ -1,0 +1,12 @@
+The records do not settle where the applicant lived in March.
+
+- **Record 3 (March renewal form):** It lists 40 Orchard Way, but the form was either filled in fresh or prefilled, and we are not told which.
+  - If it was fresh, the applicant lived at 40 Orchard Way in March, which is inside the area, so the answer would be NO.
+  - If it was prefilled, the form only repeats the original application address. That tells us the original application listed 40 Orchard Way, and nothing about March.
+- **Record 1 (January home visit):** By the assumption, the visit found the applicant where they lived in January, which was 40 Orchard Way. This says nothing about March.
+- **Record 2 (February register entry):** It shows the applicant at 88 Lakeview Dr in February. It does not fix March, because the applicant could have moved.
+- **Rule R:** It is an agency selection rule, not a rule about where the applicant actually lived, so it does not settle the question.
+
+A consistent situation exists in which the original application and January are both 40 Orchard Way, February is 88 Lakeview Dr, March is 88 Lakeview Dr, and the March form is prefilled. In that situation the answer is YES. Another consistent situation has the March form filled in fresh and March at 40 Orchard Way, which gives NO. Both fit the records and rules, so the answer is open.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,7 @@
+The assumption says a home visit finds the applicant at the address where the applicant lives that month. Record 1 is a home visit on 7 February that found the applicant at 63 Pine Rd. So in February the applicant lived at 63 Pine Rd, which is outside the benefit area.
+
+Record 2, the March register entry, lists 19 Market Sq. It concerns March only, so it does not conflict with the February finding. Rule R is an agency selection rule and does not change where the applicant actually lived. The uncertainty about whether home visits are reliable is settled by the assumption, which we accept as true.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: YES

@@ -1,0 +1,11 @@
+Records 1 and 3 are register entries, so they fix the residence in their months: January = 63 Pine Rd, March = 5 Cedar Ct.
+
+The applicant changed address between January and March, so the single allowed change falls in that span. February is therefore either 63 Pine Rd (if the move came between February and March) or 5 Cedar Ct (if the move came between January and February). Both addresses are outside the benefit area. The only inside address, 19 Market Sq, would require two changes (Pine Rd, then Market Sq, then Cedar Ct), which the assumption forbids.
+
+Record 2, the renewal form, does not alter this. If it was filled in fresh, March is 63 Pine Rd. That contradicts register entry 3, so the form must be prefilled and the original application listed 63 Pine Rd. Either way the conclusion holds.
+
+So the applicant lived outside the area in February.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: YES

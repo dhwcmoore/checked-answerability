@@ -1,0 +1,11 @@
+The records do not settle where the applicant lived in January, because each record can be read in a way that does not fix the residence.
+
+- **Record 1 (home visit):** It places the applicant at 2 Station St only if home visits are reliable. That is not recorded. If visits are unreliable, the visit says nothing about residence.
+- **Record 2 (renewal form):** It shows the residence only if the form was filled in fresh. If it was prefilled, it just repeats the original application address, which is 2 Station St in that case. The records do not say which applies.
+- **The possible bad case:** Suppose home visits are unreliable and the renewal form was prefilled. Then the only information is that the original application listed 2 Station St. The applicant could still have lived at 88 Lakeview Dr, outside the area. Nothing in the records excludes this.
+- **The assumption:** It says the residence stays the same throughout the window. This does not link the residence to the original application address.
+- **Rule R:** It is an agency selection rule, not a statement of where the applicant actually lived. It also ignores home visits, so it does not help.
+
+In the reliable-visit or fresh-form cases the answer would be NO. In the unreliable-visit, prefilled-form case it could be YES. The answer is therefore not determined.
+
+FINAL ANSWER: UNDETERMINED

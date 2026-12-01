@@ -1,0 +1,9 @@
+The applicant did not live outside the area in March.
+
+- Record 2 is a register entry, and a register entry lists the residence in its month. So in January the applicant lived at 4 Ridge Rd.
+- Record 3 is also a register entry. So in February the applicant lived at 9 Harbour Ln.
+- That is already one change of address, between January and February. The assumption allows at most one change in the window, so the applicant stayed at 9 Harbour Ln in March. That address is inside the benefit area.
+- Record 1, the January renewal form, lists 9 Harbour Ln. That conflicts with record 2 if the form was filled in fresh, so it must have been prefilled from the original application. This does not affect the March conclusion.
+
+SUPPORTING RECORDS: 2, 3
+FINAL ANSWER: NO

@@ -1,0 +1,10 @@
+The records do not settle where the applicant lived in March.
+
+- **January:** The assumption says every renewal form lists the applicant's residence in the month it was filed. Record 2 therefore shows the applicant lived at 19 Market Sq in January, which is inside the area.
+- **March:** The only March record is the home visit (record 4). It places the applicant at 19 Market Sq only if home visits are reliable, and the records do not say whether they are. If they are unreliable, the visit says nothing about residence.
+- **Other months:** The January renewal form and the January and February visits do not fix March. The applicant could have moved between months. Records 1 and 3 are consistent with unreliable visits, so they do not show that the visits are reliable.
+- **Rule R:** This is an agency selection rule, not a statement about where the applicant actually lived. It does not decide March.
+
+One consistent situation has home visits unreliable and the applicant living at 5 Cedar Ct in March, which is outside the area. Another has visits reliable and the applicant at 19 Market Sq, which is inside the area. Both fit all the records, rules and assumptions, so the answer is open.
+
+FINAL ANSWER: UNDETERMINED

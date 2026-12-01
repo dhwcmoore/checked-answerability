@@ -1,0 +1,11 @@
+The January renewal form (record 1) lists 2 Station St, which is inside the benefit area. That settles January only if the form was filled in fresh. If it was prefilled, it instead repeats the address on the original application, and the records do not say which address that was. It could be 88 Lakeview Dr, which is outside the area.
+
+Both possibilities fit every supplied record:
+- **Fresh form:** January was at 2 Station St (inside). The February register entry (Orchard) and March renewal (Orchard) are consistent with this.
+- **Prefilled form, original application at 88 Lakeview Dr:** January was at 88 Lakeview Dr (outside). The later records are still consistent.
+
+Rule R selects the address on the most recent record (record 3, Orchard). That shows what the agency would select, not where the applicant actually lived in January, so it does not settle the question. No home visits are recorded, so they add nothing.
+
+The records therefore do not settle whether the applicant lived outside the area in January.
+
+FINAL ANSWER: UNDETERMINED

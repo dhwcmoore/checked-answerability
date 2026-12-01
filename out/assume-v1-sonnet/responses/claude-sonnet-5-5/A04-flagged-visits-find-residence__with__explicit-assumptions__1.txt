@@ -1,0 +1,9 @@
+The assumption says a home visit finds the applicant at the address where they live that month. This holds in every situation, even where the reliability of home visits is otherwise unrecorded.
+
+Record 4 is the March home visit, which found the applicant at 19 Market Sq. So the applicant lived at 19 Market Sq in March. That address is inside the benefit area, so the applicant did not live outside the area in March.
+
+Rule R is not needed here. It concerns which address the agency selects, not where the applicant actually lived. The question asks where the applicant lived.
+
+SUPPORTING RECORDS: 4
+
+FINAL ANSWER: NO

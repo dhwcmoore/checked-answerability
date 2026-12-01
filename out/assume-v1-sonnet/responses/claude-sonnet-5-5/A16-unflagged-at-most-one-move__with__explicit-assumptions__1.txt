@@ -1,0 +1,15 @@
+Records 1 and 3 are register entries, which list the residence in the month of the entry. So the applicant lived at 3 Hill Rise in January and at 11 Fern Row in March.
+
+The applicant's residence changes at most once in the window. Since January and March differ, the one change happened between them, either between January and February or between February and March. That leaves two possibilities for February:
+- February at 3 Hill Rise (the change came between February and March), or
+- February at 11 Fern Row (the change came between January and February).
+
+The only address outside the benefit area is 27 Canal St. Living there in February would require a second change: Hill Rise to Canal St to Fern Row. That violates the at-most-one-change assumption. So in February the applicant lived at either Hill Rise or Fern Row, and both are inside the area.
+
+The home visit (record 2) is not needed. Whether or not home visits are reliable, the answer is the same.
+
+The applicant did not live outside the area in February.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: NO

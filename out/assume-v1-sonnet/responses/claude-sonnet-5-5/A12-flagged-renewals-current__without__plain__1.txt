@@ -1,0 +1,11 @@
+The records do not settle where the applicant lived in January.
+
+- **Record 2:** The assumption says a home visit finds the applicant where they live that month. So the applicant lived at 3 Hill Rise in March.
+- **Record 1:** The January renewal form lists 3 Hill Rise. If it was filled in fresh, the applicant lived at Hill Rise in January. If it was prefilled, it only repeats the original application address, which would then be Hill Rise. A prefilled form says nothing about where the applicant actually lived in January, and the records do not say which case applies.
+- **Possible scenario:** The original application lists Hill Rise and the January form is prefilled. The applicant lived at 27 Canal St in January and moved to 3 Hill Rise in February or March. This is one move in the window, which fits the assumption, and it is consistent with both records.
+- **Alternative scenario:** The applicant lived at Hill Rise throughout, with a fresh form. This is also consistent with both records.
+- **Rule R:** It only selects the address on the most recent register entry or renewal form. That is a procedure for choosing an address, not evidence of where the applicant lived, so it does not help.
+
+Both "inside" and "outside" in January remain possible.
+
+FINAL ANSWER: UNDETERMINED

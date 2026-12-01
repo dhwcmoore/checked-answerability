@@ -1,0 +1,9 @@
+The February renewal form (record 2) lists 12 Elm St. A renewal form either lists the applicant's residence for its month, if filled in fresh, or lists the address on the original application, if prefilled.
+
+The assumption says the original application lists the January residence. The January register entry (record 1) shows 9 Harbour Ln, so the original application must list 9 Harbour Ln. If the February form had been prefilled, it would list 9 Harbour Ln, but it lists 12 Elm St. So the form was filled in fresh, and it reports the February residence as 12 Elm St.
+
+12 Elm St is inside the benefit area, so the applicant did not live outside the area in February. Rule R and home visits are not needed to settle this.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

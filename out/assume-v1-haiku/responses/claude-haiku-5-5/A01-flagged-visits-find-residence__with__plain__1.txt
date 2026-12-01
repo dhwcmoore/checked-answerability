@@ -1,0 +1,11 @@
+The question is where the applicant lived in February, and only one record speaks to February.
+
+- **Record 1** (home visit, February) found the applicant at 63 Pine Rd, which is outside the benefit area. Under the rules, this shows February residence only if home visits are reliable. The records do not say whether they are, so this record alone does not settle the answer.
+- **Record 2** (register entry, March) lists 19 Market Sq, which is inside the area. A register entry reflects only the month of its entry, so it says nothing about February.
+- No renewal forms are supplied, so they cannot fix February's residence either.
+- Rule R selects which address the agency relies on. It does not establish where the applicant actually lived, so it cannot settle February.
+- The original application's address predates January and does not bear on February.
+
+If home visits are reliable, the applicant lived outside the area in February. If they are not, the February visit says nothing, and the applicant could have been at 19 Market Sq, which is inside. The records do not determine which case holds.
+
+FINAL ANSWER: UNDETERMINED

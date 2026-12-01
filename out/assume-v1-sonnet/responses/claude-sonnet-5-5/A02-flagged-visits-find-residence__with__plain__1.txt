@@ -1,0 +1,9 @@
+The assumption says a home visit finds the applicant at the address where they live that month. This settles the reliability question: the visit on 21 February found the applicant at 3 Hill Rise, so the applicant lived at 3 Hill Rise in February. That address is inside the benefit area.
+
+The March renewal form is not needed. Whether it was filled in fresh or prefilled, it cannot change where the applicant lived in February. Rule R is an agency selection rule, not a statement of where the applicant actually lived, so it does not affect this either.
+
+The applicant did not live outside the area in February.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

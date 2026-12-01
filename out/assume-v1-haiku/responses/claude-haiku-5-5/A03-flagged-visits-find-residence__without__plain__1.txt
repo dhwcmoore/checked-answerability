@@ -1,0 +1,12 @@
+The records don't settle where the applicant lived in March.
+
+- **Record 1** (register entry, January) shows Fern Row. It says nothing about March.
+- **Record 2** (home visit, March) finds the applicant at 27 Canal St, which is outside the area. But a home visit only reflects March residence if home visits are reliable, and the records don't say whether they are.
+- No renewal form for March is supplied, so no other record bears on March.
+- Rule R selects which address the agency uses. It doesn't establish where the applicant actually lived, so it can't settle the question.
+
+If visits are reliable, the applicant lived at Canal St in March and the answer is YES. If visits are unreliable, the visit tells us nothing, and March could have been Fern Row or Hill Rise, which are inside the area, so the answer would be NO. Both situations are consistent with all the inputs, so the answer is undetermined.
+
+SUPPORTING RECORDS: N/A
+
+FINAL ANSWER: UNDETERMINED

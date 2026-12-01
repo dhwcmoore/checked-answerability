@@ -1,0 +1,11 @@
+The records do not settle whether the applicant lived outside the area in February.
+
+- **Record 2** (March renewal form) lists 27 Canal St. The assumption that every renewal form lists the residence in its month means the applicant lived at 27 Canal St in March. That is outside the area.
+- **Record 1** (February home visit) found the applicant at 3 Hill Rise. It only counts as evidence of February residence if home visits are reliable, and the records do not say whether they are.
+- **If visits are reliable**, the applicant lived at 3 Hill Rise in February, which is inside the area. The answer would be NO. The required change of address is then satisfied by the move to Canal St in March.
+- **If visits are not reliable**, record 1 says nothing about February. The applicant could have lived at 27 Canal St in February, having lived elsewhere in January, which also satisfies the "at least one change" assumption. Or the applicant could have lived at Fern Row or Hill Rise in February and moved in March. Both are consistent with the records.
+- **Rule R** is not relevant. It concerns which address the agency selects, not where the applicant actually lived, and it does not consult home visits.
+
+Both answers are possible depending on an unrecorded fact, so the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

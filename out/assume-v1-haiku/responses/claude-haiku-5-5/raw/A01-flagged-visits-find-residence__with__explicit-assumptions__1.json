@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011Chbn9V9afjD8T2BpHURjT",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSqgsKEAgUGAI4AUIIdGhpbmtpbmcSDAYy4qycDlLQ5cZrzxoMa22kl/IMb9QMCYP1IjD6J385IgI4kRcQtlGA6cA1GXJQTLVK6n90L4mXqveTzoXy7AHSyYBEzknSdFcQKSUqxwpxncyseFF2o9SLfV86orxRkMwZ1M39v/6k0mjFtkM/8pNBqKMFGylkJbKk4o4n4eNoLQauNM5eSujXrfsDgCMbqtX4sY/FWibzQESg3Vvbtlua1StxuZR1xystESmngSXH22V8QNgtbS1E+QR5Lot/hW6CDpRVnb0rWmpdshhgMziHeHveVdGoiiUxDD6IZcFrKxoU3gwnM3X4F9buFGvxfSATHavVnZhYeVrFWDoe5ERtHZNWHwE1alRWPLtlZWow05HeglLr1XNmy7tTkmvcdJ5KEhQhMvTkJOwx7wt/P0+XGKCHgfohI4a20a/V69gspMkjA0emOMWG2pr11gG5onO6Z1n0MKNRUBOcakQLZcDLn5oWOGf2Jy9+akDDUP4R7OEjK580HkRF9CwpapnW5aB97Ddmw4eyq8isIIichpteWfuPtWbSWAXAykWDeVtnrzoGwPsneEXfaQfcGM4HRBax7k2W9HUgBB+ljQMotidsY0ZaM8Y76v/zweHon2c2TmhS1hSf3ZvYGXSWA7NAUzRgbivTx8IcVqc4Gg7N1r9ElXvH3fKOCtvZ+QM7ZMKVtNihEBHM2mU40rHUQx2eSUWZhP8PAAgMaSFoFilqsrstU9vL/MmdpPnhY/ZZ/3U3aJsUPdTTI65YWvPwqcXuk3BSFsHGf684Jp2ewyUnv1lcgN7zOgaSBGQD46CpDSePcZ+NMCI2YJehKl5nZ6eaLi8hBNr6QyrziSpPPQxdsYBD7HB3WuB+dEX6aeYJipRaWfdApAiyWIJFZqss2o1fHPqF7Txm7azXY+rLITWuTtm7Tvj9uW0Z/+fPPinbKon83fFn30bwgAgPYUULwOG4qcncilcyyIbmoC1vf4oYMm6uZhMxukAe+CksmsTGjeGIgaRyHEe7tiHtkW15TQZ9QrphJlM3mDZZcCeqEM1bSqAK48ChAXSFteS+dpJxAuPBLG62c3ez1JBRkLC/279p9kogeBn6EUSpRXL9ThmSk/gOBJpP8LhDLfF4/GkdBjiLRVjYQYMJwxbtDUL981Kt3Xiqb/CNWSra8fic3XI4D0kpCdftX+Go0by8r5cZAVYYeJOW5h3N27y8xaCaiQfUy27LvBKhyoqsn3jwn4wHuKfr+9tS2l7zptp0t8YokUcRqw5VFA7tPT8iqxST/WywclEiyn+bgemg2SIcxPrx/uWvjSmiUund93IA1JzwnxVVlgMzg9v3VUU5e3FHnDhik/YbqLrni4tPgkKPKBJ3+fArFHsjP1COFTfPIVYZ+dDidd8embW3203CJL9LxVDTVqxFV4SSNY4AU5oY2dEnLKC6dWfZxEODVlXpFf1QdcyEy06oze0GEIjaXkn/JsswEb5pr12KaMIS9ug356IW06WBI4Wj5PGLBBpy/j17J7jkN82BWE64OZgZ3UvWLo9c4iOeTtJ286rD02M+VrDSh/wgxXdlgaLnyqugm14gywNRhfBe4cDDuTfoOVAe0rZRCN+agdcvfPyxzrCGow8YEQ64d0T8YKtIlE2i2b1zWTgTNxGMko7f29IlsO08C8yjYSmuK6fnHzXqdHFfmFguZL5K8ptm4U7F96FA7Yy3YNOoSZHA3JLH8mHeL95GI05+y8ZhYc3Vt7iYMEDIleWM7TM2jng4OijXLYGcnXYyO2qkZCysrlD8k5IYvWP8WjzAmdck64HyNk+COwEkkWmV7va/tyxqaUo2it8LIflOTYZ3LkgzwjurJ8/Iy1Tb6RQvty8Qmlo2Kdm8fzMK7p14n6XZp03Hntblre4Yu058+rW4opmYIiBSGAE="
+    },
+    {
+      "type": "text",
+      "text": "The February home visit (record 1) found the applicant at 63 Pine Rd. The assumption that a home visit finds the applicant at the address where they live that month holds in every situation, so the applicant lived at 63 Pine Rd in February. That address is outside the benefit area.\n\nThe records do not depend on whether home visits are reliable, because the assumption already fixes the February address. The March register entry (record 2) concerns a different month and does not affect February.\n\nSUPPORTING RECORDS: 1\n\nFINAL ANSWER: YES"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 999,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 442,
+    "output_tokens_details": {
+      "thinking_tokens": 270
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

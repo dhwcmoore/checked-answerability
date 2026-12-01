@@ -1,0 +1,15 @@
+The assumption says a home visit finds the applicant at the address where they live that month. This holds as true, so home visits are reliable.
+
+Record 1 is a January home visit that found the applicant at 7 Birch Ave. So in January the applicant lived at 7 Birch Ave, which is inside the benefit area.
+
+Record 2 shows the applicant at 15 Mill Lane in February. The applicant lived at exactly one address per month, so moving between months is possible. This does not conflict with record 1.
+
+Record 3, the February renewal form, lists 7 Birch Ave. If it was filled in fresh, that conflicts with record 2, so it must be prefilled and the original application listed 7 Birch Ave. That is consistent, and it does not affect January.
+
+Rule R is an agency rule about selecting an address. It does not describe where the applicant actually lived, and the question asks where the applicant lived. So it does not change the answer.
+
+The applicant did not live outside the area in January.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

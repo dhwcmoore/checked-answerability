@@ -1,0 +1,7 @@
+The assumption says every renewal form lists the applicant's residence in the month it was filed. The February renewal form (record 2) was received on 10 February and lists 27 Canal St, so the applicant lived at 27 Canal St in February. 27 Canal St is outside the benefit area.
+
+This holds whether the form was filled in fresh or prefilled, because the assumption fixes the listed address as the February residence either way. The other records are consistent with this but are not needed. Rule R concerns which address an agency selects, not where the applicant actually lived, so it does not change the answer.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

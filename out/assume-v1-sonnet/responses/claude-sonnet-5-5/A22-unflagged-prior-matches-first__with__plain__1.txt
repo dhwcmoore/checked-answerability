@@ -1,0 +1,11 @@
+The applicant did not live outside the area in February.
+
+- Record 1 is a register entry, which lists the residence in the month of the entry. So the applicant lived at 9 Harbour Ln in January.
+- The assumption says the original application lists the residence of the first month in the window. So the original application lists 9 Harbour Ln.
+- Record 2, the February renewal form, lists 12 Elm St. If the form had been prefilled, it would show the original application address, 9 Harbour Ln. It shows 12 Elm St instead, so it must have been filled in fresh.
+- A fresh form lists the residence in its month, so the applicant lived at 12 Elm St in February. That address is inside the benefit area.
+
+Rule R and home visits are not needed to answer this.
+
+SUPPORTING RECORDS: 1, 2
+FINAL ANSWER: NO

@@ -1,0 +1,9 @@
+The records and rules leave the March address open, so the answer is UNDETERMINED.
+
+- **Outside in March is possible.** If the March renewal form (record 3) was filled in fresh, it shows the applicant at 27 Canal St in March, which is outside the area.
+- **Inside in March is also possible.** Suppose the March form was prefilled, so 27 Canal St is the original application address. Then the January renewal form (record 2) lists 3 Hill Rise, which differs from that original address, so it must have been filled in fresh. That puts the applicant at 3 Hill Rise in January, and the home visit (record 1) agrees. The applicant can then still be at 3 Hill Rise, or at 11 Fern Row, in March, with at most one move. Both are inside the area, and the prefilled March form says nothing about the actual March address.
+- **Rule R does not settle it.** It only describes which address the agency selects, which here is 27 Canal St from the most recent form. It does not say where the applicant actually lived.
+
+Both answers fit the records and the at-most-one-move assumption, so neither YES nor NO is settled.
+
+FINAL ANSWER: UNDETERMINED

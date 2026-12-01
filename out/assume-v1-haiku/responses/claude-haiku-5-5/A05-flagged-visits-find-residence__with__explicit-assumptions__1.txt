@@ -1,0 +1,14 @@
+The records do not settle whether the applicant lived outside the area in January.
+
+- **Record 1** (January home visit at 5 Cedar Ct, which is outside the area) would show January residence at Cedar Ct if home visits are reliable. Reliability is not recorded, so the visit may say nothing about residence.
+- **Record 2** (February register entry) bears only on February's residence, not January's.
+- **Record 3** (March home visit at Market Sq) bears only on March, and its reliability is also unknown.
+- No register entry or renewal form covering January is supplied. Renewal forms would link to January's residence, but none is given.
+
+If home visits are reliable, January was at Cedar Ct (outside), so the answer would be YES. If they are not reliable, nothing in the supplied records fixes January's address, and January could have been at 19 Market Sq (inside) with all records still consistent. Both possibilities fit the records, so the answer is open.
+
+UNDETERMINED
+
+SUPPORTING RECORDS: (none; the answer is not settled)
+
+FINAL ANSWER: UNDETERMINED

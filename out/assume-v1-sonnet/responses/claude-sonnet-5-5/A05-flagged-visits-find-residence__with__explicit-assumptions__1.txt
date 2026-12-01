@@ -1,0 +1,9 @@
+The assumption says a home visit finds the applicant at the address where the applicant lives that month. This holds in every situation, so home visits are effectively reliable.
+
+Record 1 is a January home visit that found the applicant at 5 Cedar Ct. So the applicant lived at 5 Cedar Ct in January. That address is outside the benefit area.
+
+Rule R and the other records do not conflict with this. Record 2 (February register) and record 3 (March visit) concern other months, and the applicant could have moved between months.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: YES

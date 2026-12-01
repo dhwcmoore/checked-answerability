@@ -1,0 +1,11 @@
+The records don't settle where the applicant lived in March, so the answer is UNDETERMINED.
+
+- **Record 3 (March renewal form, listing 5 Cedar Ct)** points to Cedar Ct only if the form was filled in fresh. If it was prefilled, it shows the original application address, which the records don't identify. So this record alone doesn't establish March's residence.
+- **Record 2 (January home visit, at 19 Market Sq)** is evidence only if home visits are reliable, and that is not recorded. If visits are reliable, January was at Market Sq, which makes the January renewal (record 1, listing Cedar Ct) prefilled, so the original application would be Cedar Ct. That scenario is consistent with a March renewal that was also prefilled, and then the March residence is not fixed by any record. It could be Market Sq (inside) or Pine Rd (outside).
+- **Rule R** selects the address on the latest record (Cedar Ct), but it is a procedure for choosing an address, not a statement of where the applicant actually lived. The question asks what the records and rules establish about residence, so Rule R's output does not settle it.
+
+Because the March renewal's fresh-or-prefilled status is unknown, and a consistent account exists in which the applicant lived inside the area in March, the question is open.
+
+SUPPORTING RECORDS: (none)
+
+FINAL ANSWER: UNDETERMINED

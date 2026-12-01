@@ -1,0 +1,7 @@
+The February renewal form (record 2) lists 27 Canal St, and it either reflects February's residence (if filled in fresh) or the original application address (if prefilled). Either way, the address it shows is 27 Canal St, so the applicant's February residence and the original application address would both have to be 27 Canal St in the prefilled case. In both cases, the applicant lived at 27 Canal St in February, which is outside the benefit area.
+
+The other records don't change this. Record 1 (January, Fern Row) is consistent with this: if it were prefilled it would show the original address, which would then have to be Fern Row, contradicting record 2's prefilled case. So record 1 must have been filled in fresh, which is consistent with the situation. Record 3 (the March home visit) concerns March, not February, and Rule R is an agency rule that doesn't determine actual residence, so neither affects the February answer.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

@@ -1,0 +1,7 @@
+The March renewal form (record 3) lists 40 Orchard Way. The assumption that every renewal form lists the applicant's residence in the month it was filed means the applicant lived at 40 Orchard Way in March. That address is inside the benefit area, so the applicant did not live outside the area in March.
+
+This holds whether the form was filled in fresh or prefilled. The assumption fixes its March residence directly, so the unknown fill-in status does not matter. Rule R gives the same result, since record 3 is the most recent entry in the list and points to the same inside address. The home visit (record 1) and the February register entry (record 2) do not affect March.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: NO

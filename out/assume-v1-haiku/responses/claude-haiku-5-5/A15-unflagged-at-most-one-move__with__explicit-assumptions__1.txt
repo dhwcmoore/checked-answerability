@@ -1,0 +1,9 @@
+Jan's register entry places the applicant at 63 Pine Rd, outside the area. March's register entry places them at 5 Cedar Ct, also outside. Register entries state the residence for their own month directly, so these two are reliable without relying on the renewal form or home visits.
+
+The assumption that residence changes at most once in the window then fixes February. Moving from Pine Rd to Market Sq and then to Cedar Ct would need two changes, which is not allowed. So February must be either Pine Rd or Cedar Ct, and both are outside the benefit area.
+
+The March renewal form (record 2) is not needed. Whether it was filled in fresh or prefilled does not affect the answer.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: YES

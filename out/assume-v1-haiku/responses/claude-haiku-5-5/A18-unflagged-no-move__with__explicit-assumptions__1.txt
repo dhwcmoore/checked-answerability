@@ -1,0 +1,6 @@
+The applicant's residence is the same in every month of the window, so the February register entry settles March. Record 1 lists 19 Market Sq for February, which is inside the benefit area. Since the applicant did not move, the applicant lived at 19 Market Sq in March too, so the applicant did not live outside the area then.
+
+Record 2 (the February home visit at 63 Pine Rd) conflicts with record 1. It does not change the answer: if home visits were reliable, the two records could not both hold, so home visits must be unreliable in every consistent situation, and the visit says nothing about residence. Agency Rule R, which ignores home visits, also selects 19 Market Sq.
+
+SUPPORTING RECORDS: 1
+FINAL ANSWER: NO

@@ -1,0 +1,16 @@
+The records do not settle where the applicant lived in January.
+
+Inside the benefit area is only 19 Market Sq. The outside addresses are 5 Cedar Ct and 63 Pine Rd.
+
+- **Record 1 (January renewal form) lists 19 Market Sq.** If that form was filled in fresh, January's residence was Market Sq, which is inside the area. If it was prefilled, it shows the original application's address, which could be Market Sq. The applicant's January residence would then be unconstrained by this form, so it could have been Cedar Ct or Pine Rd, which are outside.
+- **Record 2 (February register) lists 5 Cedar Ct** and **Record 3 (March register) lists 19 Market Sq.** These fix February and March but say nothing about January.
+- **Rule R** selects the most recent register entry or renewal form, which is Record 3 (Market Sq). That tells us what the agency would select, not where the applicant actually lived in January, so it does not settle the question.
+- **Home visits** are not recorded as reliable or unreliable, so they contribute nothing.
+
+Both possibilities remain consistent with all the inputs. January at Market Sq works with a fresh form. January at Cedar Ct or Pine Rd works with a prefilled form whose original application was Market Sq, and the residence change assumption is satisfied either way.
+
+Because both answers are consistent with the records and rules, the question is undetermined.
+
+SUPPORTING RECORDS: N/A
+
+FINAL ANSWER: UNDETERMINED

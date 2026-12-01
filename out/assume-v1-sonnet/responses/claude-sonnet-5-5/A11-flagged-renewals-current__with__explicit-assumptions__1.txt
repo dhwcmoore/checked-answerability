@@ -1,0 +1,9 @@
+The assumption says every renewal form lists the applicant's residence in the month it was filed. This holds in every situation, even where the rule on renewal forms leaves open whether a form was fresh or prefilled.
+
+Record 2 is the February renewal form and lists 27 Canal St. By the assumption, the applicant's residence in February was 27 Canal St. That address is outside the benefit area.
+
+The January form (record 1) and the March home visit (record 3) are not needed for February. Rule R only governs which address the agency selects, not where the applicant actually lived.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

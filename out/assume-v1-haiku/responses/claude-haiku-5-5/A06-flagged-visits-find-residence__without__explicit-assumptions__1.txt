@@ -1,0 +1,10 @@
+The records do not settle where the applicant lived in January.
+
+- **Renewal form (record 3)** is the only record tied to February. The assumption that every renewal form lists the residence for the month it was filed means February was at 7 Birch Ave.
+- **Home visit for February (record 2)** found the applicant at 15 Mill Lane. If home visits were reliable, February would be at Mill Lane, contradicting the renewal form. So home visits are unreliable in every consistent situation, and the January home visit (record 1), which found 7 Birch Ave, tells us nothing about January.
+- **No register entry or January renewal form** is supplied, so no record gives the January residence directly.
+- **The original application** lists one of the three addresses, but the records don't say which, and no rule links it to January. Rule R selects an address but is not evidence of where the applicant actually lived, so it cannot settle the question.
+
+Nothing in the supplied records fixes January as inside or outside the benefit area, so the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

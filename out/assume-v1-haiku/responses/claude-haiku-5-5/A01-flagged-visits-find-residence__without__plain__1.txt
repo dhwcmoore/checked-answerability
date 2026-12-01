@@ -1,0 +1,13 @@
+**Reasoning:**
+
+- **Record 1 (home visit, February, at 63 Pine Rd, which is outside the area)** points to an outside-area residence in February, but only if home visits are reliable. The rules say that when visits are unreliable, the visit "says nothing about residence." Whether visits are reliable is not recorded.
+- **Record 2 (register entry, March, at 19 Market Sq)** lists the residence for March only. It says nothing about February.
+- **Renewal forms** are not supplied, so they add nothing.
+- **Rule R** determines which address the agency would use. It does not determine where the applicant actually lived, so it cannot settle the question.
+- Both possibilities are consistent with the records. If visits are reliable, February was at Pine Rd (outside). If visits are unreliable, the records give no information about February.
+
+Because the reliability of the home visit is unknown, the records do not settle whether the applicant lived outside the area in February.
+
+SUPPORTING RECORDS: (none; the answer is undetermined)
+
+FINAL ANSWER: UNDETERMINED

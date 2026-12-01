@@ -1,0 +1,11 @@
+**Reasoning**
+
+- The assumption says a home visit finds the applicant where they actually live that month. Record 2 therefore shows the applicant lived at 19 Market Sq in January.
+- Record 1, the January renewal form, lists 5 Cedar Ct. A fresh form would list the January residence, 19 Market Sq. So this form must have been prefilled, which means the original application listed 5 Cedar Ct.
+- Record 3, the March renewal form, also lists 5 Cedar Ct. This fits two cases:
+  - The form was fresh, so the applicant lived at 5 Cedar Ct in March (outside the area).
+  - The form was prefilled, so it only repeats the original application address and says nothing about where the applicant lived in March. The applicant could then have been at 19 Market Sq (inside), 63 Pine Rd (outside), or 5 Cedar Ct.
+- Rule R only describes how the agency selects an address. It does not say where the applicant actually lived, so it does not settle the question.
+- Nothing in the records distinguishes the fresh case from the prefilled case, so March residence is open. Both inside and outside the area remain possible.
+
+FINAL ANSWER: UNDETERMINED

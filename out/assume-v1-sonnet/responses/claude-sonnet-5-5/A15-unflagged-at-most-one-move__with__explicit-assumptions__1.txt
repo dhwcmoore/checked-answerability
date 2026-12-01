@@ -1,0 +1,13 @@
+Known facts: the register entry for January lists 63 Pine Rd, so the applicant lived at 63 Pine Rd in January. The register entry for March lists 5 Cedar Ct, so the applicant lived at 5 Cedar Ct in March. Those are different addresses, so the applicant moved between January and March.
+
+The residence changes at most once in the window. That means the move happened either between January and February or between February and March, and there was exactly one move. February is therefore either 63 Pine Rd (if the move came after February) or 5 Cedar Ct (if the move came before February).
+
+Both of those addresses are outside the benefit area. The only inside address is 19 Market Sq, and living there in February would need a second change, for example Pine Rd, then Market Sq, then Cedar Ct. That is two changes, which the assumption rules out.
+
+The renewal form for March (record 2) lists 63 Pine Rd. It may be prefilled or fresh. It does not matter, because the answer is settled without it. If it were fresh, it would conflict with the March register entry, but the reasoning above does not depend on it. Rule R is an agency rule for selecting an address and does not change where the applicant actually lived.
+
+So the applicant lived outside the area in February.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: YES

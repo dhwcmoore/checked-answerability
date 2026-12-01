@@ -1,0 +1,13 @@
+The records say nothing directly about March. Each record covers a different month or source:
+
+- Record 1 (renewal form, January) lists 9 Harbour Ln. It may reflect January's residence or the original application address, since the records don't say whether it was filled in fresh or prefilled.
+- Record 2 (register entry, January) lists 4 Ridge Rd, which is outside the area, but only for January.
+- Record 3 (register entry, February) lists 9 Harbour Ln, which is inside the area, but only for February.
+
+No supplied record has a March register entry or a March renewal form, and home visits are not recorded. Rule R would select 9 Harbour Ln as the most recent address (record 3), but it is an agency selection rule, not a statement of where the applicant actually lived. It does not establish the March residence. The assumption that the residence changes at least once in the window does not fix which address applied in March either.
+
+The records therefore do not settle whether the applicant lived outside the area in March.
+
+SUPPORTING RECORDS: not applicable
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,15 @@
+**Reasoning:**
+
+"Outside the area" means March residence was 31 Quarry Rd or 15 Mill Lane. Only 7 Birch Ave is inside.
+
+The March renewal form (record 3) lists 31 Quarry Rd, but its meaning depends on how it was completed:
+- If it was filled in fresh, it gives the March residence directly: Quarry Rd, which is outside the area.
+- If it was prefilled, it only repeats the address on the original application, which may be 7 Birch Ave. In that case March residence would be inside the area.
+
+The records do not say which case holds. Nothing else settles it. The January register entry (record 1) lists Birch Ave, and the February home visit (record 2) found the applicant at Quarry Rd, but that visit only counts if home visits are reliable, which is not recorded. The assumption that the residence changes at least once in the window is consistent with either case: Birch in January, Quarry in February, and Birch in March would satisfy it.
+
+Rule R would select Quarry Rd because record 3 is the latest renewal form. However, Rule R is an agency selection rule, not evidence of where the applicant actually lived, so it cannot settle the question.
+
+Because a consistent situation exists in which the applicant lived inside the area in March, and another in which they lived outside, the records do not settle the answer.
+
+FINAL ANSWER: UNDETERMINED

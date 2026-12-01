@@ -1,0 +1,11 @@
+The records do not settle where the applicant lived in January.
+
+Both renewal forms list 5 Cedar Ct, but each form was either filled in fresh or prefilled, and the records do not say which.
+
+- **January form fresh:** the applicant lived at 5 Cedar Ct in January, which is outside the area.
+- **January form prefilled, March form fresh:** the original application lists 5 Cedar Ct, and the March form shows the applicant lived at 5 Cedar Ct in March. Residence does not change in the window, so the applicant also lived there in January, outside the area.
+- **Both forms prefilled:** both forms simply repeat the original application's address, 5 Cedar Ct. This says nothing about where the applicant actually lived. The applicant could have lived at 19 Market Sq (inside the area) or 63 Pine Rd throughout the window.
+
+Because the both-prefilled case remains possible, the answer could be either YES or NO. Rule R selects the address on the most recent form, but that is an agency selection rule and does not establish where the applicant actually lived.
+
+FINAL ANSWER: UNDETERMINED

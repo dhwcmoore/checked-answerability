@@ -1,0 +1,10 @@
+The records do not settle where the applicant lived in March, so the answer is UNDETERMINED.
+
+- **January:** The assumption says every renewal form lists the residence in the month it was filed. Record 2 therefore shows the applicant lived at 19 Market Sq in January. That says nothing directly about March.
+- **March:** The only March record is the home visit (record 4). It places the applicant at 19 Market Sq only if home visits are reliable, and reliability is not recorded. If visits are unreliable, record 4 says nothing about residence.
+- **Other visits:** Records 1 and 3 do not establish reliability. Record 1 agrees with the January renewal form, but agreement in one month does not show the visits are reliable in March.
+- **Rule R:** This is the agency's method for selecting an address, not a statement of where the applicant actually lived. It also does not use home visits. It would pick 19 Market Sq from record 2, but that does not show where the applicant lived in March.
+
+The applicant could have moved to 5 Cedar Ct or 63 Pine Rd after January, with an unreliable March visit. They could equally still have been at 19 Market Sq. Both are consistent with the records, so neither YES nor NO follows.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,10 @@
+The records fix January and March but leave February open.
+
+- Record 1 is a register entry, and register entries give the residence in their month. So the applicant lived at 63 Pine Rd (outside the area) in January.
+- Record 3 is also a register entry, so the applicant lived at 5 Cedar Ct (outside the area) in March.
+- Record 2, the March renewal form, lists 63 Pine Rd. If it had been filled in fresh, it would contradict the March register entry, so it must be prefilled. That means the original application listed 63 Pine Rd. This is consistent and adds nothing about February.
+- The assumption that the residence changes at least once is already met by the move from Pine Rd to Cedar Ct.
+
+No record covers February. The applicant could have been at 63 Pine Rd (outside), 5 Cedar Ct (outside) or 19 Market Sq (inside), and nothing excludes any of these. Rule R is not relevant, since it selects an address from the most recent record and says nothing about February. So the answer cannot be settled.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,10 @@
+The records do not settle where the applicant lived in March.
+
+- The only record that speaks directly to March is the March home visit (record 4), which found the applicant at 19 Market Sq, inside the benefit area. A visit shows the applicant's residence only if home visits are reliable, and the records do not say whether they are.
+- There is no March register entry or March renewal form. The only renewal form (record 2) covers January, so it says nothing about March.
+- If home visits are reliable, the applicant lived at 19 Market Sq in March, which is inside the area. If they are not, the visits say nothing, and the March residence is unconstrained by the records. Both possibilities are consistent with every record and rule.
+- Agency Rule R would select 19 Market Sq, since record 2 is the most recent renewal form. But Rule R governs what the agency selects, not where the applicant actually lived, so it does not answer the question.
+
+Because the answer depends on whether home visits are reliable, which is unrecorded, the question is undetermined.
+
+FINAL ANSWER: UNDETERMINED

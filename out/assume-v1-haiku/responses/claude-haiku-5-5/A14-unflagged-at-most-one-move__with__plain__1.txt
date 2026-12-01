@@ -1,0 +1,13 @@
+The question is whether the applicant lived at 4 Ridge Rd (outside the area) in March.
+
+The register entries are the most direct evidence, since a register entry lists the residence in the month of the entry:
+- January (record 2): 4 Ridge Rd, outside the area.
+- February (record 3): 9 Harbour Ln, inside the area.
+
+So the applicant's residence changed between January and February. The assumption says the residence changes at most once in the window, and that change has already happened. March therefore cannot differ from February, so the applicant was still at 9 Harbour Ln, inside the area, in March.
+
+Record 1 does not conflict with this. A fresh January renewal form would list Harbour Ln, which would contradict the January register entry, so the renewal form must have been prefilled. A prefilled form lists the original application address, which can be Harbour Ln, so the records remain consistent. Rule R and the home-visit rules are not needed, because the register entries settle March directly.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: NO

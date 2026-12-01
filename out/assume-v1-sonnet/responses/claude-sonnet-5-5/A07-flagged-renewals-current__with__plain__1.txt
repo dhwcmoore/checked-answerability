@@ -1,0 +1,9 @@
+The renewal form (record 2) was received on 25 February and lists 31 Quarry Rd. By the assumption, every renewal form lists the applicant's residence in the month it was filed. That month is February, so the applicant lived at 31 Quarry Rd in February. 31 Quarry Rd is outside the benefit area.
+
+This holds whether the form was filled in fresh or prefilled. Under the assumption, it reflects February residence either way.
+
+Record 1 is a January register entry, so it speaks only to January and does not conflict with this. Rule R is an agency selection rule, not a statement about where the applicant actually lived, so it does not affect the answer.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

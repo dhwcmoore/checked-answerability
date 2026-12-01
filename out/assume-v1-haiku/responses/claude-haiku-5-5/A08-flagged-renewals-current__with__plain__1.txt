@@ -1,0 +1,7 @@
+The January renewal form (record 1) lists 2 Station St. The stated assumption says every renewal form lists the applicant's residence in the month it was filed, so the applicant lived at 2 Station St in January. That address is inside the benefit area, so the applicant did not live outside the area in January.
+
+This holds whether the form was filled in fresh or prefilled. A fresh form lists the January residence directly, and a prefilled form would list the original application address, but the assumption already fixes the form's address as the January residence. The February and March records and the home-visit rules don't affect the January answer.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

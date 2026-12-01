@@ -1,0 +1,10 @@
+The records don't settle whether the applicant lived outside the area in January, because the answer depends on whether home visits are reliable, and that is not recorded.
+
+- **If home visits are reliable:** The January visit places the applicant at 7 Birch Ave, which is inside the area, so the answer is NO. The February visit places them at 15 Mill Lane, which conflicts with the February renewal form listing Birch Ave. The renewal form must then have been prefilled, meaning the original application listed Birch Ave. Every record is consistent with this.
+- **If home visits are unreliable:** The January visit says nothing about residence. No other supplied record covers January. The February renewal form bears only on February (or, if prefilled, on the original address). Quarry Rd or Mill Lane in January is therefore consistent with all records, and so is Birch Ave. The answer would be YES in some of these cases and NO in others.
+
+Because both possibilities are consistent with the records, the question is not settled. Rule R is not relevant, since the question asks where the applicant actually lived, not which address the agency would select.
+
+SUPPORTING RECORDS: N/A
+
+FINAL ANSWER: UNDETERMINED

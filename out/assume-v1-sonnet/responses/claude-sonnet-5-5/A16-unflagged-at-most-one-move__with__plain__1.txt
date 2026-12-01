@@ -1,0 +1,16 @@
+The register entries settle January and March directly. The applicant lived at 3 Hill Rise in January (record 1) and at 11 Fern Row in March (record 3). Both are inside the benefit area.
+
+Because the residence changes at most once in the window, there is exactly one possible move, from Hill Rise to Fern Row. February must fall into one of three cases:
+
+- If the move happened before February, the applicant lived at Fern Row in February.
+- If the move happened after February, the applicant lived at Hill Rise in February.
+- If there was no change, the January and March addresses would be the same. They differ, so this case is excluded.
+
+A third address, 27 Canal St, would require two changes: Hill Rise to Canal St to Fern Row. Since only one change is allowed, February cannot be at Canal St.
+
+So in February the applicant lived at either Hill Rise or Fern Row, and both are inside the area. The home visit's reliability does not matter, because the answer is the same either way. The renewal forms and the original application do not matter either.
+
+The answer is NO.
+
+SUPPORTING RECORDS: 1, 3
+FINAL ANSWER: NO

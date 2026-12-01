@@ -1,0 +1,13 @@
+**Reasoning**
+
+- **February is settled.** The register entry (record 1) lists 15 Mill Lane for February, and a register entry lists the residence in its own month. So the applicant lived outside the area in February.
+- **January is not settled by the records.** Neither record covers January. The renewal form (record 2) is about February, and it lists Mill Lane either because it was filled in fresh or because it was prefilled with the original application address, which the records don't identify. Either way it says nothing about January.
+- **The one-change assumption does not fix January.** With February at Mill Lane, January could be Mill Lane (no change in the window), Quarry Rd (one change, between January and February), or 7 Birch Ave (one change, between January and February). The Birch Ave case would put the applicant inside the area in January.
+- **Rule R does not settle it.** It selects the most recent record, which is the February renewal form, and that gives Mill Lane for February. It says nothing about January, and home visits are not consulted.
+- **No home visit records are supplied**, so they add nothing.
+
+Because January could be inside or outside the area, the records do not settle the question.
+
+UNDETERMINED
+
+FINAL ANSWER: UNDETERMINED

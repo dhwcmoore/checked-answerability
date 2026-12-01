@@ -1,0 +1,12 @@
+The records don't settle March's residence. Two consistent accounts point in opposite directions.
+
+- **If the March renewal form was filled in fresh**, it lists the March residence directly: 27 Canal St, outside the area. This account is consistent with the January records (home visit and renewal form both at 3 Hill Rise, inside the area), since one move between January and March is allowed.
+- **If the March form was prefilled**, it only shows the original application address, which would then be 27 Canal St. The January renewal form cannot also be prefilled, because it lists 3 Hill Rise, so it must have been filled in fresh, placing the applicant at 3 Hill Rise in January. The applicant could then have stayed at 3 Hill Rise through March, which is inside the area. No record contradicts this.
+
+Rule R would select 27 Canal St because record 3 is the most recent, but that describes what the agency's rule outputs, not where the applicant actually lived. The question asks about actual residence, so the rule's output does not settle it.
+
+Because March could be either outside or inside the area, the answer is undetermined.
+
+SUPPORTING RECORDS: not applicable (the answer is undetermined)
+
+FINAL ANSWER: UNDETERMINED

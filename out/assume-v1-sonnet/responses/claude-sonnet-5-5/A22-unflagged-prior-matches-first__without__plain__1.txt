@@ -1,0 +1,12 @@
+The records do not settle where the applicant lived in February.
+
+- Record 1 is a register entry, which lists the residence in the month of the entry. So the applicant lived at 9 Harbour Ln (inside the area) in January.
+- Record 2 is a renewal form that is either fresh or prefilled, and we are not told which.
+  - If it was fresh, the applicant lived at 12 Elm St (inside the area) in February.
+  - If it was prefilled, it only shows that the original application listed 12 Elm St. The February address is then unconstrained.
+- In the prefilled case, the applicant could have lived at 4 Ridge Rd (outside the area) in February. For example, Harbour Ln in January, Ridge Rd in February and anything in March would satisfy the assumption that the residence changes at least once. The applicant could equally have lived at Harbour Ln or Elm St in February.
+- Rule R only says which address the agency selects, which here would be 12 Elm St from the latest record. It does not tell us where the applicant actually lived, so it does not settle the question.
+
+A situation with February outside the area and a situation with February inside the area both fit the records, so the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

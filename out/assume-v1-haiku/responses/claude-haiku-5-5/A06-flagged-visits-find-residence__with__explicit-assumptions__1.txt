@@ -1,0 +1,6 @@
+The January home visit (record 1) found the applicant at 7 Birch Ave, which is inside the benefit area. The stated assumption holds that a home visit finds the applicant at the address where they live that month, so the applicant lived at 7 Birch Ave in January. That is inside the area, so the applicant did not live outside the area in January.
+
+The other records don't change this. The February visit (record 2) places the applicant at 15 Mill Lane in February, and the February renewal form (record 3) lists Birch Ave, which is consistent with it being prefilled from an original application listing Birch Ave. Neither bears on January, and Rule R is not needed because the assumption fixes January directly.
+
+SUPPORTING RECORDS: 1
+FINAL ANSWER: NO

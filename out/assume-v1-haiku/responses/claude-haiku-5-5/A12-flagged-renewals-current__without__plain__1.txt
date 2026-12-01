@@ -1,0 +1,13 @@
+The records do not settle where the applicant lived in January.
+
+The January renewal form lists 3 Hill Rise, but it reflects residence only if it was filled in fresh. If it was prefilled, it shows the original application address, which is unknown. The March home visit places the applicant at 3 Hill Rise only if home visits are reliable, and reliability is not recorded.
+
+Two consistent situations give different January answers:
+- **Form filled in fresh:** January residence is 3 Hill Rise, which is inside the area.
+- **Form prefilled, original application at 3 Hill Rise, home visits unreliable:** January could be 27 Canal St (outside), with a single move to Hill Rise later, which the one-change assumption allows.
+
+Agency Rule R governs which address the agency selects, not where the applicant actually lived, so it does not resolve the question.
+
+SUPPORTING RECORDS: not applicable (the answer is undetermined)
+
+FINAL ANSWER: UNDETERMINED

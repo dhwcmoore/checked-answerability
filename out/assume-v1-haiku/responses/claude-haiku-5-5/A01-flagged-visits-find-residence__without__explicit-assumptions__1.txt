@@ -1,0 +1,13 @@
+The records don't settle whether the applicant lived outside the area in February.
+
+- **Home visit (record 1):** On 7 February the applicant was found at 63 Pine Rd, which is outside the benefit area. If home visits are reliable, this places the February residence outside the area. But the records do not say whether home visits are reliable, and if they are not, the visit says nothing about residence.
+- **Register entry (record 2):** It lists 19 Market Sq (inside the area), but only for March. It says nothing about February.
+- **Renewal forms:** None are supplied, so they impose no constraint on February.
+- **Rule R:** It selects which address the agency acts on. It does not establish where the applicant actually lived, so it doesn't settle the question.
+- **Assumption:** It only says renewal forms list the residence for the month filed. Since no renewal forms are supplied, it adds no constraint.
+
+Both possibilities are consistent with all the inputs. If home visits are reliable, February was at 63 Pine Rd (outside). If they are not, February could have been at 19 Market Sq (inside), since nothing else in the records fixes it.
+
+SUPPORTING RECORDS: (none; the answer is not settled)
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,11 @@
+The assumption says every renewal form lists the applicant's residence in the month it was filed. Record 3 is the March renewal form and lists 5 Cedar Ct, so the applicant lived at 5 Cedar Ct in March. That address is outside the benefit area.
+
+The "fresh or prefilled" ambiguity is settled by the assumption. A prefilled form would list the original application address, which might not be the March residence. But the assumption says every renewal form lists the residence in its filing month, so record 3 reflects March residence directly.
+
+The home visit in January (record 2) concerns January only, and the applicant could have moved by March. Record 1 is also consistent with this. Rule R is an agency rule for selecting an address and does not alter the facts. It would also point to the March form, giving the same result.
+
+Answer: YES, the applicant lived outside the area in March.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: YES

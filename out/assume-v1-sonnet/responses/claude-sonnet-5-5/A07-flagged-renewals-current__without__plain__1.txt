@@ -1,0 +1,15 @@
+The question is whether the applicant lived outside the benefit area in February.
+
+Record 1 is a register entry for January. It tells us the applicant lived at 7 Birch Ave in January, but says nothing directly about February.
+
+Record 2 is a February renewal form listing 31 Quarry Rd. It is either fresh or prefilled, and the records do not say which:
+- If it was fresh, the applicant lived at 31 Quarry Rd in February, which is outside the area.
+- If it was prefilled, 31 Quarry Rd is the address on the original application. That says nothing about where the applicant actually lived in February. The applicant could have been at 7 Birch Ave, 31 Quarry Rd or 15 Mill Lane.
+
+No home visit records are supplied. The assumption that a visit finds the applicant at their address applies only to visits, and none are listed. Rule R selects an address for the agency's purposes, but it is not a rule about where the applicant actually lived, so it does not settle the question.
+
+The prefilled case leaves February open. The applicant could have stayed at 7 Birch Ave, which is inside the area, or been at an outside address. So the answer cannot be determined.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

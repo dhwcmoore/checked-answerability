@@ -1,0 +1,15 @@
+The records do not settle whether the applicant lived outside the area in January.
+
+The January renewal form lists 3 Hill Rise, which is inside the area. If that form was filled in fresh, the applicant lived at 3 Hill Rise in January. If it was prefilled, it shows the original application's address, and the records don't say what that was. So the form is consistent with either residence in January.
+
+The March home visit found the applicant at 3 Hill Rise. If visits are reliable, that places the applicant at Hill Rise in March. If they are not reliable, the visit tells us nothing. Either way it says nothing about January directly.
+
+Both possibilities remain consistent with all the records and assumptions:
+- **January at 3 Hill Rise:** the January form was filled in fresh, and the applicant stayed at Hill Rise through March.
+- **January at 27 Canal St:** the January form was prefilled from an original application listing 3 Hill Rise, and the applicant moved once to Hill Rise in February or March, which the one-change assumption allows.
+
+Since the January residence could be either inside or outside the area, the answer is undetermined. Rule R only states what the agency would select; it does not establish where the applicant actually lived.
+
+SUPPORTING RECORDS: not applicable, since the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

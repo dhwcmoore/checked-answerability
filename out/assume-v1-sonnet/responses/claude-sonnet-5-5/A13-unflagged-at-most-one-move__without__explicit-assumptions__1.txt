@@ -1,0 +1,12 @@
+The records do not settle where the applicant lived in January.
+
+- **Record 2** shows the applicant at 5 Cedar Ct in February, which is outside the area.
+- **Record 3** shows the applicant at 19 Market Sq in March, which is inside the area.
+- This February-to-March move already satisfies the assumption that the residence changes at least once. The assumption therefore puts no limit on January.
+- **Record 1** lists 19 Market Sq for January, but it is not known whether the form was filled in fresh or prefilled.
+  - If it was fresh, the applicant lived at 19 Market Sq in January, which is inside the area. This is consistent with the other records, because the applicant would have moved to Cedar Ct in February and back in March.
+  - If it was prefilled, the form only repeats the original application address, which would be 19 Market Sq. The applicant could then have lived at 5 Cedar Ct in January, which is outside the area. This is also consistent, because the applicant would have stayed at Cedar Ct until February and moved in March. The applicant could also have lived at 63 Pine Rd.
+
+Both a "inside" and an "outside" January fit all the records and rules. Rule R is only an agency selection rule and does not tell us where the applicant actually lived.
+
+FINAL ANSWER: UNDETERMINED

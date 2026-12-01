@@ -1,0 +1,9 @@
+The assumption we are told to accept is that a home visit finds the applicant at the address where the applicant lives that month. The March home visit (record 4) found the applicant at 19 Market Sq, so the applicant lived at 19 Market Sq in March. That address is inside the benefit area.
+
+Rule R would select the address on the most recent register entry or renewal form. That is the January renewal form, which lists 19 Market Sq, so it points the same way. It is not needed, though, because the assumption already settles March. Rule R also only says which address the agency selects, not where the applicant actually lived.
+
+So the applicant did not live outside the area in March.
+
+SUPPORTING RECORDS: 4
+
+FINAL ANSWER: NO

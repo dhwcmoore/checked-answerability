@@ -1,0 +1,9 @@
+The records do not settle where the applicant lived in March.
+
+Record 1 is a register entry for February listing 19 Market Sq, which is inside the benefit area. A register entry lists the residence for its month, so the applicant lived at 19 Market Sq in February.
+
+Record 2 is a home visit in February that found the applicant at 63 Pine Rd, which is outside the area. If home visits were reliable, that would put the applicant at Pine Rd in February, contradicting record 1. So in every consistent situation, home visits are unreliable and record 2 tells us nothing about residence.
+
+The assumption that residence changes at most once in the window allows March to be either 19 Market Sq (inside) or a move to an outside address. No record covers March: no register entry or renewal form for March is supplied, and Rule R only selects an address from the records. It does not establish where the applicant actually lived. So the question cannot be answered from the inputs.
+
+FINAL ANSWER: UNDETERMINED

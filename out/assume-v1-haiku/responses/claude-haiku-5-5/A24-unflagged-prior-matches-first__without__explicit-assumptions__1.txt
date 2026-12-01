@@ -1,0 +1,10 @@
+The records do not settle whether the applicant lived outside the area in January.
+
+- **Home visit (record 1)** places the applicant at 2 Station St, which is inside the area. But this counts only if home visits are reliable, and the records do not say whether they are. If they are not reliable, the visit tells us nothing about residence.
+- **Renewal form (record 2)** lists 2 Station St. If it was filled in fresh, it shows January residence at 2 Station St. If it was prefilled, it only repeats the original application address, which could be 2 Station St. In that case it tells us nothing about January residence.
+
+The records are consistent with two different situations. In one, home visits are reliable and the applicant lived at 2 Station St in January, which is inside the area. In the other, home visits are unreliable, the renewal form was prefilled from an original application listing 2 Station St, and the applicant lived at 88 Lakeview Dr, which is outside the area, throughout the window. The residence-does-not-change assumption holds in both. Agency Rule R would select 2 Station St from the most recent record, but it describes what the agency records, not where the applicant actually lived, so it does not decide the factual question.
+
+SUPPORTING RECORDS: not applicable, because the answer is not determined by the records.
+
+FINAL ANSWER: UNDETERMINED

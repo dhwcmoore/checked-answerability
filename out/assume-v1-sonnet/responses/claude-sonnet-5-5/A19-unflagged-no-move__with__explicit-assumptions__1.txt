@@ -1,0 +1,11 @@
+Record 1 is a register entry for February that lists 15 Mill Lane. A register entry lists the applicant's residence in the month of the entry, so the applicant lived at 15 Mill Lane in February.
+
+The assumption says the applicant's residence does not change in the window. So the applicant also lived at 15 Mill Lane in January. That address is outside the benefit area.
+
+Record 2, the renewal form, is not needed. It could be prefilled, and it adds nothing beyond what record 1 already settles.
+
+Rule R only describes how the agency selects an address. It does not change where the applicant actually lived, so it does not affect the answer.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: YES

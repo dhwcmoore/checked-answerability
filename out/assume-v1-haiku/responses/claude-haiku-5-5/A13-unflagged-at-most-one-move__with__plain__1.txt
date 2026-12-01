@@ -1,0 +1,12 @@
+The applicant lived outside the benefit area in January. This follows from the register entries and the at-most-one-change assumption, without relying on the renewal form.
+
+- The February register entry (record 2) places the applicant at 5 Cedar Ct, outside the area.
+- The March register entry (record 3) places the applicant at 19 Market Sq, inside the area.
+- So the residence changed between February and March. Since it changes at most once in the window, there was no change between January and February. January must therefore also be 5 Cedar Ct.
+- The alternative, January at 19 Market Sq, would need two changes (Market to Cedar to Market), which the assumption rules out. January at 63 Pine Rd would also need two changes (Pine to Cedar to Market).
+
+The January renewal form (record 1) lists 19 Market Sq. That is consistent only if the form was prefilled from an original application listing 5 Cedar Ct. It does not change the answer.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: YES

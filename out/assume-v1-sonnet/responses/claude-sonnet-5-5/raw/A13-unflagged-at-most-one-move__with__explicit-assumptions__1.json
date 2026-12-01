@@ -1,0 +1,38 @@
+{
+  "model": "claude-sonnet-5-5",
+  "id": "msg_011Chbny1y3QF3G2YoKznpc1",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSwwkKEAgUGAI4AUIIdGhpbmtpbmcSDKsmAXFuXeygQhA+RxoMFSEkWUoudiB5jfc1IjDAFitE+UVhZ/qNXJszg82Wwj7pwGswOaIGiOP5GyjvWc/0Qr3y5N96cI5Hqz55EKwq4AgYLdn4vLoFoKXX06d8vjjKJiE+JiBAFTpimtK99ZJObLzkV0WAt/8CWVc5i29jqaheFGFf6ctn8O7ETDnbr5q0DfubwvH6AYPQ3FrRm/5DZBNFQJYEaW7Bd+6vqp392M0GGlKrhF7GezaWlZbpcXM2dU3PA0skXxwxBxdmh7QnQXVf1EXQSKz5jzcbAS3lctBrtFnddlSNEKHpD3SvfLWQqaJWGdvh+3X7P7vpJ1/CGAmsypeFCceqVCym9OXY49zLxwCUYMbcYn/Z6l7CxiNQOr4DBAKU1Mp/k/k7W9dUarCbBYOadNTsc0DMNU+2GdT9za+ct0V11jQK4PBJlqRGyReotbdEb9QKiLp2PYLACJ7UWsw/v7vzdPWte5m2mm48WR4t3IbmS1NlMMxn/zIclxeLIJ+9mHbdvld+pKOeJgQIFAJTTVMj15dGkgDpo+p6scIQrSnPjxdkx2+4HYK+PesjdC3WVXFbZtdW5M6LG+Xc9QN019MZ9pfZWXK5+nYgqrvdmmDb573RslG3uFgm2JERs66ZuRSvbjSFeEo4DztJGOGlzwIZnGpz/8XpbXJrAQVgUXGS4BwX+SeQ19hstqgkzwfBvfZOu21qPrJI1f2OvyNjSluHWD2kefPnom6fmX5yyQLeI09Czgz3kC5nU6MRdRbBBBKR0O/9x3bbbERa+Qky1IMPc6sTpXSvBZIit48u6aAfJJSF9rVh2qYfibmBcs9LQvZ7psbAA41LnBM2dMTj79ZOorj4nTetIgv2dyQwtquU6po9RrDn1/x+Lm8FS74KdzBeLOOH0SBT/wXRQ9aIMvGcppn2IBzmLnsaHIh/9C8/m1pvE9Mk3R0SMTLKGpwuLe10smZTtA7Zh/g7Z8M/UmUgb/056pmqh7pjfBK9ovJZV1h1BatFB4Vvw+bfj93agHBLfObj/OHG7cr3213M8Uiu5lAFn7Bd8sCxztbS0usWSmPua4ZrOkgFDRhqmgbpdM/ZVhG9H7shvDq9F1PzbazMD4ug8vhUwvK89HAcRUCSJOuHi6RQ0tl3LiOeeL5q4WaIzBprSatAabek+efA2x7KXuiAOiVMSnrs70TIAtEI0jCG2n6oxy9YbQRH6ppgwssdgj50smHlSKbeN/J2DDba/f3YNdnpxmYWTYGfG7fdlawcDeYkmX7uzWU+gaZa7FpezT8+E5sL80fC2rmk0P+0J0ykk5xABBSsLwQDNGlZmE42rJDGlfIonVclE+38oUDBdedJEjPcKs3jwzpSEKXOd8s1uY9//ohE3OjAiekMYXNLkH4mjYeDpdJJy7uyU6j+ITTRqMJYcgmI2W883HxlavQW8dCvqmfnP6JLplyp2axUdOtmhqaKB5YEGQnCOj5DvfzUnVa0yQYJkGr8fhHhaP/S6pnoqY5KAJgJ4NVaJ1R6QmzQ0YwLU020CjVnkgGKn9jIv6BcotlxdfX9PZNJhrXxcGBPyaxrDryc3H0AqawViwSKTI2UGAE="
+    },
+    {
+      "type": "text",
+      "text": "The applicant lived outside the benefit area in January.\n\n- Record 2 is a register entry, so it gives the residence in February: 5 Cedar Ct.\n- Record 3 is a register entry, so it gives the residence in March: 19 Market Sq.\n- The residence therefore changed between February and March. That is the one change allowed in the window, so the applicant cannot have moved between January and February.\n- January's address must therefore be the same as February's: 5 Cedar Ct, which is outside the benefit area.\n- Record 1, the January renewal form listing 19 Market Sq, does not conflict with this. A fresh form would have to show the true January residence, so this form must have been prefilled from an original application that listed 19 Market Sq.\n\nSUPPORTING RECORDS: 2, 3\nFINAL ANSWER: YES"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 1029,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 504,
+    "output_tokens_details": {
+      "thinking_tokens": 235
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

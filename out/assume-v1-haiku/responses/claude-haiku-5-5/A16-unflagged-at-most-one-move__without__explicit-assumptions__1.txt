@@ -1,0 +1,12 @@
+The records don't settle whether the applicant lived outside the area in February.
+
+- **Record 1** (January register entry, 3 Hill Rise) and **record 3** (March register entry, 11 Fern Row) only fix the residence for January and March. Both addresses are inside the benefit area.
+- **Record 2** (February home visit, found at 11 Fern Row) would show February residence at Fern Row, which is inside the area, but only if home visits are reliable. The records don't say whether they are. If they are not reliable, the visit tells us nothing about February.
+- No renewal forms are supplied, so nothing else bears on February. Rule R selects the most recent register entry or renewal form, which concerns the agency's decision rather than the applicant's February residence, and it doesn't consult home visits.
+- The assumption that the residence changes at least once in the window is already satisfied by the move from Hill Rise in January to Fern Row in March.
+
+A situation in which February was 27 Canal St is consistent with all the records: January at Hill Rise, February at Canal St, March at Fern Row, with home visits unreliable. A situation in which February was at Fern Row or Hill Rise is also consistent. So the answer is undetermined.
+
+SUPPORTING RECORDS: (none; the records do not settle the answer)
+
+FINAL ANSWER: UNDETERMINED

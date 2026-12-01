@@ -1,0 +1,18 @@
+**Reasoning**
+
+- **Record 1 (January register, Quarry Rd):** The applicant lived outside the area in January.
+- **Record 2 (February home visit, Birch Ave):** This shows Birch Ave in February only if home visits are reliable, which the records do not say.
+- **Record 3 (March renewal, Birch Ave):** If the form was filled in fresh, it shows March residence as Birch Ave (inside). If it was prefilled, it only shows the original application address, which would then be Birch Ave. The records do not say which.
+
+Two situations remain consistent with all the records and the at-most-one-change assumption:
+
+1. **Form filled in fresh:** March is Birch Ave, which is inside the area. The answer is NO.
+2. **Form prefilled, so the original application is Birch Ave:** The home visit is unreliable, so February is not fixed. The applicant could be at Quarry Rd in February and March, with the single change occurring in January-to-February or not at all. March would then be outside the area. The answer is YES.
+
+(If the home visit were reliable, February would be Birch Ave, and since January was Quarry Rd, the one allowed change would have happened by February, so March would be Birch Ave. That would give NO. But the visit's reliability is unknown, so this does not settle the matter.)
+
+Because the records allow March to be both inside and outside the area, they do not settle the question.
+
+SUPPORTING RECORDS: N/A
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,11 @@
+The records do not settle where the applicant lived in March.
+
+- Record 1 is a register entry, which lists the residence in the month of the entry. So the applicant lived at 11 Fern Row in January.
+- The original application lists the first month's residence, which is also 11 Fern Row. This adds nothing about March.
+- Record 2 is a home visit in March that found the applicant at 27 Canal St. A visit only shows residence if home visits are reliable, and that is not recorded. If they are reliable, the applicant lived outside the area in March. If not, the visit says nothing, and the applicant could have lived at any of the three addresses in March, including the two inside the area.
+- No renewal forms are supplied.
+- Rule R would select 11 Fern Row, the most recent register entry. But it is only an agency rule for choosing an address, not a statement about where the applicant actually lived, so it does not answer the question.
+
+Both outcomes remain possible, so the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

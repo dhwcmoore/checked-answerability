@@ -1,0 +1,11 @@
+The records do not settle where the applicant lived in March.
+
+- **Outside in March is possible.** If the March renewal form (record 3) was filled in fresh, it shows 27 Canal St as the March residence. The applicant could have lived at 3 Hill Rise in January and moved to Canal St later, which is one change and so allowed.
+- **Inside in March is also possible.** Suppose the original application listed 27 Canal St and the March form was prefilled, so it only repeats the original address. The January renewal (record 2) lists 3 Hill Rise, so it cannot have been prefilled in this case. It must have been filled in fresh, which means the applicant lived at Hill Rise in January. The applicant could then have stayed at Hill Rise through March, which involves no move at all. Records 1, 2 and 3 are all consistent with this.
+- **Rule R does not help.** It only says which address the agency selects. It does not say where the applicant actually lived.
+
+Both situations fit the records and the assumption, so the answer is not determined.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

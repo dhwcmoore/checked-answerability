@@ -1,0 +1,12 @@
+The records do not settle whether the applicant lived outside the area in March.
+
+- **Register entry (January, 31 Quarry Rd):** January was outside the area.
+- **Home visit (February, at 7 Birch Ave):** If home visits are reliable, February was at Birch Ave. Since the residence changes at most once, March would then also be at Birch Ave, which is inside. This case is consistent with all records. If visits are unreliable, the visit tells us nothing about February.
+- **Renewal form (March, 7 Birch Ave):** If filled in fresh, March was at Birch Ave (inside). If prefilled, it shows the original application address, which could be any of the three addresses.
+
+Consider the case where home visits are unreliable and the March renewal was prefilled from an original application listing 31 Quarry Rd. This is consistent with the January register entry and with a single change or no change in residence, and it puts the applicant outside the area in March. The reliable-visit case, by contrast, puts the applicant inside in March. Both cases fit all the records and the one-change assumption, so March residence is not determined.
+
+Rule R only selects the address from the latest renewal form (Birch Ave). It describes what the agency would output, not where the applicant actually lived, so it does not settle the question.
+
+SUPPORTING RECORDS:
+FINAL ANSWER: UNDETERMINED

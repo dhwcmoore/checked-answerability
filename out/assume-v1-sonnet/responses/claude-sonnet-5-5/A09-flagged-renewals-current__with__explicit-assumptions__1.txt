@@ -1,0 +1,8 @@
+The March renewal form (record 3) lists 5 Cedar Ct. The assumption says every renewal form lists the applicant's residence in the month it was filed, and that holds whether the form was filled in fresh or prefilled. So the applicant lived at 5 Cedar Ct in March. 5 Cedar Ct is outside the benefit area, so the answer is YES.
+
+Rule R is not needed. It selects an address for the agency's purposes and does not change where the applicant actually lived. The January home visit concerns January and does not bear on March.
+
+One check: the assumption applies to the March form, which was received on 16 March, so it was filed in March.
+
+SUPPORTING RECORDS: 3
+FINAL ANSWER: YES

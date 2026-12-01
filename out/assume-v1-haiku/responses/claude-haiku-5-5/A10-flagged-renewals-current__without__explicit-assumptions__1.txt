@@ -1,0 +1,10 @@
+The records do not settle where the applicant lived in March.
+
+- **Renewal form (record 3)** is the only record that speaks directly to March. If it was filled in fresh, it lists 40 Orchard Way (inside the area). If it was prefilled, it copies the original application's address, which could be 88 Lakeview Dr (outside). The records don't say which, so this doesn't settle March.
+- **Register entry (record 2)** covers February, not March.
+- **Home visit (record 1)** covers January, not March. Its reliability is unrecorded, so it says nothing about March either way.
+- **Rule R** determines which address the agency selects. It doesn't establish where the applicant actually lived, so it can't answer the question.
+
+A consistent situation exists in which the March renewal was prefilled with Lakeview from the original application, and another in which it was filled in fresh at Orchard Way. The first has March outside the area and the second has it inside, so the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

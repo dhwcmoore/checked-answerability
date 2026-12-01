@@ -1,0 +1,8 @@
+The January residence follows from the February register entry and the assumption that residence does not change during the window.
+
+Record 1 is a register entry for February, and a register entry lists the applicant's residence in the month of the entry. It lists 15 Mill Lane, which is outside the benefit area. Since the applicant's residence does not change in the window, the applicant also lived at 15 Mill Lane in January, so the applicant lived outside the area in January.
+
+Record 2, the February renewal form, also lists 15 Mill Lane. It is consistent with this but not needed, because it either reflects February residence directly (if filled in fresh) or the original application address (if prefilled), and the records do not settle which. Rule R and the home-visit rule are not needed, since the register entry alone settles the answer.
+
+SUPPORTING RECORDS: 1
+FINAL ANSWER: YES

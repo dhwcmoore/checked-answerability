@@ -1,0 +1,14 @@
+The records do not settle whether the applicant lived outside the area in January.
+
+- Record 1 is a register entry, which lists the residence in the month of the entry. So the applicant lived at 15 Mill Lane in February, which is outside the area.
+- Record 2 is a renewal form that lists 15 Mill Lane. It may have been filled in fresh, in which case it confirms February. It may have been prefilled, in which case it only repeats the original application address. Either way it tells us nothing about January beyond what record 1 already shows.
+- The assumption is that the residence changes at most once in the window. This leaves several possibilities for January:
+  - 15 Mill Lane, with no move, which is outside the area.
+  - 31 Quarry Rd, with a move to Mill Lane in February, which is outside the area.
+  - 7 Birch Ave, with a move to Mill Lane in February and no further move, which is inside the area.
+
+All three are consistent with the records, and they give different answers. No supplied record rules out the Birch Ave case.
+
+Rule R is not needed, since the question is about where the applicant actually lived, not which address the agency selects.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,6 @@
+The applicant lived at one address for all three months, since residence does not change in the window. The February register entry (record 1) lists 19 Market Sq, and a register entry lists the applicant's residence in its month. So the applicant lived at 19 Market Sq in February, and therefore in March as well. That address is inside the benefit area, so the applicant did not live outside the area in March.
+
+The February home visit (record 2) found the applicant at 63 Pine Rd, which is outside the area. However, a home visit only reflects residence when home visits are reliable, and their reliability is not recorded. The visit therefore cannot overturn the register entry. Rule R would also select the register entry's address, since home visits are not consulted under it.
+
+SUPPORTING RECORDS: 1
+FINAL ANSWER: NO

@@ -1,0 +1,7 @@
+The February home visit (record 1) found the applicant at 63 Pine Rd. The assumption that a home visit finds the applicant at the address where they live that month holds in every situation, so the applicant lived at 63 Pine Rd in February. That address is outside the benefit area.
+
+The records do not depend on whether home visits are reliable, because the assumption already fixes the February address. The March register entry (record 2) concerns a different month and does not affect February.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: YES

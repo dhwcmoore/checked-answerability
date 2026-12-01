@@ -1,0 +1,9 @@
+The January home visit (record 1) is the only record that bears on January directly. It places the applicant at 5 Cedar Ct, which is outside the benefit area. But a home visit counts as evidence of residence only if home visits are reliable, and the records do not say whether they are. If they are unreliable, record 1 says nothing about January.
+
+No other supplied record covers January. The February register entry (record 2) gives the February address, and the March home visit (record 3) gives the March address. Rule R selects the most recent register entry or renewal form, but that determines the rule's output, not the actual January residence. No renewal form is supplied, so the assumption that renewal forms list the residence in their filing month does not help with January.
+
+A situation in which home visits are unreliable and the applicant lived at 19 Market Sq in January is consistent with every record and assumption. A situation in which home visits are reliable and the applicant lived at 5 Cedar Ct in January is also consistent. The records therefore do not settle whether the applicant lived outside the area in January.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

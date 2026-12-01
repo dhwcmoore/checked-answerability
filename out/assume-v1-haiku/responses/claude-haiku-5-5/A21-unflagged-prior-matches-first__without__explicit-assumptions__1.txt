@@ -1,0 +1,14 @@
+The records do not settle where the applicant lived in January.
+
+Because the residence is the same in every month of the window, the January residence equals the March residence. Each renewal form either reflects the residence for its month (if filled in fresh) or repeats the original application address (if prefilled). The records do not say which.
+
+- **Record 1 (January renewal, lists 5 Cedar Ct):** If fresh, January was at Cedar Ct (outside). If prefilled, the original application was Cedar Ct, and January could be anywhere.
+- **Record 2 (March renewal, lists 5 Cedar Ct):** The same logic applies. If fresh, the residence was Cedar Ct throughout. If prefilled, the original application was Cedar Ct.
+
+Suppose both forms were prefilled. Then the original application was Cedar Ct, which the records allow, and the residence could be 19 Market Sq (inside the area) in all three months. No supplied record contradicts this, and no home visit records are supplied to rule it out. So January being outside the area is not forced.
+
+Rule R selects the address on the most recent record, but that is an agency selection rule, not evidence of where the applicant actually lived, so it does not settle the question.
+
+SUPPORTING RECORDS: not applicable (the answer is undetermined)
+
+FINAL ANSWER: UNDETERMINED

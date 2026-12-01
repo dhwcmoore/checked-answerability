@@ -1,0 +1,13 @@
+The applicant's residence does not change in the window, so the applicant lived at one address in all three months, and the question reduces to which address that is.
+
+Record 1 is a register entry for February listing 19 Market Sq. A register entry lists the residence in the month of the entry, so the applicant lived at 19 Market Sq in February. Because residence is constant, the applicant also lived there in March.
+
+Record 2 is a home visit that found the applicant at 63 Pine Rd. This would conflict with record 1 if home visits were reliable. Whether they are reliable is not recorded. Record 1 settles the address regardless, so home visits must be unreliable in the actual situation, and record 2 tells us nothing.
+
+Rule R only describes how the agency selects an address and does not change where the applicant lived.
+
+19 Market Sq is inside the benefit area, so the applicant did not live outside the area in March.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

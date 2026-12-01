@@ -1,0 +1,7 @@
+The February renewal form lists 12 Elm St, and the January register entry lists 9 Harbour Ln. The assumption that the original application lists the first month's residence, combined with the January register entry, means the original application lists 9 Harbour Ln.
+
+A prefilled renewal form would list the original application address, which is 9 Harbour Ln. The February form lists 12 Elm St, so it cannot have been prefilled. It must have been filled in fresh, so it lists the applicant's actual February residence: 12 Elm St. That address is inside the benefit area, so the applicant did not live outside the area in February.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

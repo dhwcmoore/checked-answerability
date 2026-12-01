@@ -1,0 +1,11 @@
+The applicant lived outside the benefit area in January.
+
+- Record 2 is a register entry, and register entries list the residence in the month of the entry. So in February the applicant lived at 5 Cedar Ct.
+- Record 3 is a register entry, so in March the applicant lived at 19 Market Sq.
+- The residence therefore changed between February and March. The assumption allows at most one change in the window, so there was no change between January and February. January was therefore also 5 Cedar Ct, which is outside the benefit area.
+- Record 1, the January renewal form, lists 19 Market Sq. If it had been filled in fresh, it would show the applicant living at Market Sq in January, which would require a second change and is ruled out. So it must have been prefilled, and the address on the original application was therefore 19 Market Sq. This does not conflict with the conclusion.
+- Rule R is not needed to settle the question.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: YES

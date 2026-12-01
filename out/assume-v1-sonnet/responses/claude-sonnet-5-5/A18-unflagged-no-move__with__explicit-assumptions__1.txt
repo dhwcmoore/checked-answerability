@@ -1,0 +1,13 @@
+The applicant's residence is the same in every month of the window, so the address in March is the address in February.
+
+Record 1 is a register entry. Register entries list the residence in the month of the entry, so the applicant lived at 19 Market Sq in February.
+
+Record 2 is a home visit, which finds the applicant at 63 Pine Rd. A visit is only informative when home visits are reliable, and that is not recorded. If visits are reliable, the applicant lived at 63 Pine Rd in February. That conflicts with the register entry, and the constant-residence assumption means that situation cannot occur. So visits must be unreliable, and the visit says nothing about residence.
+
+Record 1 therefore settles it. The applicant lived at 19 Market Sq in February and, with no change in the window, also in March. 19 Market Sq is inside the benefit area, so the applicant did not live outside the area in March.
+
+Rule R is not needed, since it only describes an agency's selection method and does not bear on where the applicant actually lived.
+
+SUPPORTING RECORDS: 1, 2
+
+FINAL ANSWER: NO

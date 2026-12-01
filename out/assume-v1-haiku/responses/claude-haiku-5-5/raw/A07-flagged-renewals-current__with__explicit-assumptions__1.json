@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011ChbnHuktE4sdxVF99Z8xb",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+    },
+    {
+      "type": "text",
+      "text": "The February renewal form (record 2) lists 31 Quarry Rd. Under the stated assumption, every renewal form lists the applicant's residence in the month it was filed. The form was received on 25 February, so it was filed in February, and it therefore gives the February residence as 31 Quarry Rd. That address is outside the benefit area.\n\nThe fresh-or-prefilled question does not matter here. If the form had been prefilled, it would list the original application address, but the assumption already fixes the listed address as the February residence. The January register entry (record 1) concerns January only and does not bear on February.\n\nSUPPORTING RECORDS: 2\nFINAL ANSWER: YES"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 1000,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 559,
+    "output_tokens_details": {
+      "thinking_tokens": 342
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

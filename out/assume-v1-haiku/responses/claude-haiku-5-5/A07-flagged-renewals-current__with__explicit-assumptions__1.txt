@@ -1,0 +1,6 @@
+The February renewal form (record 2) lists 31 Quarry Rd. Under the stated assumption, every renewal form lists the applicant's residence in the month it was filed. The form was received on 25 February, so it was filed in February, and it therefore gives the February residence as 31 Quarry Rd. That address is outside the benefit area.
+
+The fresh-or-prefilled question does not matter here. If the form had been prefilled, it would list the original application address, but the assumption already fixes the listed address as the February residence. The January register entry (record 1) concerns January only and does not bear on February.
+
+SUPPORTING RECORDS: 2
+FINAL ANSWER: YES

@@ -1,0 +1,9 @@
+The assumption says every renewal form lists the applicant's residence in the month it was filed. Record 1 is the January renewal form and lists 2 Station St, so the applicant lived at 2 Station St in January. That address is inside the benefit area, so the applicant did not live outside the area in January.
+
+This holds whether the form was filled in fresh or prefilled. Under the assumption, the form's listed address is the January residence either way.
+
+Rule R is an agency selection rule and does not describe where the applicant actually lived, so it does not affect this.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

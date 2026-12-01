@@ -1,0 +1,9 @@
+February was not spent at 27 Canal St. The records place the applicant at 3 Hill Rise in January (record 1) and at 11 Fern Row in March (record 3). Both are inside the benefit area.
+
+The assumption says the residence changes at most once in the window. If February were at Canal St (outside), the applicant would move Hill Rise → Canal St → Fern Row, which is two changes. So February must be either Hill Rise or Fern Row, both inside the area.
+
+The February home visit (record 2) points to Fern Row, which is consistent with this, but the answer does not depend on it. Whether home visits are reliable is unrecorded, so the visit is not needed. Rule R and the renewal-form rules are not needed either.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: NO

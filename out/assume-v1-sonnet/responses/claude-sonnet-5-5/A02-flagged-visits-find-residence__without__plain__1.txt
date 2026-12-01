@@ -1,0 +1,11 @@
+The records and assumptions do not settle February, so the answer is UNDETERMINED.
+
+- **March.** The assumption says every renewal form lists the residence in the month it was filed. So Record 2 puts the applicant at 27 Canal St in March, whether the form was fresh or prefilled.
+- **February, if home visits are reliable.** Record 1 would place the applicant at 3 Hill Rise, inside the area. This fits the other facts: Hill Rise in February, Canal St in March, which is a change.
+- **February, if home visits are not reliable.** Record 1 says nothing. The applicant could have been at 27 Canal St in February, with an earlier move in January to satisfy the "at least one change" assumption. That scenario is consistent with everything given. A February address inside the area is also consistent.
+- **Reliability.** It is not recorded, so we cannot choose between these cases.
+- **Rule R.** It is only an agency selection rule and does not describe where the applicant actually lived.
+
+Both an outside-area and an inside-area February are consistent with the inputs.
+
+FINAL ANSWER: UNDETERMINED

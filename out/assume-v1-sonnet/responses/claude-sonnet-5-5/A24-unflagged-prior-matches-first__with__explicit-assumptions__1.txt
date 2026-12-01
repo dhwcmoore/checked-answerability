@@ -1,0 +1,11 @@
+The applicant did not live outside the area in January. Record 2 alone settles this, once the assumption is applied.
+
+- Record 1, the home visit, found the applicant at 2 Station St. It only counts if home visits are reliable, and that is not recorded, so it cannot be relied on here.
+- Record 2, the January renewal form, lists 2 Station St. It was either filled in fresh or prefilled, and the records do not say which.
+  - If it was filled in fresh, it lists the January residence, so the applicant lived at 2 Station St in January.
+  - If it was prefilled, it lists the address on the original application. The assumption says the original application lists the residence of the first month in the window, which is January. So the applicant again lived at 2 Station St in January.
+
+Either way, the January residence is 2 Station St, which is inside the benefit area. Rule R is not needed, since the question asks where the applicant lived, not which address the agency would select.
+
+SUPPORTING RECORDS: 2
+FINAL ANSWER: NO

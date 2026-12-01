@@ -1,0 +1,11 @@
+The assumption that every renewal form lists the applicant's residence in the month it was filed settles this question.
+
+Record 1 is the January renewal form, which lists 3 Hill Rise. Under that assumption, the applicant lived at 3 Hill Rise in January. This holds whether the form was filled in fresh or prefilled. (If it was prefilled, it would show the original application address, but the assumption says it still matches January's residence.)
+
+3 Hill Rise is inside the benefit area, so the applicant did not live outside the area in January.
+
+Record 2, the home visit, is not needed. Its reliability is unknown, and the answer does not depend on it.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

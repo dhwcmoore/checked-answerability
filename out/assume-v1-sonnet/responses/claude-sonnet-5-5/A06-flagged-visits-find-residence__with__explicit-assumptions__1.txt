@@ -1,0 +1,11 @@
+The assumption says a home visit finds the applicant at the address where they live that month, and this holds in every situation considered. So the home visits are effectively reliable, whatever the unrecorded reliability flag says.
+
+Record 1 is the January home visit, which found the applicant at 7 Birch Ave. So the applicant lived at 7 Birch Ave in January. That address is inside the benefit area, so the applicant did not live outside the area in January.
+
+Record 2 and record 3 concern February and do not affect January. Rule R is about selecting an address for the agency and does not change where the applicant actually lived.
+
+The answer is NO.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

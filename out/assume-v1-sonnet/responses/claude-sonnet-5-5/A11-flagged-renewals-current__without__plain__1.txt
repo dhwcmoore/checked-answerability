@@ -1,0 +1,12 @@
+The records do not settle where the applicant lived in February.
+
+- **Record 2 (February renewal, 27 Canal St):** If the form was filled in fresh, the applicant lived at 27 Canal St in February, which is outside the area. If it was prefilled, it only shows that the original application listed 27 Canal St. In that case it says nothing about where the applicant actually lived in February.
+- **Record 1 (January renewal, 11 Fern Row):** This is consistent with the prefilled case for February. If the original application listed 27 Canal St, the January form cannot be prefilled, so it was filled in fresh and the applicant lived at 11 Fern Row in January.
+- **Record 3 (March home visit):** The assumption says the visit found the applicant where the applicant lived in March, so the applicant lived at 27 Canal St in March. This says nothing about February.
+- **Rule R:** This is an agency selection rule. It does not describe where the applicant actually lived, so it does not help.
+
+Here is a situation that fits every record and rule. The original application lists 27 Canal St. The January form is fresh, with the applicant at 11 Fern Row. The February form is prefilled. The applicant lived at 3 Hill Rise in February and moved to 27 Canal St in March. In that case the applicant lived inside the area in February.
+
+The other reading, a fresh February form, puts the applicant at 27 Canal St, outside the area. Both outcomes are possible, so the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

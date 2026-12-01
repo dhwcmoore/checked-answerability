@@ -1,0 +1,11 @@
+The records settle the question as NO, without relying on Rule R or the renewal form.
+
+- **January:** Record 2 is a register entry that lists 4 Ridge Rd, outside the area, for the month of January. A register entry lists the residence for its month, so the applicant lived outside the area in January.
+- **February:** Record 3 is a register entry that lists 9 Harbour Ln, inside the area, for February.
+- **March:** The applicant moved from Ridge Rd (outside) to Harbour Ln (inside) between January and February. The assumption that residence changes at most once in the window means there can be no second move, so the applicant stayed at Harbour Ln in March.
+
+Record 1, the January renewal form, is consistent with this but is not needed, since its address could be either a fresh entry or the original application's address. Rule R only selects which address the agency uses. It does not establish where the applicant actually lived, so it does not affect the answer.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: NO

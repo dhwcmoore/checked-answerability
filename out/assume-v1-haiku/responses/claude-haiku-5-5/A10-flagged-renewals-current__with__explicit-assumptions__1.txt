@@ -1,0 +1,9 @@
+The March renewal form (record 3) lists 40 Orchard Way. Under the assumption that every renewal form lists the applicant's residence in the month it was filed, the applicant lived at 40 Orchard Way in March. That address is inside the benefit area, so the applicant did not live outside the area in March.
+
+This holds whether the form was filled in fresh or prefilled. If it was prefilled, it lists the original application address, and the assumption then requires that address to be Orchard Way. Either way, March residence is Orchard Way.
+
+The other records do not change this. The home visit (record 1) concerns January, and the register entry (record 2) concerns February. Rule R is about which address the agency selects, not where the applicant actually lived, so it does not bear on the question.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: NO

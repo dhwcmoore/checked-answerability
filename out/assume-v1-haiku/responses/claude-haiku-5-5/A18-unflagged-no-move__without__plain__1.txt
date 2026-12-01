@@ -1,0 +1,11 @@
+The records do not settle where the applicant lived in March.
+
+- **February is settled as inside the area.** The register entry (record 1) lists 19 Market Sq for February, and register entries state residence for their month.
+- **The home visit (record 2) conflicts with that.** It places the applicant at 63 Pine Rd in February. If home visits were reliable, February would be Pine Rd, contradicting the register. So home visits must be unreliable in this situation, and the visit tells us nothing about residence.
+- **Rule R does not answer the question.** It selects the address on the most recent register entry or renewal form, which is 19 Market Sq. That tells us what the agency would select, not where the applicant actually lived in March.
+- **No record covers March.** No renewal form is supplied, and renewal forms are the only other records that state a residence for a month other than February.
+- **The one-change assumption does not settle March.** If the applicant lived at Market Sq in January and February, a single change in March could put them outside the area, but the assumption also allows them to stay at Market Sq through March. Both are consistent with the records.
+
+SUPPORTING RECORDS: not applicable, since the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

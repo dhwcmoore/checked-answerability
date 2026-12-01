@@ -1,0 +1,10 @@
+The question is whether the applicant lived outside the area in March. Outside the area means 27 Canal St.
+
+Record 2 is a home visit in March that found the applicant at 27 Canal St. Home visits are only informative when they are reliable, and the records do not say whether they are. However, the assumptions say that a home visit finds the applicant at the address where the applicant lives that month. That assumption holds in every situation considered, so it overrides the open question of reliability. The applicant therefore lived at 27 Canal St in March, which is outside the benefit area.
+
+Record 1 shows the applicant at 11 Fern Row in January. This is consistent with moving to 27 Canal St by March, since the applicant could have lived at different addresses in different months. Rule R is an agency selection rule about which address to pick. It does not describe where the applicant actually lived, so it does not change the factual answer.
+
+Answer: YES.
+
+SUPPORTING RECORDS: 2
+FINAL ANSWER: YES

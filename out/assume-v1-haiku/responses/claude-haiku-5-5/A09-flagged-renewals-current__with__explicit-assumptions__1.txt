@@ -1,0 +1,7 @@
+The March renewal form (record 3) lists 5 Cedar Ct. Normally a renewal form might have been prefilled from the original application, which could show a different address. But the accepted assumption states that every renewal form lists the applicant's residence in the month it was filed. This form was filed on 16 March, so it gives the March residence: 5 Cedar Ct, which is outside the benefit area.
+
+The home visit (record 2) concerns January, not March, so it does not bear on this question. Rule R also points to record 3 as the most recent renewal form, which gives the same address, so it is consistent with the answer.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: YES

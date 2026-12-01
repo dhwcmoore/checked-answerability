@@ -1,0 +1,15 @@
+The applicant's residence does not change in the window, so the applicant lived at the same address in January, February and March. The question is which address that was.
+
+Record 1 is a register entry, and a register entry lists the residence in its month. It lists 31 Quarry Rd for January. Because the residence is constant, the applicant lived at 31 Quarry Rd in March too. That address is outside the benefit area.
+
+Records 2 and 3 conflict with this only if they are taken as evidence of residence.
+- Record 2, the home visit, is informative only if visits are reliable, and that is not recorded. Since record 1 settles January, a reliable visit would contradict it, so visits must be unreliable. The visit therefore says nothing.
+- Record 3, the renewal form, lists 7 Birch Ave. If filled in fresh, it would say the applicant lived at 7 Birch Ave in March, which contradicts record 1. So it must have been prefilled, and 7 Birch Ave is then the original application address, which is consistent with everything.
+
+Rule R selects the address on the most recent register entry or renewal form, which would be 7 Birch Ave from record 3. But rule R is an agency selection rule and does not describe where the applicant actually lived. The question asks where the applicant lived, so the record-to-residence relations govern the answer.
+
+The register entry is a definite statement of residence with no uncertainty. Given the constant residence, the applicant lived at 31 Quarry Rd throughout, including March. The other records are consistent with this under the scenarios where visits are unreliable and the renewal was prefilled. Every consistent situation therefore has the applicant outside the area in March.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: YES

@@ -1,0 +1,12 @@
+The records don't settle whether the applicant lived outside the area in February.
+
+- **Record 1** (register entry, January) gives 9 Harbour Ln. It bears only on January, so it says nothing directly about February.
+- **Record 2** (renewal form, February) lists 12 Elm St. If the form was filled in fresh, February's residence was 12 Elm St, which is inside the area. If it was prefilled, it shows the original application address, which the records leave open. That address could be 4 Ridge Rd, outside the area, and a February residence at Ridge Rd would still fit the rule that the residence changes at least once (January at Harbour Ln, then a change).
+- **Rule R** selects the address on the most recent record, which would be 12 Elm St. It is an agency selection rule, not a relation between records and actual residence, so it cannot establish where the applicant lived.
+- **Home visits** are not recorded, so they add nothing.
+
+Both an inside answer (fresh form, February at Elm St) and an outside answer (prefilled form, original address 4 Ridge Rd) are consistent with every record, rule and assumption.
+
+SUPPORTING RECORDS: not applicable, since the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

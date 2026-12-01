@@ -1,0 +1,11 @@
+The applicant lived inside the benefit area in January, so the answer is NO.
+
+The January renewal form (record 2) lists 2 Station St. There are two possibilities for how it was filled in:
+- If it was filled in fresh, it lists the January residence directly, which is 2 Station St.
+- If it was prefilled, it lists the original application address. The assumption says the original application lists the residence of the first month in the window, which is January. So the form again reflects the January residence, 2 Station St.
+
+Either way, January was at 2 Station St, which is inside the benefit area. The home visit (record 1) is not needed, and its reliability does not matter, because the renewal form settles the answer on its own.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

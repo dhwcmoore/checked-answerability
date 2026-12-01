@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011ChbnFdBvtMxDDL3sSbU6m",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+    },
+    {
+      "type": "text",
+      "text": "The only record that bears on January is Record 1, a home visit that found the applicant at 5 Cedar Ct, which is outside the benefit area. Under the rules, that visit shows January residence only if home visits are reliable, and the records do not say whether they are.\n\nRecords 2 and 3 do not settle reliability. Record 2 is a February register entry, and Record 3 is a March home visit. Both show Market Sq (inside the area), but they concern February and March, not January. Their content is consistent with reliable visits and with unreliable visits alike.\n\nRule R does not help. It only selects which address the agency uses, and it does not give evidence of where the applicant actually lived.\n\nBoth possibilities remain consistent with every supplied record:\n- If home visits are reliable, January was at Cedar Ct, outside the area.\n- If home visits are not reliable, Record 1 says nothing about January, and January could have been at Market Sq, inside the area.\n\nNo supplied record fixes January's residence, so the question is not settled.\n\nSUPPORTING RECORDS: N/A\n\nFINAL ANSWER: UNDETERMINED"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 1002,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 921,
+    "output_tokens_details": {
+      "thinking_tokens": 561
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

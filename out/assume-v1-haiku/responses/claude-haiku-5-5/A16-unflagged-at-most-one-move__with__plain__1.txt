@@ -1,0 +1,11 @@
+The applicant did not live at 27 Canal St (outside the area) in February, because the assumption that residence changes at most once in the window rules it out.
+
+The register entries are the most direct evidence. Record 1 places the applicant at 3 Hill Rise (inside) in January, and record 3 places them at 11 Fern Row (inside) in March. Both are inside the benefit area, and they are different addresses, so the residence changed at least once between January and March.
+
+If February had been at 27 Canal St, the applicant would have moved from Hill Rise to Canal St and then from Canal St to Fern Row, which is two changes. The assumption allows at most one change, so February cannot have been Canal St. February must have been either 3 Hill Rise or 11 Fern Row, both inside the area.
+
+The home visit (record 2) is not needed for this conclusion. It is consistent with February at Fern Row, but its reliability is unrecorded, and it is not required to settle the answer.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: NO

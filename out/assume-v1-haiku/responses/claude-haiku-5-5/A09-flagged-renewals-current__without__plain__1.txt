@@ -1,0 +1,12 @@
+The records do not settle where the applicant lived in March.
+
+Record 3 is the March renewal form, which lists 5 Cedar Ct (outside the area). Under the relation rules, that form reflects March residence only if it was filled in fresh. If it was prefilled, it lists the original application address, which might be 19 Market Sq (inside the area). The records don't say which, so record 3 alone does not settle the question.
+
+Record 1 (the January renewal form) and record 2 (the January home visit) concern January only. Nothing in the supplied records or assumptions links January residence to March residence, so they cannot fix March.
+
+Rule R would select Cedar Ct because it is the most recent record. But Rule R describes which address the agency selects, not where the applicant actually lived, so it does not answer the question.
+
+Since the March form could be either fresh (outside) or prefilled (unknown), the answer is UNDETERMINED.
+
+SUPPORTING RECORDS:
+FINAL ANSWER: UNDETERMINED

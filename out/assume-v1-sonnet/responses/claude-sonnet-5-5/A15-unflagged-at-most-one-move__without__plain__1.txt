@@ -1,0 +1,11 @@
+The records do not settle where the applicant lived in February.
+
+- Record 1 is a register entry, so the applicant lived at 63 Pine Rd in January (outside the area).
+- Record 3 is a register entry, so the applicant lived at 5 Cedar Ct in March (outside the area).
+- Record 2 lists 63 Pine Rd, which conflicts with the March residence of 5 Cedar Ct. So the renewal form must have been prefilled, and the original application lists 63 Pine Rd. This does not tell us anything about February.
+- The assumption that the residence changes at least once is already met by the move from Pine Rd to Cedar Ct.
+- Rule R points to Cedar Ct, the most recent register entry or renewal form. It only selects an address for the agency's purposes and does not say where the applicant lived in February.
+
+No record covers February. The applicant could have been at 63 Pine Rd or 5 Cedar Ct (outside the area), or at 19 Market Sq (inside the area). All three are consistent with the records and the assumption, so the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

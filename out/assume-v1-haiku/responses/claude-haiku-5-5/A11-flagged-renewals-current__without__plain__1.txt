@@ -1,0 +1,16 @@
+The records don't settle where the applicant lived in February.
+
+- **Record 2 (February renewal form, lists 27 Canal St)** supports Canal St only if the form was filled in fresh. If it was prefilled, it shows the original application address, which the records don't identify, so it doesn't establish February's residence by itself.
+- **Record 1 (January renewal form, lists 11 Fern Row)** doesn't reach February. It is consistent with either a fresh or prefilled form.
+- **Record 3 (March home visit at Canal St)** concerns March only, and whether home visits are reliable is not recorded.
+- **Agency rule R** selects an address for the agency's purposes. It doesn't establish where the applicant actually lived.
+
+Both answers are consistent with all the records:
+- **Canal St in February:** January fresh (Fern Row), February fresh (Canal St), original application at Fern Row or Hill Rise, and home visits reliable or not.
+- **Hill Rise in February:** January fresh (Fern Row), February prefilled with the original application at Canal St, February residence Hill Rise, and home visits unreliable.
+
+Since the records allow the applicant to have lived either outside or inside the area in February, the answer is undetermined.
+
+SUPPORTING RECORDS: (none; the records do not settle the answer)
+
+FINAL ANSWER: UNDETERMINED

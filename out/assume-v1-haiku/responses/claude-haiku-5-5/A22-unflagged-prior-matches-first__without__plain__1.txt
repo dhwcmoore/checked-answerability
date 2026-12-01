@@ -1,0 +1,12 @@
+The February renewal form lists 12 Elm St, which is inside the benefit area, but whether that reflects February's residence depends on how the form was completed, and the records don't say.
+
+- **If the form was filled in fresh**, it lists the February residence, so the applicant lived at 12 Elm St (inside) in February.
+- **If the form was prefilled**, it lists the original application address, so the original application shows 12 Elm St. The form then says nothing about February's residence. The applicant could have lived at 4 Ridge Rd (outside) in February, which fits the January record (9 Harbour Ln) and the assumption that residence changes at least once.
+
+The January register entry covers only January. No home visits are recorded, so they cannot settle the question. Rule R would select 12 Elm St because the renewal form is the most recent record, but it is an agency selection rule, not evidence of where the applicant actually lived.
+
+Both possibilities remain consistent with all the records and assumptions, so the question is not settled.
+
+SUPPORTING RECORDS: not applicable, since the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

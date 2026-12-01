@@ -1,0 +1,5 @@
+The January renewal form (record 1) lists 2 Station St. The assumption that every renewal form lists the applicant's residence in the month it was filed means the January residence is 2 Station St, which is inside the benefit area. The prefilled-form rule does not change this. A prefilled form would list the original application's address, but the assumption requires that address to be the January residence, so any situation where a prefilled January form pointed to 88 Lakeview Dr is excluded. Rule R and the home-visit rules are not needed, since record 1 settles January directly.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

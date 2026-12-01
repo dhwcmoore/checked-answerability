@@ -1,0 +1,7 @@
+The applicant lived at 7 Birch Ave in January. Record 1 is a register entry, and a register entry lists the applicant's residence in the month of the entry. The assumption that residence does not change during the window means the applicant was also at 7 Birch Ave in February and March. Birch Ave is inside the benefit area, so the applicant did not live outside the area in March.
+
+The other records do not change this. The March renewal form (record 3) lists 31 Quarry Rd, but it either reflects the March address if filled in fresh, which would contradict the January register entry under the constancy assumption, or it was prefilled from the original application. Either way, it does not override the register entry plus the constancy assumption. The February home visit (record 2) finding the applicant at Quarry Rd would also conflict with constancy, so it implies home visits were unreliable in this situation. Rule R would select the March renewal form, but Rule R is an agency selection procedure, not evidence of where the applicant actually lived.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: NO

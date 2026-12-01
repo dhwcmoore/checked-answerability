@@ -1,0 +1,10 @@
+The question is whether the applicant lived outside the benefit area in March.
+
+Record 2 is a home visit in March that found the applicant at 27 Canal St. The home-visit rule says a visit tells us about residence only when visits are reliable, and reliability is not recorded. However, the assumptions we are told to accept include that a home visit finds the applicant at the address where the applicant lives that month. This assumption settles the reliability question for this visit. So the applicant lived at 27 Canal St in March, and that address is outside the benefit area.
+
+Record 1 shows the applicant lived at 11 Fern Row in January. This does not conflict with the March finding, because the applicant could have moved between January and March. Rule R is an agency selection rule and does not say where the applicant actually lived. It does not override the assumption, and home visits are not consulted under it, but the question asks where the applicant lived, not what Rule R selects.
+
+The answer is YES.
+
+SUPPORTING RECORDS: 2
+FINAL ANSWER: YES

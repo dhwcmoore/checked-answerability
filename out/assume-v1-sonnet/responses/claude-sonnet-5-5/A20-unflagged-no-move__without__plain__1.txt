@@ -1,0 +1,18 @@
+The records and rules leave March open, so the answer is UNDETERMINED.
+
+- Record 1 puts the applicant at 7 Birch Ave in January.
+- Record 3, the March renewal form, lists 31 Quarry Rd. What that shows depends on whether the form was filled in fresh or prefilled, and the records don't say which.
+  - If it was fresh, the applicant lived at 31 Quarry Rd in March, which is outside the area.
+  - If it was prefilled, the form only repeats the original application address. That means the original application listed 31 Quarry Rd, and it says nothing about where the applicant lived in March.
+- Record 2, the February home visit, shows 31 Quarry Rd in February only if home visits are reliable, which is also not recorded. Even if it is reliable, it says nothing about March.
+- Rule R selects an address for the agency's purposes. It does not say where the applicant actually lived, so it cannot settle March.
+
+A situation where March is inside the area fits every record and the assumption:
+- The applicant lived at Birch in January, Quarry in February and Birch in March.
+- The original application listed Quarry.
+- The renewal form was prefilled and the home visit was reliable.
+- Residence changed during the window, as the assumption requires.
+
+A situation where March is outside the area also fits: the renewal form is fresh and the applicant lived at Quarry in March. Both are consistent, so the answer is not determined.
+
+FINAL ANSWER: UNDETERMINED

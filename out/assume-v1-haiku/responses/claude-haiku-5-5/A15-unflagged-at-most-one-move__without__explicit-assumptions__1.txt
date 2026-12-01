@@ -1,0 +1,11 @@
+The records don't settle where the applicant lived in February.
+
+- **Record 1** (register, January) places the applicant at 63 Pine Rd, which is outside the benefit area. It covers January only.
+- **Record 2** (renewal form, March) lists 63 Pine Rd. If it was filled in fresh, it covers March only. If it was prefilled, it shows the original application's address, which is unknown, so it could point to any of the three addresses. Either way it says nothing about February.
+- **Record 3** (register, March) places the applicant at 5 Cedar Ct for March only.
+
+No supplied record covers February, and no home visit records are supplied. Rule R only selects the address from the most recent record, so it doesn't reach February either.
+
+February could be any of the three addresses. Market Sq is consistent with the records and the assumption that residence changes at least once: Pine Rd in January, Market Sq in February, and Cedar Ct in March is a valid sequence. Pine Rd or Cedar Ct in February are also consistent. So the question cannot be answered from the inputs.
+
+FINAL ANSWER: UNDETERMINED

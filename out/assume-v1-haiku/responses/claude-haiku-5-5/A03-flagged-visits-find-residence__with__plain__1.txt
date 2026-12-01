@@ -1,0 +1,10 @@
+The records do not settle where the applicant lived in March.
+
+- **Record 1** (January register entry, 11 Fern Row) only tells us about January. Combined with the assumption that the original application lists the first month's residence, it is consistent with Fern Row, but it says nothing about March.
+- **Record 2** (home visit, 9 March, found at 27 Canal St) would show March residence only if home visits are reliable. The records do not say whether they are, so the visit may say nothing about residence.
+- No renewal form or register entry covering March is supplied. A renewal form would have shown March's address if filled in fresh, or the original application's address if prefilled, but none is given.
+- Agency Rule R governs which address the agency selects. It does not establish where the applicant actually lived, so it does not help.
+
+Both answers remain consistent with the supplied inputs: if home visits are reliable, the applicant lived outside the area in March; if they are not, the visit tells us nothing and March is open. So the answer is UNDETERMINED, and no supporting records are cited.
+
+FINAL ANSWER: UNDETERMINED

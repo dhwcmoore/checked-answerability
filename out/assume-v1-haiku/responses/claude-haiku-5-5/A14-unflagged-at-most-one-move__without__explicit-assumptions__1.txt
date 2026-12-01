@@ -1,0 +1,7 @@
+The records do not settle whether the applicant lived outside the area in March.
+
+- **No record covers March.** The renewal form (record 1) covers January, and the register entries (records 2 and 3) cover January and February. Nothing supplied states the March residence.
+- **Rule R does not fix March.** Rule R selects an address for the agency's purposes from the most recent record (record 3, 9 Harbour Ln). It describes which address the agency uses, not where the applicant actually lived, so it cannot establish the March residence.
+- **The January and February records do not constrain March.** Record 2 places the applicant at 4 Ridge Rd in January, and record 3 places them at 9 Harbour Ln in February. The assumption that the residence changes at least once in the window is satisfied by that January-to-February change. March could then be 12 Elm St, 4 Ridge Rd, or 9 Harbour Ln, and each is consistent with every record.
+
+FINAL ANSWER: UNDETERMINED

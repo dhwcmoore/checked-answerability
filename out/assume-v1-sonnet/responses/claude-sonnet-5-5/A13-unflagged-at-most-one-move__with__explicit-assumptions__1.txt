@@ -1,0 +1,10 @@
+The applicant lived outside the benefit area in January.
+
+- Record 2 is a register entry, so it gives the residence in February: 5 Cedar Ct.
+- Record 3 is a register entry, so it gives the residence in March: 19 Market Sq.
+- The residence therefore changed between February and March. That is the one change allowed in the window, so the applicant cannot have moved between January and February.
+- January's address must therefore be the same as February's: 5 Cedar Ct, which is outside the benefit area.
+- Record 1, the January renewal form listing 19 Market Sq, does not conflict with this. A fresh form would have to show the true January residence, so this form must have been prefilled from an original application that listed 19 Market Sq.
+
+SUPPORTING RECORDS: 2, 3
+FINAL ANSWER: YES

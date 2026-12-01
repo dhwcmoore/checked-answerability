@@ -1,0 +1,12 @@
+The records do not settle where the applicant lived in February.
+
+- **Record 1** (register entry) covers only January, so it says nothing about February.
+- **Record 2** (renewal form, February) lists 31 Quarry Rd, which is outside the area. But the rules say this shows February residence only if the form was filled in fresh. If it was prefilled, it shows the address on the original application instead, and that could be 7 Birch Ave, inside the area. The records do not say which kind of form it was.
+- **Home visits:** no home visit records were supplied, so they add nothing.
+- **Rule R** selects the address on the most recent record (record 2, Quarry Rd). This is a rule about what the agency selects, not a statement of where the applicant actually lived, so it cannot settle the question.
+
+Both possibilities are consistent with all the records and assumptions. If the form was filled in fresh, the applicant lived at Quarry Rd (outside). If it was prefilled and the original application lists Birch Ave, the applicant could have lived at Birch Ave (inside) in February, consistent with the January register entry.
+
+SUPPORTING RECORDS: not applicable, since the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

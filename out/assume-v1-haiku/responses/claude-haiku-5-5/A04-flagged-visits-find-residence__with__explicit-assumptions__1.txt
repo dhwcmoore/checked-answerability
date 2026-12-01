@@ -1,0 +1,10 @@
+The window covers January through March, and the applicant lived at exactly one address each month. The question is whether that address was outside the benefit area in March.
+
+Record 4 is a home visit in March that found the applicant at 19 Market Sq. The stated assumption is that a home visit finds the applicant at the address where they live that month, and it holds in every situation even where the rules leave a matter open. That means the applicant lived at 19 Market Sq in March. The rules say a visit tells you nothing when home visits are unreliable, but the assumption overrides that, so the reliability question does not matter here.
+
+19 Market Sq is inside the benefit area, so the applicant did not live outside the area in March.
+
+Rule R and the renewal form do not change this. Rule R concerns which address the agency selects, not where the applicant actually lived, and the March residence is fixed by the home visit under the assumption.
+
+SUPPORTING RECORDS: 4
+FINAL ANSWER: NO

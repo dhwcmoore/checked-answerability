@@ -1,0 +1,12 @@
+**Answer: YES.** The applicant lived at 5 Cedar Ct in January, which is outside the benefit area.
+
+The January renewal form (record 1) lists 5 Cedar Ct. The rules allow two cases, and both give the same result:
+
+- **If the form was filled in fresh**, it lists the applicant's residence in its month, which is January. So January's residence is 5 Cedar Ct.
+- **If the form was prefilled**, it lists the address on the original application. The assumption says the original application lists the residence of the first month in the window, which is January. So January's residence is again 5 Cedar Ct.
+
+Record 2 (the March renewal form) concerns March and does not bear on January. Register entries, home visits and Rule R are not needed, since the question is settled by the January renewal form alone.
+
+SUPPORTING RECORDS: 1
+
+FINAL ANSWER: YES

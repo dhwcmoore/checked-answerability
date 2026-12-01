@@ -1,0 +1,6 @@
+Under the constancy assumption, the applicant's residence in March is the same as in January. Record 1 is a register entry for January, which by the rules lists the residence for that month: 31 Quarry Rd. That address is outside the benefit area, so March was outside too. This conclusion does not depend on the other records.
+
+Records 2 and 3 are consistent with this. Record 2 (a February home visit at Birch Ave) is consistent only if home visits are unreliable. Record 3 (a March renewal form listing Birch Ave) is consistent if the form was prefilled from an original application at Birch Ave. Rule R would select Birch Ave from record 3, but the question asks where the applicant actually lived, and the rules and assumptions settle that from record 1.
+
+SUPPORTING RECORDS: 1
+FINAL ANSWER: YES

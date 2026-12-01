@@ -1,0 +1,6 @@
+The March home visit (record 4) found the applicant at 19 Market Sq. Under the stated assumption, a home visit finds the applicant at the address where they live that month, so the applicant lived at 19 Market Sq in March. That address is inside the benefit area, so the applicant did not live outside the area in March.
+
+Rule R does not change this. It describes which address the agency selects, not where the applicant actually lived. The January renewal form (record 2) is the most recent record in the list, but it could be prefilled from the original application, so it does not override the March visit.
+
+SUPPORTING RECORDS: 4
+FINAL ANSWER: NO

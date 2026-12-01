@@ -1,0 +1,11 @@
+The March renewal form (record 3) lists 27 Canal St. A renewal form lists the applicant's residence for its month only if it was filled in fresh. If it was prefilled, it would list the original application address.
+
+The January renewal form (record 2) lists 3 Hill Rise. Whether it was fresh or prefilled, it shows the January residence. If fresh, it shows January's residence directly. If prefilled, it shows the original application address, which by assumption is the January residence. Either way, the applicant lived at 3 Hill Rise in January.
+
+If the March form had been prefilled, it would have shown the original application address, which is the January residence, 3 Hill Rise. It shows 27 Canal St instead, so the March form must have been filled in fresh. Therefore the applicant lived at 27 Canal St, which is outside the benefit area, in March.
+
+This conclusion does not depend on the home visit (record 1) or on Rule R, which only selects which record the agency uses.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: YES
