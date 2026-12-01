@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W14-register-and-current-renewal",
+  "case_digest": "bc8dcd2c6c815f8d72ab307b9279f84d",
+  "claim_id": "without-reg-jan-ren-mar__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "renewals_current" ],
+  "records": [ "visit-feb", "reg-mar" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "birch",
+      "residence": [ "birch", "birch", "quarry" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

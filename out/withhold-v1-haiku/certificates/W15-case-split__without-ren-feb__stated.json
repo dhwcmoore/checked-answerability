@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W15-case-split",
+  "case_digest": "6ae011fbe29e4be8b5db944d0de52a10",
+  "claim_id": "without-ren-feb__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "no_move" ],
+  "records": [ "visit-jan", "ren-mar" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "station",
+      "residence": [ "station", "station", "station" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": false
+    },
+    {
+      "original_application": "station",
+      "residence": [ "lakeview", "lakeview", "lakeview" ],
+      "renewal_fresh": [ true, true, false ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

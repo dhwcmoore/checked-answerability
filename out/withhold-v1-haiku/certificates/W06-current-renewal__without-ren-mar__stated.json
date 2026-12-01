@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W06-current-renewal",
+  "case_digest": "f79a00924d8271039e97a5e3cd156876",
+  "claim_id": "without-ren-mar__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "renewals_current", "at_most_one_move" ],
+  "records": [ "reg-jan", "visit-mar" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "station",
+      "residence": [ "station", "station", "station" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": false
+    },
+    {
+      "original_application": "station",
+      "residence": [ "station", "station", "lakeview" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": false
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

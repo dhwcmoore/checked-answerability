@@ -1,0 +1,28 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W09-one-move-chain-no",
+  "case_digest": "ba21610360bdd1cefa9cf09cc34ca009",
+  "claim_id": "without-reg-jan__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "at_most_one_move" ],
+  "records": [ "reg-feb", "visit-mar" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "orchard",
+      "residence": [ "orchard", "orchard", "orchard" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": false
+    },
+    {
+      "original_application": "orchard",
+      "residence": [ "orchard", "orchard", "lakeview" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W12-register-and-visit",
+  "case_digest": "efadc3260a55dbc5250e4031f0785d5a",
+  "claim_id": "without-ren-jan-reg-mar__stated",
+  "question": { "type": "outside", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "visits_find_residence", "at_most_one_move" ],
+  "records": [ "ren-feb", "visit-mar" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "elm",
+      "residence": [ "elm", "elm", "harbour" ],
+      "renewal_fresh": [ true, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

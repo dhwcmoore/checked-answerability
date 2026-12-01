@@ -1,0 +1,22 @@
+{
+  "format": "checked-answerability/certificate/v1",
+  "case_id": "W16-january-question",
+  "case_digest": "524e3fa7c1436e014d2675d9fba1b0a0",
+  "claim_id": "residence__stated",
+  "question": { "type": "outside", "month": "January" },
+  "assumption_set": "stated",
+  "assumptions": [ "visits_find_residence", "at_most_one_move" ],
+  "records": [ "reg-jan", "ren-jan", "visit-feb" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "original_application": "canal",
+      "residence": [ "hill", "canal", "canal" ],
+      "renewal_fresh": [ false, true, true ],
+      "visits_reliable": true
+    }
+  ],
+  "model": { "addresses": 3, "histories": 1296 }
+}

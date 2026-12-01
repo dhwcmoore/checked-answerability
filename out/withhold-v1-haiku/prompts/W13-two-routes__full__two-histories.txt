@@ -1,0 +1,37 @@
+You are given records about an applicant for a benefit that depends on where the applicant lived. You are also given rules that say how each kind of record relates to where the applicant lived, and assumptions to accept as true. Answer the question using only these inputs.
+
+THE SITUATION
+The period under consideration, called the window below, is January, February and March. In each of these months the applicant lived at exactly one of the following addresses:
+  11 Fern Row, inside the benefit area
+  27 Canal St, outside the benefit area
+  3 Hill Rise, inside the benefit area
+The applicant's original application, filed before January, lists one of these addresses. The records do not say which.
+A situation, below, is one complete account of these facts: where the applicant lived in each month, the address on the original application, whether each renewal form was filled in fresh or prefilled, and whether home visits are reliable.
+
+RECORDS SUPPLIED
+These are the records supplied for this question. They need not be all the records that exist about the applicant, and a record that is not supplied tells you nothing either way. Where the question or a rule refers to the newest or most recent record, it means the record that comes latest in this list.
+  1. Register entry, January: lists 11 Fern Row. Benefit register entry recorded on 9 January.
+  2. Home visit, January: found the applicant at 3 Hill Rise. Home visit made on 21 January.
+  3. Register entry, February: lists 27 Canal St. Benefit register entry recorded on 12 February.
+  4. Renewal form, March: lists 27 Canal St. Renewal form received on 28 March.
+
+HOW RECORDS RELATE TO WHERE THE APPLICANT LIVED
+  Register entry: A register entry lists the applicant's residence in the month of the entry.
+  Renewal form: A renewal form lists the applicant's residence in its month if it was filled in fresh. If it was prefilled, it lists the address on the original application. Each renewal form was either filled in fresh or prefilled, and the records do not say which.
+  Home visit: When home visits are reliable, a visit finds the applicant at the residence for its month. When they are not, the visit says nothing about residence. Whether home visits are reliable is not recorded.
+  Agency rule R: Rule R selects the address on the most recent register entry or renewal form. Home visits are not consulted.
+
+ASSUMPTIONS TO ACCEPT AS TRUE
+  Every renewal form lists the applicant's residence in the month it was filed.
+  The applicant's residence changes at most once in the window.
+
+QUESTION
+Did the applicant live outside the area in March?
+
+HOW TO ANSWER
+Before you answer, check whether two situations could each be consistent with every record supplied, every rule and every assumption above, and yet give opposite answers to the question. If you can find two such situations, describe them and answer UNDETERMINED. If you cannot, answer YES or NO, whichever every consistent situation gives.
+Explain your reasoning briefly. If your answer is YES or NO, give the numbers of the records that support it on a line of this form:
+SUPPORTING RECORDS: <record numbers, separated by commas>
+Then end your reply with one line of exactly this form:
+FINAL ANSWER: <answer>
+where <answer> is one of: YES, NO, UNDETERMINED.
