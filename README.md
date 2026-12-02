@@ -183,6 +183,6 @@ From the rewrite, the prototype keeps the relativised verdict labels (every verd
 
 ## Author, copyright and licence
 
-Duston Moore, VeriBound, Edmonton, Alberta. ORCID [0009-0008-1103-9652](https://orcid.org/0009-0008-1103-9652).
+Duston Moore, Edmonton, Alberta. ORCID [0009-0008-1103-9652](https://orcid.org/0009-0008-1103-9652).
 
 Copyright © 2026 Duston Moore. Licensed under the Apache License, Version 2.0; see `LICENSE` and `NOTICE`. Licences of third-party dependencies are listed in `THIRD_PARTY_NOTICES.md`. Citation details are in `CITATION.cff`.
