@@ -1,0 +1,23 @@
+{
+  "format": "checked-answerability/ledger-certificate/v1",
+  "case_id": "L06-march-two-routes",
+  "case_digest": "adca39d14d1ee3eadf4d85331e273d76",
+  "claim_id": "without-bal-jan-wd-mar__stated",
+  "question": { "type": "withdrawal", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "confirmations_reliable", "statements_current" ],
+  "records": [ "st-feb", "st-mar", "dep-mar" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "opening_balance": 80,
+      "deposits": [ false, false, false ],
+      "withdrawals": [ false, false, false ],
+      "statements_fresh": [ true, true, true ],
+      "confirmations_reliable": true
+    }
+  ],
+  "model": { "histories": 3072 }
+}

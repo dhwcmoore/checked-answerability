@@ -1,0 +1,30 @@
+{
+  "format": "checked-answerability/ledger-certificate/v1",
+  "case_id": "L09-march-withdrawal-possible-copy",
+  "case_digest": "252205052da5d897c4c02b0f3a43069d",
+  "claim_id": "without-wd-mar__stated",
+  "question": { "type": "withdrawal", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "confirmations_reliable", "one_transaction_a_month" ],
+  "records": [ "car", "bal-feb", "dep-mar", "st-mar" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "opening_balance": 100,
+      "deposits": [ false, true, false ],
+      "withdrawals": [ false, false, false ],
+      "statements_fresh": [ true, true, false ],
+      "confirmations_reliable": true
+    },
+    {
+      "opening_balance": 100,
+      "deposits": [ false, true, false ],
+      "withdrawals": [ false, false, true ],
+      "statements_fresh": [ true, true, true ],
+      "confirmations_reliable": true
+    }
+  ],
+  "model": { "histories": 3072 }
+}

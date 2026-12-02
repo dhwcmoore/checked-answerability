@@ -1,0 +1,23 @@
+{
+  "format": "checked-answerability/ledger-certificate/v1",
+  "case_id": "L02-unchanged-balance-no-deposit",
+  "case_digest": "59ec6b9f2cb055cb0a9c2c38c9dd82fd",
+  "claim_id": "without-st-jan__stated",
+  "question": { "type": "withdrawal", "month": "January" },
+  "assumption_set": "stated",
+  "assumptions": [ "confirmations_reliable" ],
+  "records": [ "car", "bal-jan", "dep-jan" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "opening_balance": 100,
+      "deposits": [ false, false, false ],
+      "withdrawals": [ false, false, false ],
+      "statements_fresh": [ true, true, true ],
+      "confirmations_reliable": true
+    }
+  ],
+  "model": { "histories": 3072 }
+}

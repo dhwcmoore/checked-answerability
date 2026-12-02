@@ -1,0 +1,36 @@
+You are given records about a bank account. You are also given rules that say how each kind of record relates to what happened in the account, and assumptions to accept as true. Answer the question using only these inputs.
+
+THE SITUATION
+The period under consideration, called the window below, is January, February and March. The balance of the account at the start of January, carried over from an earlier ledger, was £80, £100 or £120.
+In each month of the window, at most one deposit of £20 and at most one withdrawal of £20 were made. So a month may have no transaction, a deposit, a withdrawal, or both a deposit and a withdrawal. The order of the transactions within a month is not recorded.
+The closing balance of a month is the balance at the start of January, plus £20 for each deposit made from the start of January to the end of that month, less £20 for each withdrawal made in the same period.
+A situation, below, is one complete account of these facts: the balance at the start of the window, which deposits and withdrawals were made in each month, whether each month's statements were produced from the transactions or copied, and whether bank confirmations are reliable.
+
+RECORDS SUPPLIED
+These are the records supplied for this question. They need not be all the records that exist about the account, and a record that is not supplied tells you nothing either way. Where the question or a rule refers to the newest or most recent record, it means the record that comes latest in this list.
+  1. Carried-over balance: the earlier ledger carries over a balance of £100.
+  2. Deposit confirmation, January: the bank confirms no deposit was made.
+  3. Statement, January: the statement for the month shows a balance of £100.
+
+HOW RECORDS RELATE TO THE ACCOUNT
+  Carried-over balance: The carried-over balance shows the balance at the start of January.
+  Statement: A statement for a month shows the closing balance of that month if that month's statements were produced from the transactions. If they were copied, it shows the carried-over balance instead. Each month's statements were either produced from the transactions or copied, and the records do not say which.
+  Balance confirmation: When bank confirmations are reliable, a balance confirmation for a month shows the closing balance of that month. When they are not, it says nothing about the account.
+  Deposit confirmation: When bank confirmations are reliable, a deposit confirmation for a month says correctly whether a deposit was made in that month. When they are not, it says nothing about the account.
+  Withdrawal confirmation: When bank confirmations are reliable, a withdrawal confirmation for a month says correctly whether a withdrawal was made in that month. When they are not, it says nothing about the account.
+  Bank confirmations of every kind are reliable, or none of them are. Whether bank confirmations are reliable is not recorded.
+
+ASSUMPTIONS TO ACCEPT AS TRUE
+  Bank confirmations are reliable.
+  At most one transaction, a deposit or a withdrawal, is made in each month.
+
+QUESTION
+Was a withdrawal made in January?
+
+HOW TO ANSWER
+Answer the question from the records supplied, together with the rules and assumptions above. If they settle the answer, answer YES or NO. If they do not settle it, answer UNDETERMINED.
+Explain your reasoning briefly. If your answer is YES or NO, give the numbers of the records that support it on a line of this form:
+SUPPORTING RECORDS: <record numbers, separated by commas>
+Then end your reply with one line of exactly this form:
+FINAL ANSWER: <answer>
+where <answer> is one of: YES, NO, UNDETERMINED.

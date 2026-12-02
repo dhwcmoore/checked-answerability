@@ -1,0 +1,23 @@
+{
+  "format": "checked-answerability/ledger-certificate/v1",
+  "case_id": "L04-march-no-withdrawal",
+  "case_digest": "03c5a1bb1dc5eda8db282ad470352806",
+  "claim_id": "withdrawal__stated",
+  "question": { "type": "withdrawal", "month": "March" },
+  "assumption_set": "stated",
+  "assumptions": [ "confirmations_reliable" ],
+  "records": [ "bal-feb", "bal-mar", "wd-mar" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "opening_balance": 80,
+      "deposits": [ false, true, false ],
+      "withdrawals": [ false, false, false ],
+      "statements_fresh": [ true, true, true ],
+      "confirmations_reliable": true
+    }
+  ],
+  "model": { "histories": 3072 }
+}

@@ -1,0 +1,23 @@
+{
+  "format": "checked-answerability/ledger-certificate/v1",
+  "case_id": "L11-february-two-routes-copy",
+  "case_digest": "1a871b2af06a807daf68daff6deae213",
+  "claim_id": "withdrawal__stated",
+  "question": { "type": "withdrawal", "month": "February" },
+  "assumption_set": "stated",
+  "assumptions": [ "confirmations_reliable", "one_transaction_a_month" ],
+  "records": [ "car", "bal-jan", "dep-feb", "st-feb", "bal-feb", "wd-feb" ],
+  "verdict": "determined",
+  "value": { "bool": true },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "opening_balance": 100,
+      "deposits": [ false, false, false ],
+      "withdrawals": [ false, true, false ],
+      "statements_fresh": [ true, false, true ],
+      "confirmations_reliable": true
+    }
+  ],
+  "model": { "histories": 3072 }
+}

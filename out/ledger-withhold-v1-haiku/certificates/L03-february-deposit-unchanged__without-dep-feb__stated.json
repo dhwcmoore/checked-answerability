@@ -1,0 +1,30 @@
+{
+  "format": "checked-answerability/ledger-certificate/v1",
+  "case_id": "L03-february-deposit-unchanged",
+  "case_digest": "9e3c0480987009a29924ac80ab4e9494",
+  "claim_id": "without-dep-feb__stated",
+  "question": { "type": "withdrawal", "month": "February" },
+  "assumption_set": "stated",
+  "assumptions": [ "confirmations_reliable", "statements_current" ],
+  "records": [ "car", "st-jan", "st-feb" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "opening_balance": 100,
+      "deposits": [ true, false, false ],
+      "withdrawals": [ false, false, false ],
+      "statements_fresh": [ true, true, true ],
+      "confirmations_reliable": true
+    },
+    {
+      "opening_balance": 100,
+      "deposits": [ true, true, false ],
+      "withdrawals": [ false, true, false ],
+      "statements_fresh": [ true, true, true ],
+      "confirmations_reliable": true
+    }
+  ],
+  "model": { "histories": 3072 }
+}

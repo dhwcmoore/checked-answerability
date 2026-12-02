@@ -1,0 +1,23 @@
+{
+  "format": "checked-answerability/ledger-certificate/v1",
+  "case_id": "L08-copied-february-statement",
+  "case_digest": "cda8431e353952dbfe2b8d1b9d5c3339",
+  "claim_id": "withdrawal__stated",
+  "question": { "type": "withdrawal", "month": "February" },
+  "assumption_set": "stated",
+  "assumptions": [ "confirmations_reliable", "one_transaction_a_month" ],
+  "records": [ "car", "st-jan", "dep-feb", "st-feb", "bal-feb" ],
+  "verdict": "determined",
+  "value": { "bool": false },
+  "record_reading": null,
+  "witnesses": [
+    {
+      "opening_balance": 80,
+      "deposits": [ true, false, false ],
+      "withdrawals": [ false, false, false ],
+      "statements_fresh": [ true, false, true ],
+      "confirmations_reliable": true
+    }
+  ],
+  "model": { "histories": 3072 }
+}

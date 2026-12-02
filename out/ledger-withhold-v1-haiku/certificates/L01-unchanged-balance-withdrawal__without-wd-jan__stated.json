@@ -1,0 +1,30 @@
+{
+  "format": "checked-answerability/ledger-certificate/v1",
+  "case_id": "L01-unchanged-balance-withdrawal",
+  "case_digest": "e0eedf1e0c09b44cd5bd810f25bd6d91",
+  "claim_id": "without-wd-jan__stated",
+  "question": { "type": "withdrawal", "month": "January" },
+  "assumption_set": "stated",
+  "assumptions": [ "confirmations_reliable" ],
+  "records": [ "car", "bal-jan" ],
+  "verdict": "underdetermined",
+  "value": null,
+  "record_reading": null,
+  "witnesses": [
+    {
+      "opening_balance": 100,
+      "deposits": [ false, false, false ],
+      "withdrawals": [ false, false, false ],
+      "statements_fresh": [ true, true, true ],
+      "confirmations_reliable": true
+    },
+    {
+      "opening_balance": 100,
+      "deposits": [ true, false, false ],
+      "withdrawals": [ true, false, false ],
+      "statements_fresh": [ true, true, true ],
+      "confirmations_reliable": true
+    }
+  ],
+  "model": { "histories": 3072 }
+}
