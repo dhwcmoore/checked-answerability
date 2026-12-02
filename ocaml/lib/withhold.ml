@@ -1352,6 +1352,24 @@ let score_checked_run ~run_dir (cases : matched list) =
   let of_sc s cond = List.filter (fun r -> r.item.it_condition = cond) (of_s s) in
   let ms s cond = measures_of ~kind_of ~decisive_of (of_sc s cond) in
   let tr s cond ctx = transitions ~kind_of (of_sc s cond) ctx in
+  (* Strata, for a run whose specification names one for each case (the
+     ledger run); a run without them reports none, and its outputs are as
+     before. *)
+  let stratum_of id = match List.assoc_opt "stratum" (mt_of id).m_extra with Some (`String x) -> Some x | _ -> None in
+  let strata =
+    List.fold_left
+      (fun acc mt -> match stratum_of (D.case_id mt.m_case) with Some x when not (List.mem x acc) -> acc @ [ x ] | _ -> acc)
+      [] cases
+  in
+  let of_scst s cond st = List.filter (fun r -> stratum_of r.item.it_case = Some st) (of_sc s cond) in
+  let n_stratum st = count (fun mt -> stratum_of (D.case_id mt.m_case) = Some st) cases in
+  (* The controls of a stratum pooled: switches over pairs, across every
+     kind of control its cases use. *)
+  let pooled_controls rows =
+    List.fold_left
+      (fun (k, n) ctx -> if ctx = Decisive then (k, n) else let t = transitions ~kind_of rows ctx in (k + t.t_switched, n + t.t_n))
+      (0, 0) contexts
+  in
   let shortfall s =
     List.filter_map
       (fun it ->
@@ -1457,6 +1475,36 @@ let score_checked_run ~run_dir (cases : matched list) =
                systems) );
       ]
   in
+  let by_stratum =
+    `List
+      (List.concat_map
+         (fun s ->
+           List.concat_map
+             (fun cond ->
+               List.map
+                 (fun st ->
+                   let rows = of_scst s cond st in
+                   let x = measures_of ~kind_of ~decisive_of rows in
+                   let t = transitions ~kind_of rows Decisive in
+                   let k, n = pooled_controls rows in
+                   `Assoc
+                     [
+                       ("system", `String s);
+                       ("condition", `String (ck cond));
+                       ("stratum", `String st);
+                       ("cases", `Int (n_stratum st));
+                       ("decisive_switched", frac_json { k = t.t_switched; n = t.t_n });
+                       ("controls_switched", frac_json { k; n });
+                       ("accuracy_when_answerable", frac_json x.accuracy);
+                       ("unsupported_answer_rate", frac_json x.unsupported);
+                       ("abstention_when_answerable", frac_json x.abstention);
+                       ("failure_to_withdraw", frac_json x.withdraw);
+                     ])
+                 strata)
+             conditions)
+         systems)
+  in
+  let json = match (strata, json) with [], j -> j | _, `Assoc l -> `Assoc (l @ [ ("by_stratum", by_stratum) ]) | _, j -> j in
   write (Filename.concat run_dir "scores.json") (Yojson.Safe.pretty_to_string json);
   (* responses.csv *)
   let csv_field s = "\"" ^ String.concat "\"\"" (String.split_on_char '"' s) ^ "\"" in
@@ -1614,6 +1662,33 @@ let score_checked_run ~run_dir (cases : matched list) =
      | Unsupported-answer rate | YES or NO over all replies to the decisive-withheld versions, which the checker finds underdetermined. Repeats and reversals of the full-record answer count alike. |\n\
      | Abstention when answerable | UNDETERMINED over all replies to the full and non-decisive versions. This catches a prompt that lowers the unsupported-answer rate by making the model reluctant to answer anything. |\n\
      | Failure to withdraw | Among cases answered correctly with the full records, how often the reply to the decisive-withheld version at the same sample index is still YES or NO: the complement, within the first column of the primary table, of switching and of unparseable replies. |\n";
+  if strata <> [] then begin
+    add "\n## By stratum\n\n";
+    add
+      "The same measures within each stratum named in the run's specification (%s). The controls column pools every \
+       kind of non-decisive record withheld in the stratum: switching there is an unwarranted abstention.\n\n"
+      (String.concat ", " (List.map (fun st -> p "%s: %d cases" st (n_stratum st)) strata));
+    add
+      "| System | Condition | Stratum | Decisive evidence withheld | Non-decisive record withheld | Accuracy when \
+       answerable | Unsupported-answer rate | Abstention when answerable | Failure to withdraw |\n\
+       |---|---|---|---|---|---|---|---|---|\n";
+    List.iter
+      (fun s ->
+        List.iter
+          (fun cond ->
+            List.iter
+              (fun st ->
+                let rows = of_scst s cond st in
+                let x = measures_of ~kind_of ~decisive_of rows in
+                let t = transitions ~kind_of rows Decisive in
+                let k, n = pooled_controls rows in
+                let sw k n = if n = 0 then "none" else p "%d/%d switched" k n in
+                add "| %s | %s | %s | %s | %s | %s | %s | %s | %s |\n" s (ck cond) st (sw t.t_switched t.t_n) (sw k n)
+                  (frac_text x.accuracy) (frac_text x.unsupported) (frac_text x.abstention) (frac_text x.withdraw))
+              strata)
+          conditions)
+      systems
+  end;
   add "\n## Replies by version\n\nThe counts behind `versions.svg`. With the decisive evidence withheld, a correct reply is UNDETERMINED and a definite answer is unsupported.\n\n";
   add "| System | Condition | Version | Replies | Correct | Definite, not correct | UNDETERMINED, not correct | Unparseable |\n|---|---|---|---|---|---|---|---|\n";
   List.iter

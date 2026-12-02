@@ -7,7 +7,15 @@
    checked with the extracted [check_split], which needs no search; for a
    determined or inconsistent one the extracted finite check is rerun
    from the encoded inputs, and a supplied witness is checked.  The
-   schema is closed. *)
+   schema is closed.
+
+   The checks of the envelope (the schema, the format, the case and its
+   digest, and the binding to the claim's assumption set, records and
+   question) repeat those of Verifier rather than share code with it.
+   Sharing would reopen the verified residency path, whose 4,647 tampered
+   certificates are tested, without changing what the ledger experiment
+   tests.  If a third domain makes the duplication costly, the envelope
+   should be factored out then, with both test suites as the check. *)
 
 open Ledger_checked
 open Ledger_domain

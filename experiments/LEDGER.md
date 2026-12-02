@@ -191,6 +191,8 @@ A case file names its domain in a field `domain`. A file without the field is a 
 | The ledger checker reproduces this note | Each ledger case file records the verdicts stated here, and the test suite checks them; it also checks L01's witness pairs with the split check |
 | The ledger cases pass the protocol | `make withhold WSPEC=experiments/ledger-withhold-v1.json WRUN=out/ledger-withhold-v1`, through prepare, verify, audit, refs and score |
 
+In the implementation, the withholding protocol, the gate, scoring and the verifier's dispatch are written once, as the description above asks. The certificate envelope is not: `ocaml/lib/ledger_verifier.ml` repeats the envelope checks of `verifier.ml` rather than sharing code with it, so that the verified residency path is not reopened for a change that does not alter what the ledger experiment tests. The duplication should be revisited if a third domain is added. Scoring also reports each measure within each stratum, a section that appears only for a run whose specification names strata; it was added before any ledger reply was collected.
+
 ## What this design cannot show
 
 One amount and one reliability flag make the arithmetic shallow. A real reconciliation has many amounts, partial matches and timing differences, and this model has none of them. Twelve cases written by the designer of the protocol support a description of failure patterns in this benchmark, not a general claim. The prompt states the model, including the bound that makes cancellation possible, so a careful reader is told where the gap lies. Whether a model shows the same care with a question in ordinary words is for the interpretation experiment, which this design prepares and does not answer.

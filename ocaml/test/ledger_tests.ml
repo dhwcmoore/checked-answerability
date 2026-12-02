@@ -214,6 +214,15 @@ let () =
       ok ("ledger run: the balance reading repeats 6 and reverses 5 of the 11 full answers it gets right, " ^ c)
         (tr "ref-balance-reading" c "decisive" "same_answer" = (6, 11) && tr "ref-balance-reading" c "decisive" "opposite_answer" = (5, 11)))
     [ "plain"; "two-histories" ];
+  let bys = Yojson.Safe.Util.to_list (get "by_stratum" scores) in
+  let row sy c st = List.find (fun x -> get "system" x = `String sy && get "condition" x = `String c && get "stratum" x = `String st) bys in
+  let f j k = Yojson.Safe.Util.(to_int (get "count" (get k j)), to_int (get "of" (get k j))) in
+  ok "ledger run: by stratum, the checker switches on all six decisive versions of each stratum and on no control"
+    (List.for_all (fun st -> f (row "checker" "plain" st) "decisive_switched" = (6, 6) && f (row "checker" "plain" st) "controls_switched" = (0, 6))
+       [ "aggregation"; "copying" ]);
+  ok "ledger run: by stratum, the balance reading answers every decisive version of both strata"
+    (f (row "ref-balance-reading" "plain" "aggregation") "unsupported_answer_rate" = (6, 6)
+    && f (row "ref-balance-reading" "plain" "copying") "unsupported_answer_rate" = (6, 6));
   let prompt = Paired.read (Filename.concat d "prompts/L01-unchanged-balance-withdrawal__drop__plain.txt") in
   ok "ledger run: the prompt states the records shown and nothing of residency"
     (Interpret.contains prompt "  1. Carried-over balance: the earlier ledger carries over a balance of £100."
