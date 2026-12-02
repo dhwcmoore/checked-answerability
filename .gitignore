@@ -9,3 +9,5 @@ theories/.lia.cache
 theories/checked.ml
 theories/checked.mli
 experiments/__pycache__/
+theories/ledger_checked.ml
+theories/ledger_checked.mli

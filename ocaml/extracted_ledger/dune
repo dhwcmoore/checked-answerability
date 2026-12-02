@@ -1,0 +1,5 @@
+; Code extracted from theories/Ledger.v by theories/ExtractLedger.v.
+; Regenerate with `make extract`; do not edit by hand.
+(library
+ (name ledger_checked)
+ (flags (:standard -w -a)))

@@ -2,7 +2,7 @@
 #
 #   make            proofs, extraction, build, tests and demo screens
 #   make proofs     compile the Rocq development
-#   make extract    regenerate ocaml/extracted from the Rocq development
+#   make extract    regenerate ocaml/extracted and ocaml/extracted_ledger from the Rocq development
 #   make test       run the test suite (expectations, verifier, tamper tests)
 #   make demo       write reports, certificates and HTML screens to out/
 #   make verify     verify every certificate in out/ with the independent verifier
@@ -11,7 +11,7 @@
 #   make assume     prepare (once), verify and score the assumption experiment in out/assume-v1-haiku
 #   make runs       verify and rescore all five registered experiment runs
 #   make test-runner        test the model runner against a local mock of both APIs, on both runs
-#   make check-extraction   fail if ocaml/extracted is stale
+#   make check-extraction   fail if ocaml/extracted or ocaml/extracted_ledger is stale
 #   make clean      remove build products and generated screens; keeps experiment runs in
 #                   out/paired-*, out/withhold-* and out/assume-*
 
@@ -25,15 +25,20 @@ all: test demo verify paired withhold assume test-runner
 full: extract all
 
 proofs:
-	cd theories && $(COQC) $(COQFLAGS) Answerability.v && $(COQC) $(COQFLAGS) Residency.v
+	cd theories && $(COQC) $(COQFLAGS) Answerability.v && $(COQC) $(COQFLAGS) Residency.v \
+	  && $(COQC) $(COQFLAGS) Ledger.v
 
 extract: proofs
 	cd theories && $(COQC) $(COQFLAGS) Extract.v
 	cp theories/checked.ml theories/checked.mli ocaml/extracted/
+	cd theories && $(COQC) $(COQFLAGS) ExtractLedger.v
+	cp theories/ledger_checked.ml theories/ledger_checked.mli ocaml/extracted_ledger/
 
 check-extraction: extract
 	git diff --exit-code -- ocaml/extracted 2>/dev/null || \
 	  (echo "ocaml/extracted differs from fresh extraction"; exit 1)
+	git diff --exit-code -- ocaml/extracted_ledger 2>/dev/null || \
+	  (echo "ocaml/extracted_ledger differs from fresh extraction"; exit 1)
 
 build:
 	dune build
@@ -110,4 +115,4 @@ clean:
 	dune clean
 	@# Experiment runs hold model replies that may exist nowhere else; keep them.
 	@if [ -d out ]; then find out -mindepth 1 -maxdepth 1 ! -name 'paired-*' ! -name 'withhold-*' ! -name 'assume-*' -exec rm -rf {} +; fi
-	cd theories && rm -f *.vo *.vok *.vos *.glob .*.aux .lia.cache checked.ml checked.mli
+	cd theories && rm -f *.vo *.vok *.vos *.glob .*.aux .lia.cache checked.ml checked.mli ledger_checked.ml ledger_checked.mli
