@@ -24,6 +24,11 @@
       no longer check out, and its registered criteria come out as they
       should on simulated models whose replies are known in advance.
 
+   8. For every open question about the world on a demo case, the further
+      records listed as settling it are exactly those that settle it,
+      judged against the compatible histories themselves, with the answer
+      each possible outcome gives.
+
    Usage: run_tests CASES_DIR [PAIRED_SPEC [WITHHOLD_SPEC [ASSUME_SPEC]]] *)
 
 open Answerability
@@ -884,5 +889,87 @@ let () =
        (bad_spec (fun c -> set_field "stratum" (`String "unflagged") c));
      ok "assume: preparation refuses an unknown assumption set" (bad_spec (fun c -> set_field "without" (`String "nope") c))
    end);
+  (* 8. What would settle an open question.  Checked against the
+     histories themselves, not against the checker runs that computed it:
+     for every open question about the world on a demo case, before and
+     after each evidence update, a further record is listed exactly when
+     each outcome it could show leaves only histories with one answer,
+     and the answer listed for each outcome is the answer of those
+     histories. *)
+  let check_would_settle name (c : Domain.case) (inp : Engine.input) =
+    let fib = Engine.fibre c inp in
+    let q = eval_q (Domain.flags c) (Engine.records c inp) inp.question in
+    let listed = Engine.would_settle c inp in
+    List.iter
+      (fun kind ->
+        List.iter
+          (fun m ->
+            let outcome a =
+              Domain.to_record c
+                { Domain.rec_id = "t"; rec_kind = kind; rec_month = m; rec_addr = Domain.addr_id c a; rec_desc = "" }
+            in
+            let per = List.init (Domain.n_addresses c) (fun a -> (a, List.filter (fun h -> record_ok (outcome a) h) fib)) in
+            let possible = List.filter (fun (_, hs) -> hs <> []) per in
+            let settles =
+              possible <> []
+              && List.for_all (fun (_, hs) -> List.for_all (fun h -> answer_eqb (q h) (q (List.hd hs))) hs) possible
+            in
+            let what = Printf.sprintf "%s: %s in %s" name (Domain.kind_key kind) c.months.(m) in
+            match List.find_opt (fun (o : Engine.observation) -> o.o_kind = kind && o.o_month = m) listed with
+            | None -> ok (what ^ " is not listed and settles nothing") (not settles)
+            | Some o ->
+                ok (what ^ " is listed and settles the question") settles;
+                ok (what ^ " lists exactly the possible outcomes, each with its answer")
+                  (List.map fst o.o_outcomes = List.map fst possible
+                  && List.for_all (fun (a, ans) -> List.for_all (fun h -> answer_eqb (q h) ans) (List.assoc a per)) o.o_outcomes))
+          [ 0; 1; 2 ])
+      [ Register; Renewal; HomeVisit ]
+  in
+  let open_world (inp : Engine.input) v = is_world inp.question && match v with Underdetermined _ -> true | _ -> false in
+  let writs_checked = ref 0 in
+  List.iter
+    (fun case_path ->
+      let r = Report.build case_path in
+      let c = r.case in
+      List.iter
+        (fun (cl : Report.claim) ->
+          List.iter
+            (fun (e : Report.evaluation) ->
+              if open_world e.input e.result.verdict then begin
+                incr writs_checked;
+                check_would_settle (Printf.sprintf "%s/%s/%s" c.case_id cl.spec.q_id e.set.set_id) c e.input
+              end)
+            cl.evaluations)
+        r.claims;
+      List.iter
+        (fun (uc : Report.update_claim) ->
+          match uc.question with
+          | None -> ()
+          | Some question ->
+              List.iter
+                (fun (ue : Report.update_eval) ->
+                  let inp =
+                    { Engine.assumptions = ue.u_set.set_assumptions; record_specs = c.records @ [ uc.uspec.u_record ]; question }
+                  in
+                  if open_world inp ue.u_res.after.verdict then begin
+                    incr writs_checked;
+                    check_would_settle (Printf.sprintf "%s/%s/%s" c.case_id uc.uspec.u_id ue.u_set.set_id) c inp
+                  end)
+                uc.u_evals)
+        r.updates)
+    files;
+  ok "open questions on the demo cases have their further records checked" (!writs_checked > 0);
+  (* R01 under the stated assumptions: the March question is settled by a
+     March register entry or a March home visit, and by no other single
+     record; a renewal form may be prefilled and settles nothing. *)
+  (match List.find_opt (fun f -> Filename.basename f = "R01-core.json") files with
+  | None -> ok "R01 present" false
+  | Some path ->
+      let r = Report.build path in
+      let cl = List.find (fun (cl : Report.claim) -> cl.spec.q_id = "residence") r.claims in
+      let e = List.find (fun (e : Report.evaluation) -> e.set.set_id = "stated") cl.evaluations in
+      ok "R01: a March register entry or a March home visit would settle the March question"
+        (List.map (fun (o : Engine.observation) -> (o.o_kind, o.o_month)) (Engine.would_settle r.case e.input)
+        = [ (Register, 2); (HomeVisit, 2) ]));
   Printf.printf "%d checks passed, %d failed (%d tampered certificates tried)\n" !passed !failed !tamper_count;
   exit (if !failed = 0 then 0 else 1)

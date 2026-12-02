@@ -228,3 +228,46 @@ let update c inp (added : record_spec) =
     representative = min_by score contrary;
     after_dependence = dependence c inp_after;
   }
+
+(* ------------------------------------------------------------------ *)
+(* What would settle an open question                                   *)
+
+(* When the records leave a question about the world open, the checker
+   cannot produce what happened, but it can say what further observation
+   would decide it.  An observation is a kind of record in a month; its
+   outcomes are the addresses such a record could list.  For each outcome
+   the extracted checker is run on the claim's records with that record
+   added, under the same assumptions.  An outcome that no compatible
+   history allows is impossible and is dropped.  The observation settles
+   the question when at least one outcome is possible and every possible
+   outcome gives a determined verdict; the answer each outcome gives is
+   kept.  Each outcome is a separate run of the checker on a hypothetical
+   record, so nothing here changes any verdict of the case. *)
+
+type observation = {
+  o_kind : kind;
+  o_month : int;
+  o_outcomes : (int * answer) list;  (* possible outcome (address index) and the answer it settles *)
+}
+
+let observation c inp kind month =
+  let outcomes =
+    List.init (n_addresses c) (fun a ->
+        let r = { rec_id = "observation"; rec_kind = kind; rec_month = month; rec_addr = addr_id c a; rec_desc = "" } in
+        (a, run_input c { inp with record_specs = inp.record_specs @ [ r ] }))
+  in
+  let possible = List.filter (fun (_, v) -> match v with Inconsistent -> false | _ -> true) outcomes in
+  let settled = List.filter_map (fun (a, v) -> match v with Determined (ans, _) -> Some (a, ans) | _ -> None) possible in
+  if possible <> [] && List.length settled = List.length possible then
+    Some { o_kind = kind; o_month = month; o_outcomes = settled }
+  else None
+
+(* Every single observation that would settle the question, or [] when
+   the question is not an open question about the world. *)
+let would_settle c inp =
+  match run_input c inp with
+  | Underdetermined _ when is_world inp.question ->
+      List.concat_map
+        (fun kind -> List.filter_map (fun m -> observation c inp kind m) [ 0; 1; 2 ])
+        [ Register; Renewal; HomeVisit ]
+  | _ -> []

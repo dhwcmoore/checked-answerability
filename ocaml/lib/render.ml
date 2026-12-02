@@ -93,6 +93,8 @@ summary{cursor:pointer;color:var(--acc);font-size:14px}
 .reading{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:10px 0;background:#f7f9fc}
 .reading .ans{margin:2px 0 4px}
 .key{background:#fff8e6;border:1px solid #f0dca8;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px}
+.settle{border:1px solid var(--line);border-left:4px solid var(--und);border-radius:8px;padding:10px 14px;margin:12px 0;background:#fffdf7;font-size:14px}
+.settle table{margin-top:6px}
 footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f1f2f4;padding:1px 5px;border-radius:4px}
 .idx{display:grid;gap:14px}
@@ -298,6 +300,48 @@ let changed_badge c = function
   | None -> ""
   | Some (label, old) -> p {|<span class="chg">Changed: %s under &ldquo;%s&rdquo;</span>|} (esc (verdict_short c old)) (esc label)
 
+(* What would settle an open question about the world: each single
+   further record that decides it whatever it lists, with the answer each
+   possible outcome gives.  Computed by Engine.would_settle, one run of the
+   checker per outcome on a hypothetical record. *)
+let would_settle_html c (inp : input) =
+  if not (is_world inp.question) then ""
+  else
+    let present k m = List.exists (fun r -> r.rec_kind = k && r.rec_month = m) inp.record_specs in
+    let name (o : observation) =
+      let article = if present o.o_kind o.o_month then "Another" else "A" in
+      let what = String.lowercase_ascii (kind_label o.o_kind) in
+      match o.o_kind with
+      | HomeVisit -> p "%s %s in %s" article what c.months.(o.o_month)
+      | Register | Renewal -> p "%s %s for %s" article what c.months.(o.o_month)
+    in
+    let decides (o : observation) =
+      let groups =
+        List.fold_left
+          (fun acc (a, ans) ->
+            if List.exists (fun (ans', _) -> answer_eqb ans ans') acc then
+              List.map (fun (ans', l) -> if answer_eqb ans ans' then (ans', l @ [ a ]) else (ans', l)) acc
+            else acc @ [ (ans, [ a ]) ])
+          [] o.o_outcomes
+      in
+      String.concat " "
+        (List.map
+           (fun (ans, addrs) ->
+             p "%s %s, the answer is %s."
+               (match o.o_kind with HomeVisit -> "If it finds the applicant at" | Register | Renewal -> "If it lists")
+               (String.concat " or " (List.map (addr_span c) addrs))
+               (esc (answer_text c ans)))
+           groups)
+    in
+    match would_settle c inp with
+    | [] ->
+        {|<div class="settle"><h4>What would settle it</h4><p>No single further record would settle this question under this assumption set.</p></div>|}
+    | obs ->
+        p
+          {|<div class="settle"><h4>What would settle it</h4><p>Each record below would settle the question whatever it showed, under this assumption set. For every outcome the checker was run on these records with that one record added; no record of the case is changed, and outcomes that no compatible history allows are left out.</p><table><tr><th>A further record</th><th>What it would decide</th></tr>%s</table></div>|}
+          (String.concat ""
+             (List.map (fun o -> p "<tr><td>%s</td><td>%s</td></tr>" (esc (name o)) (decides o)) obs))
+
 let result_body ?was c (e : evaluation) =
   let recs = e.input.record_specs in
   let st = status_of e.result.verdict in
@@ -312,6 +356,7 @@ let result_body ?was c (e : evaluation) =
           {|<p>The records fit at least two histories that give different answers. Both are possible under the stated rules and assumptions; neither is claimed to be what happened.</p><div class="pair">%s%s</div>|}
           (history_card c recs e.input.question ~title:"History A" h1)
           (history_card c recs e.input.question ~title:"History B" h2)
+        ^ would_settle_html c e.input
     | Show_inconsistent ->
         p
           "<p>None of the %d histories in the declared model fits these records under these rules and assumptions. The checker gives no answer about residence, so nothing follows from the conflict.</p>"
@@ -463,6 +508,7 @@ let update_html c (uc : update_claim) =
                   p "<p>The new record does not settle the question under this set.</p><div class=\"pair\">%s%s</div>"
                     (history_card c recs_after q ~title:"History A" h1)
                     (history_card c recs_after q ~title:"History B" h2)
+                  ^ would_settle_html c { assumptions = ue.u_set.set_assumptions; record_specs = recs_after; question = q }
             in
             let dep =
               String.concat ""

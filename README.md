@@ -123,7 +123,7 @@ The prototype needs OCaml 4.14 or later, dune 3, and yojson. Rebuilding the proo
 
 `make full` compiles the proofs, regenerates the extraction, builds, runs the tests, writes the demo screens to `out/`, verifies every certificate, prepares, verifies and scores the paired experiment, the withholding pilot and the assumption experiment, and tests the model runner against a local mock of both APIs. `make` does the same without touching Rocq. Open `out/index.html`, or `out/R01-core/index.html` for the main screen, and use the switch at the top of a case page to change assumption set. `make paired`, `make withhold` and `make assume` each serve one experiment; the last two take the specification and run directory as variables for their second registrations, as the protocols describe.
 
-The test suite runs 5,105 checks.
+The test suite runs 5,173 checks.
 
 | Area | What is checked |
 |---|---|
@@ -132,6 +132,7 @@ The test suite runs 5,105 checks.
 | Core case | The two paired tests from the evaluation design on R01, and the record readings beside R03's inconsistent verdicts |
 | Paired experiment | Scoring refuses an edited prompt, a prompt edited together with its digest, an expected answer its certificate does not license, a swapped certificate, widened answer options, a changed case file and a stale template; it flags a partial run and recovers a frozen run that has no replies |
 | Withholding pilot | Malformed withholdings are refused when a case is loaded; preparation refuses a design the checker does not confirm or whose withheld versions differ in length; scoring refuses the same kinds of tampering as the paired gate, a mislabelled kind of withheld record and a missing item; the prompt audit passes; a truncated reply is never counted as an answer; a model's recorded settings are compared with its declaration; the paired contrast and each measure count what they claim to |
+| What would settle it | For every open question about the world on the demonstration cases, before and after each evidence update, the further records listed as settling it are exactly those that do, judged against the compatible histories themselves, each with the answer its outcome gives; on R01 the March question is settled by a March register entry or a March home visit and by no other single record |
 | Assumption experiment | Preparation refuses a case not built as designed; scoring refuses tampering as above, cases put in the wrong stratum and swapped versions; the prompt audit passes; the decision rules come out as they should on simulated models whose replies are known in advance |
 
 With the four claim-binding comparisons in the verifier disabled (assumption set, assumptions, records and question), 783 of these checks fail.
@@ -140,7 +141,7 @@ With the four claim-binding comparisons in the verifier disabled (assumption set
 
 | Case | What it shows |
 |---|---|
-| R01-core | Record, rule and residence questions on the same records; the residence question underdetermined with History A and History B; determined under the alternative set, with 48 contrary histories excluded only by the assumption that renewals are current; the March visit settling residence and making the alternative set inconsistent; the "Did the applicant move?" correction path |
+| R01-core | Record, rule and residence questions on the same records; the residence question underdetermined with History A and History B; determined under the alternative set, with 48 contrary histories excluded only by the assumption that renewals are current; the March visit settling residence and making the alternative set inconsistent; the further records that would settle the open March question, whatever they showed; the "Did the applicant move?" correction path |
 | R02-february-visit | An observation in February settles March only through the one-move assumption, which the screen names as the assumption doing the work |
 | R03-conflict | Conflicting observations give Inconsistent for every question, with no vacuous answer; the newest record's listing and rule R's selection are shown beside the inconsistency; weakening the visit rule restores consistency |
 | R04-divergent-family | The reply's counterexample: determined under each set, opposite answers, reported as divergent |

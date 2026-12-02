@@ -281,6 +281,24 @@ let family_json c = function
           ("per_set", `Assoc (List.map (fun (s, st) -> (s.set_id, status_json c st)) f.per_set));
         ]
 
+(* Each single further record that would settle an open question about
+   the world whatever it lists, with the answer each possible outcome gives. *)
+let would_settle_json c (inp : input) =
+  `List
+    (List.map
+       (fun (o : observation) ->
+         `Assoc
+           [
+             ("record_kind", `String (kind_key o.o_kind));
+             ("month", `String c.months.(o.o_month));
+             ( "outcomes",
+               `List
+                 (List.map
+                    (fun (a, ans) -> `Assoc [ ("address", `String (addr_id c a)); ("answer", answer_to_json c ans) ])
+                    o.o_outcomes) );
+           ])
+       (would_settle c inp))
+
 let evaluation_json c (e : evaluation) =
   `Assoc
     [
@@ -302,6 +320,7 @@ let evaluation_json c (e : evaluation) =
              (fun (r, s) -> `Assoc [ ("record", `String r.rec_id); ("without_it", status_json c s) ])
              e.dependence.record_effects) );
       ("obligations", obligations_json e.obligations);
+      ("would_settle", would_settle_json c e.input);
       ("certificate", `String (e.cert_id ^ ".json"));
     ]
 
