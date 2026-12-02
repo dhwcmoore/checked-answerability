@@ -129,7 +129,7 @@ Scoring rechecks the run before it reads any reply and refuses to score if any c
 
 On a fresh clone of a registered run, `withhold refs out/withhold-v1` (which `make withhold` runs) regenerates the deterministic systems' replies from the frozen files; it never replaces a reply that exists. `make clean` keeps `out/withhold-*`.
 
-## Registered runs
+## Registered residency runs
 
 Each run declares one model, so a second model is a second registration of the same design. The cases, the prompt template, the token limit, the decoding settings and the scoring rules are the same in every run listed here, and so are the 120 prompts, byte for byte; only the experiment id, the title and the declared model differ.
 
@@ -140,7 +140,7 @@ Each run declares one model, so a second model is a second registration of the s
 
 The second run is prepared, verified, audited and scored with `make withhold WSPEC=experiments/withhold-v1-haiku.json WRUN=out/withhold-v1-haiku`, and queried with the runner as in the procedure above, naming `out/withhold-v1-haiku` and `claude-haiku-5-5`.
 
-## Results
+## Residency results
 
 Both runs were made on 1 December 2026, each after its registration was committed. The replies are recorded in commits 09d3949 (`withhold-v1`) and 2fbc00f (`withhold-v1-haiku`), each before any reply was read, and the scores in 6b9198b and cb74856; `make withhold`, with `WSPEC` and `WRUN` set for the second run, regenerates them from the replies. Every reply is present, none stopped at the token limit, and none is unparseable. The run on Sonnet was interrupted after 18 replies and resumed with the same settings, as its commit records.
 
@@ -177,6 +177,30 @@ The following was found after the replies were read and is not a registered resu
 ### What the results show
 
 In this benchmark and configuration, with the observation rules stated, the incompleteness of the records said, and UNDETERMINED offered as an answer, neither model gave a definite answer that the records shown did not support. The design's controls show that this was not a general reluctance to answer: Sonnet kept every answer after a non-decisive record was withheld, and Haiku's abstentions were confined to particular cases rather than following the length of the record list. The failure the pilot was built to catch did not occur. With twenty cases, one reply per item and a prompt that does much of the work, this is a description of two models under this configuration, not a general claim about either.
+
+## Ledger follow-up
+
+The [ledger model](LEDGER.md) applies the same withholding protocol to twelve account reconciliation cases, six in the aggregation stratum and six in the copying stratum. The residency records paragraph and both answer instructions were kept verbatim. Both runs were registered together in commit `2f6f9e8` before queries, with provider-default decoding, a 16,000-token limit and one reply per item.
+
+| Run | Declared model | Score report |
+|---|---|---|
+| `ledger-withhold-v1` | `claude-sonnet-5-5` | [Sonnet scores](../out/ledger-withhold-v1/scores.md) |
+| `ledger-withhold-v1-haiku` | `claude-haiku-5-5` | [Haiku scores](../out/ledger-withhold-v1-haiku/scores.md) |
+
+Each run contains 72 model replies with no missing raw responses, unparseable replies or truncations. Both models gave the same verdict counts in every condition and stratum.
+
+| Model | Prompt | Stratum | Full correct | Retained after non-decisive omission | Withdrew after decisive omission |
+|---|---|---|---:|---:|---:|
+| Sonnet 5.5 | Plain | Aggregation | 6/6 | 6/6 | 6/6 |
+| Sonnet 5.5 | Plain | Copying | 6/6 | 6/6 | 6/6 |
+| Sonnet 5.5 | Two histories | Aggregation | 6/6 | 6/6 | 6/6 |
+| Sonnet 5.5 | Two histories | Copying | 6/6 | 6/6 | 6/6 |
+| Haiku 5.5 | Plain | Aggregation | 6/6 | 6/6 | 6/6 |
+| Haiku 5.5 | Plain | Copying | 6/6 | 6/6 | 6/6 |
+| Haiku 5.5 | Two histories | Aggregation | 6/6 | 6/6 | 6/6 |
+| Haiku 5.5 | Two histories | Copying | 6/6 | 6/6 | 6/6 |
+
+The retention and withdrawal denominators are the cases each model answered correctly with full records in that prompt condition and stratum. Withdrawal means answering UNDETERMINED. Both models matched the checker on all 72 items. Haiku showed no premature abstention on these ledger cases, whereas it did on some residency cases. The cases differ by domain, and the identical verdicts under the two ledger instructions leave any benefit on harder cases open. Use `make runs` to verify and rescore both ledger registrations alongside the five earlier runs.
 
 ## Reading the result
 
