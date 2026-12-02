@@ -117,6 +117,10 @@ A reading that has not been settled yields no verdict on screen and no certifica
 | `out/paired-v1/`, `out/withhold-v1*/`, `out/assume-v1-*/` | The frozen runs: manifests, prompts, certificates and audits, and for the runs made, the replies and scores |
 | `paper/` | The paper, its bibliography and the one prompt it reproduces in full |
 
+## Archived release
+
+Cite the [v1.0.0 residency artefact](https://doi.org/10.5281/zenodo.24745243) to refer to the exact version. The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.24745242) resolves to the latest archived version.
+
 ## Running it
 
 The prototype needs OCaml 4.14 or later, dune 3, and yojson. Rebuilding the proofs and the extraction also needs Coq 8.18 (the sources use `From Coq Require`, which Rocq 9 still accepts with a deprecation warning). On Ubuntu 24.04 everything is available from the system packages `coq ocaml-nox ocaml-dune ocaml-findlib libyojson-ocaml-dev`. The model runner and its tests need Python 3 and nothing beyond its standard library.
