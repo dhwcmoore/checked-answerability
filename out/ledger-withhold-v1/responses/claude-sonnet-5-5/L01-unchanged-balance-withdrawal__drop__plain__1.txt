@@ -1,0 +1,9 @@
+The carried-over balance is £100, so the balance at the start of January was £100 (record 1). Bank confirmations are reliable by assumption, so the January balance confirmation shows the January closing balance, which is £100 (record 2).
+
+The January closing balance is the opening balance plus £20 per deposit less £20 per withdrawal, all within January. A closing balance equal to the opening balance means the deposits and withdrawals in January cancel out. At most one of each is possible in a month, so there are two cases:
+- No deposit and no withdrawal.
+- One deposit and one withdrawal.
+
+Neither case can be ruled out from the records. No deposit or withdrawal confirmation is supplied, and no statement is supplied that could separate the cases. A withdrawal in January is therefore possible but not certain.
+
+FINAL ANSWER: UNDETERMINED

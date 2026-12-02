@@ -1,0 +1,12 @@
+A withdrawal in February can be neither confirmed nor ruled out.
+
+- Record 1 gives a starting balance of £80.
+- Record 2 shows £100 for January. A copied statement would show the carried-over £80, so the January statement must have been produced from the transactions. January therefore closed at £100, which means a net deposit of £20 in January.
+- Record 3 is reliable under the assumption, so no deposit was made in February.
+- Record 4 shows £80 for February, which can arise in two ways:
+  - If the February statement was produced from the transactions, February closed at £80. That is £20 below January's £100, so there was a withdrawal in February.
+  - If the February statement was copied, it shows the carried-over £80 whatever happened. February could then have had a withdrawal or no transaction at all. Both are consistent with the other records.
+
+The records do not say which of these applies to the February statement, so the answer is not settled.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,16 @@
+**Reasoning**
+
+1. **Starting balance:** The carried-over balance (record 1) gives £100 at the start of January.
+2. **Reliable confirmations:** The assumption that bank confirmations are reliable means each confirmation states the account correctly.
+3. **February closing balance:** The balance confirmation (record 2) gives a closing balance of £120 at the end of February. That is £20 above the starting £100, so the January and February transactions net to +£20.
+4. **January and February transactions:** Each month has at most one transaction, so a net of +£20 over two months requires exactly one deposit and no withdrawal across January and February.
+5. **March deposit:** The deposit confirmation (record 3) says no deposit was made in March, so March has no deposit.
+6. **March withdrawal:** The withdrawal confirmation (record 5) says a withdrawal of £20 was made in March. Because confirmations are reliable, this is correct, so March has a withdrawal.
+7. **March closing balance:** £100 + £20 − £20 = £100.
+8. **Statement check:** The March statement (record 4) shows £100. This matches the March closing balance if statements were produced from transactions, and matches the carried-over balance if they were copied. Either way it is consistent, so it does not change the answer.
+
+Every consistent situation therefore has a withdrawal in March, so the answer is YES. There is no pair of consistent situations giving opposite answers.
+
+SUPPORTING RECORDS: 1, 2, 3, 5
+
+FINAL ANSWER: YES

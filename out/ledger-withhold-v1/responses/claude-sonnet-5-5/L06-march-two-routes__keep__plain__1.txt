@@ -1,0 +1,14 @@
+Assumptions: confirmations are reliable, and every statement shows its month's closing balance.
+
+Record 1: the February closing balance is £80.
+Record 2: the March closing balance is £80.
+So the net change from the end of February to the end of March is 0 (March closing minus February closing).
+
+Record 3: the confirmation is reliable, so no deposit was made in March.
+
+March's net change is 20 × deposits − 20 × withdrawals. With no deposit, this equals −20 × withdrawals. Since the net change is 0, there were no withdrawals in March.
+
+The start balance and the other months do not matter, because the difference between the two closing balances depends only on March's transactions.
+
+SUPPORTING RECORDS: 1, 2, 3
+FINAL ANSWER: NO

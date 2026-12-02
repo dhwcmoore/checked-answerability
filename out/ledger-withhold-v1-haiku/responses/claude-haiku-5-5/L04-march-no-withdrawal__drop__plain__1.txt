@@ -1,0 +1,14 @@
+**Reasoning**
+
+Let the closing balance of February be C_Feb and of March be C_Mar. Since bank confirmations are assumed reliable, the two balance confirmations give:
+
+- C_Feb = £100 (record 1)
+- C_Mar = £100 (record 2)
+
+Because C_Mar = C_Feb + £20 × (deposit in March − withdrawal in March), the two confirmations together require that March's deposit and withdrawal net to zero. So either March had no transactions, or it had both a deposit and a withdrawal.
+
+Both possibilities remain consistent with every rule and record. For example, with a starting balance of £100 and no transactions in any month, both confirmations read £100. Alternatively, with a starting balance of £100, no transactions in January or February, and a deposit and a withdrawal in March, both confirmations also read £100. The carried-over balance, the statements, and the deposit and withdrawal confirmations are not supplied, so nothing rules out either case.
+
+The records therefore do not settle whether a withdrawal was made in March.
+
+FINAL ANSWER: UNDETERMINED

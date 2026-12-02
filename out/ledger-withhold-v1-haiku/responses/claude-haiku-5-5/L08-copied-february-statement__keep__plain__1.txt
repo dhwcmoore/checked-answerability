@@ -1,0 +1,9 @@
+**Answer: NO.** No withdrawal was made in February.
+
+1. **Bank confirmations are reliable** (assumption), so the February balance confirmation gives the true February closing balance, £100 (record 4), and the February deposit confirmation correctly shows no deposit in February (record 3).
+2. **The January statement was produced from the transactions, not copied.** If it had been copied, it would show the carried-over balance of £80 (record 1). It shows £100 (record 2), so the January closing balance is £100.
+3. **February's closing balance equals January's closing balance plus any February deposit, minus any February withdrawal.** That gives 100 = 100 + 0 − (February withdrawal), so the February withdrawal is £0. No withdrawal was made in February.
+
+SUPPORTING RECORDS: 1, 2, 3, 4
+
+FINAL ANSWER: NO

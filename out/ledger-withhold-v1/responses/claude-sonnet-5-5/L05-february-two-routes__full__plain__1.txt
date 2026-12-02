@@ -1,0 +1,9 @@
+Confirmations are reliable (assumption), so record 5 applies: the bank confirms a withdrawal of £20 in February. A reliable withdrawal confirmation "says correctly whether a withdrawal was made in that month". The record says the bank confirms a withdrawal, so a withdrawal was made in February.
+
+Consistency check: Record 1 gives a January closing balance of £100 and record 3 gives a February closing balance of £100. Record 4 confirms a February deposit and record 5 a February withdrawal, so the net change in February is 0. This matches the £100 closing balance in both months. The records are consistent with each other.
+
+Record 5 settles the question directly.
+
+SUPPORTING RECORDS: 5
+
+FINAL ANSWER: YES

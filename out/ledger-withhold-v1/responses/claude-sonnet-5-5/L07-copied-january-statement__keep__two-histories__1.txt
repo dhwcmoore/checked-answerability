@@ -1,0 +1,15 @@
+Assumptions: confirmations are reliable. Also "at most one transaction, a deposit or a withdrawal, is made in each month". This is stricter than the situation's description, which allowed both a deposit and a withdrawal in one month. The assumption must be accepted, so each month has at most one transaction.
+
+Record 1: the starting balance is £100.
+Record 2: reliable, so no deposit was made in January.
+Record 3: reliable, so the January closing balance is £80.
+
+The closing balance is the start balance plus deposits minus withdrawals, so £80 = 100 + 0 − 20 × (withdrawals in January). That gives exactly one withdrawal in January. This is consistent with the assumption of at most one transaction, since January has only a withdrawal and no deposit.
+
+Could any consistent situation say otherwise? The start balance is fixed at £100 by record 1, and reliability is fixed by the assumption. Statements are not supplied, so whether they were copied does not matter. Every consistent situation therefore has a withdrawal in January.
+
+The two records used are the carried-over balance (1) and the balance confirmation (3), together with the deposit confirmation (2), which rules out a deposit.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: YES

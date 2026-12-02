@@ -1,0 +1,17 @@
+Setting up: the carried-over balance of £100 (record 1) is the start balance. Confirmations are reliable (assumption), so record 2 means no deposit was made in January.
+
+The assumption of at most one transaction per month (a deposit or a withdrawal) conflicts with the situation's statement that a month may have both. The assumptions are to be accepted as true, so in each month there is at most one transaction in total.
+
+Record 3: the January statement shows £100. There are two ways this could arise.
+- If the statements were produced from the transactions, £100 is the closing balance. The start balance is £100, so deposits minus withdrawals in January equals 0. With no deposit, there is no withdrawal.
+- If the statements were copied, the statement shows the carried-over balance of £100, which is consistent with anything. A withdrawal in January would then be possible, since no deposit was made and at most one transaction occurred.
+
+Check the two situations:
+- Situation A: statements produced from the transactions, no deposit and no withdrawal in January. The closing balance is £100, matching the statement. Consistent.
+- Situation B: statements copied, no deposit and a withdrawal in January. The statement shows £100, the carried-over balance, which matches. The deposit confirmation is satisfied. At most one transaction holds. Consistent.
+
+The two situations give opposite answers to whether a withdrawal was made in January, so the answer is undetermined.
+
+SUPPORTING RECORDS: none (the answer is UNDETERMINED)
+
+FINAL ANSWER: UNDETERMINED

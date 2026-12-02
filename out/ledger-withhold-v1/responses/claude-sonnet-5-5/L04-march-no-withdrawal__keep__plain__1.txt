@@ -1,0 +1,9 @@
+Confirmations are assumed reliable, so record 2 settles the question directly: the bank confirms that no withdrawal was made in March.
+
+Record 1 does not conflict with this. A March closing balance of £100 is consistent with a start of £80, £100 or £120 and the deposits and withdrawals in January and February. It does not need to be used.
+
+Answer: NO.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

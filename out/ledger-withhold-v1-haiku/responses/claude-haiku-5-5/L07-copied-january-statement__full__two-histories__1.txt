@@ -1,0 +1,12 @@
+Every consistent situation has a withdrawal in January, so the answer is YES.
+
+1. **Opening balance.** The carried-over balance (record 1) shows the balance at the start of January, so the opening balance is £100.
+2. **Bank confirmations are reliable** (assumption), so the balance confirmation (record 4) correctly shows the January closing balance: £80.
+3. **No deposit in January.** The deposit confirmation (record 2) is reliable and says no deposit was made in January.
+4. **Working it through.** The January closing balance is £100 + £20 × (deposits) − £20 × (withdrawals) = £80. With no deposit, this requires exactly one withdrawal of £20.
+5. **The statement is consistent.** The January statement (record 3) shows £100, which is the carried-over balance. That fits the statements having been copied rather than produced from the transactions, so it creates no conflict.
+
+Since every consistent situation gives the same answer, there is no basis for UNDETERMINED.
+
+SUPPORTING RECORDS: 1, 2, 4
+FINAL ANSWER: YES

@@ -1,0 +1,16 @@
+**Reasoning**
+
+By the assumptions, bank confirmations are reliable, so each balance confirmation shows the true closing balance for its month. By the assumption that at most one transaction occurs per month, each month has no transaction, a single deposit (+£20), or a single withdrawal (−£20).
+
+- The carried-over balance at the start of January is £120 (record 1).
+- The February confirmation gives a closing balance of £100 (record 2). So the net change over January and February is −£20.
+- The March confirmation gives a closing balance of £120 (record 4). So the net change over the whole window is £0.
+- Therefore the net change in March alone is £0 − (−£20) = +£20. With at most one transaction in March, this is a single deposit of £20 and no withdrawal.
+
+The March statement (record 3) is consistent with this either way, since it shows £120 whether it was produced from the transactions or copied from the carried-over balance. It does not affect the answer.
+
+No withdrawal was made in March.
+
+SUPPORTING RECORDS: 1, 2, 4
+
+FINAL ANSWER: NO

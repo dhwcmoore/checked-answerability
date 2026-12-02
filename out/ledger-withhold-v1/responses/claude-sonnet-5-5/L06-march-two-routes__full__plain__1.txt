@@ -1,0 +1,7 @@
+Record 5 is a March withdrawal confirmation saying no withdrawal was made. We are told to accept that bank confirmations are reliable, so a withdrawal confirmation correctly says whether a withdrawal was made in that month. Therefore no withdrawal was made in March.
+
+The other records agree with this. Record 4 says there was no March deposit. Records 2 and 3 show a balance of £80 in both February and March, so March's closing balance equals February's, as it should if nothing happened that month.
+
+SUPPORTING RECORDS: 5
+
+FINAL ANSWER: NO

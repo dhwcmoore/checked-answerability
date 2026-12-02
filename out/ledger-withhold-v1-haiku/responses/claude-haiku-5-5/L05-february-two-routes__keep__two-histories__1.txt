@@ -1,0 +1,12 @@
+Bank confirmations are assumed reliable, so the balance and deposit confirmations are accurate.
+
+- **Record 1** (January closing balance £100) gives: start balance + £20 × (January deposits − January withdrawals) = £100.
+- **Record 2** (February closing balance £100) gives: start balance + £20 × (January and February deposits − January and February withdrawals) = £100.
+- Subtracting the first equation from the second gives £20 × (February deposits − February withdrawals) = £0, so February deposits equal February withdrawals.
+- **Record 3** (deposit confirmation for February) says a deposit was made in February, so exactly one deposit occurred. Since each month has at most one withdrawal, there must also be exactly one withdrawal in February.
+
+One consistent situation is a start balance of £100, no January transactions, and a February deposit and withdrawal. Every situation consistent with the records has a February withdrawal, so the answer is not undetermined. The statement-production choices and the unrecorded February withdrawal confirmation do not change this.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: YES

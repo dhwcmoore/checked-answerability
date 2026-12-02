@@ -1,0 +1,7 @@
+Bank confirmations are assumed to be reliable, so a withdrawal confirmation correctly says whether a withdrawal was made in its month. Record 4 is a January withdrawal confirmation stating that no withdrawal was made, so no withdrawal was made in January.
+
+The other records are consistent with this. The opening balance is £120 (record 1) and the confirmed January closing balance is £140 (record 3). That implies a £20 deposit and no withdrawal in January. The January statement showing £120 (record 2) is explained if it was copied from the carried-over balance rather than produced from the transactions. The February withdrawal (record 5) is a different month and does not affect the answer.
+
+SUPPORTING RECORDS: 4
+
+FINAL ANSWER: NO

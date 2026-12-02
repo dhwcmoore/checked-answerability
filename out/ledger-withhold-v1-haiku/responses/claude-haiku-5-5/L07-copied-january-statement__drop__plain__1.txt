@@ -1,0 +1,9 @@
+Two possibilities remain open, so the records do not settle whether a withdrawal was made in January.
+
+- The carried-over balance (record 1) fixes the balance at the start of the window at £100.
+- The deposit confirmation (record 2) is reliable, since bank confirmations are assumed reliable, so there was no deposit in January.
+- The January statement (record 3) shows £100. If it was produced from the transactions, its closing balance is £100 + £0 − (withdrawal in January, if any), so £100 means no withdrawal. If it was copied, it shows the carried-over balance of £100 regardless of what happened in January, so it says nothing about a withdrawal.
+
+Both readings fit every supplied record. The statements were produced from transactions with no January withdrawal, or they were copied with a January withdrawal. The records do not say which, and no balance confirmation or withdrawal confirmation was supplied to decide it.
+
+FINAL ANSWER: UNDETERMINED

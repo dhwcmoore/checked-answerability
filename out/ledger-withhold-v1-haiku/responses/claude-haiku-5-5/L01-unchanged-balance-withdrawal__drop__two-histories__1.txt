@@ -1,0 +1,16 @@
+**Reasoning**
+
+- Record 1 fixes the balance at the start of January at £100.
+- Record 2, with the assumption that bank confirmations are reliable, shows the January closing balance is £100.
+- The January closing balance is £100 + £20 × (January deposits) − £20 × (January withdrawals). For this to equal £100, the deposit and withdrawal counts must match. Each is at most one, so January has either no transactions or both a deposit and a withdrawal.
+
+Two situations fit every record, rule and assumption:
+
+- **Situation A:** No transactions in January. The closing balance is £100, and no withdrawal was made.
+- **Situation B:** One deposit and one withdrawal in January. The closing balance is £100, and a withdrawal was made.
+
+Nothing else constrains January. The statements are not supplied, and the rules allow each month's statements to be either produced or copied. February and March are unconstrained. So the question cannot be settled, and the two situations give opposite answers.
+
+SUPPORTING RECORDS: not applicable
+
+FINAL ANSWER: UNDETERMINED

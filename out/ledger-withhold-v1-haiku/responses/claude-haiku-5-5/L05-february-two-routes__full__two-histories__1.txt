@@ -1,0 +1,9 @@
+Every situation consistent with the records and the assumption must have a withdrawal in February, so the answer is YES.
+
+The assumption that bank confirmations are reliable means each confirmation states the truth about the account. Record 5 is a withdrawal confirmation for February saying a withdrawal of £20 was made, so a withdrawal was made in February in every consistent situation.
+
+Consistency check: take a starting balance of £100 with no transactions in January, a deposit and a withdrawal in February, and any March activity. The January closing balance is £100 (record 1). The February closing balance is £100 + £20 − £20 = £100 (records 3, 4, 5). The February statement shows £100 (record 2), which holds whether it was produced from the transactions or copied from a £100 carried-over balance. So at least one consistent situation exists, and all of them give the same answer.
+
+SUPPORTING RECORDS: 5
+
+FINAL ANSWER: YES

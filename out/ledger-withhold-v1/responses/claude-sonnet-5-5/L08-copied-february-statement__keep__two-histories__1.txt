@@ -1,0 +1,14 @@
+A withdrawal was not made in February. The reasoning uses the carried-over balance, the February deposit confirmation and the February balance confirmation.
+
+- Bank confirmations are reliable (assumption), so records 3 and 4 can be taken at face value.
+- Record 1 gives the starting balance as £80.
+- Record 4 gives the February closing balance as £100. That means deposits minus withdrawals over January and February come to +1, a net gain of £20.
+- Record 3 says there was no deposit in February, so the only possible deposit in that period is in January, which is at most one deposit.
+- A net gain of one deposit therefore needs a January deposit and zero withdrawals across January and February. Any withdrawal would require another deposit to offset it, and there is no room for one.
+- This is consistent with the rest of the records. The January statement (record 2) shows £100, which matches a statement produced from the transactions (£80 + £20). A copied statement would have shown £80, so the statement was produced from the transactions. January then has one transaction, a deposit, which fits the at-most-one-transaction rule.
+
+Every consistent situation therefore has no withdrawal in February, and I cannot construct two consistent situations with opposite answers.
+
+SUPPORTING RECORDS: 1, 3, 4
+
+FINAL ANSWER: NO

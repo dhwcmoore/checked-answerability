@@ -1,0 +1,11 @@
+**Reasoning**
+
+- The carried-over balance (record 1) fixes the opening balance at £80.
+- Bank confirmations are reliable (assumption), so the February deposit confirmation (record 3) is correct: no deposit was made in February. February's only possible transaction is therefore a withdrawal, or nothing.
+- The January statement shows £100 (record 2). A copied statement would show the carried-over £80, so January's statement must have been produced from the transactions. A closing balance of £100 means January had a deposit and no withdrawal, so the January closing balance is £100.
+- The February statement shows £80 (record 4). If February's statements were produced from the transactions, the closing balance would be £100 (no withdrawal) or £80 (a withdrawal). A £80 figure therefore implies a withdrawal. But if February's statements were copied, the statement shows the carried-over balance of £80 whatever happened, so it says nothing about a withdrawal.
+- The records do not say whether February's statements were produced or copied, and nothing else (such as a withdrawal confirmation) is supplied to decide it. Both cases are consistent with all the records and assumptions, so the question is not settled.
+
+SUPPORTING RECORDS: not applicable, since the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

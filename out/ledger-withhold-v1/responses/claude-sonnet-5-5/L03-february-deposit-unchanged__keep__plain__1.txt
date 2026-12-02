@@ -1,0 +1,9 @@
+A withdrawal was made in February.
+
+- Records 1 and 2, together with the assumption that every statement shows its month's closing balance, give a closing balance of £120 for both January and February.
+- So the February closing balance equals the January closing balance, and February's deposits and withdrawals net to zero.
+- Record 3 says a £20 deposit was made in February. Bank confirmations are assumed reliable, so this is correct.
+- With a £20 deposit in February, the net change is zero only if there was also a £20 withdrawal that month.
+
+SUPPORTING RECORDS: 1, 2, 3
+FINAL ANSWER: YES

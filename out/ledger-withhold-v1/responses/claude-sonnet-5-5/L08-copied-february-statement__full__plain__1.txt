@@ -1,0 +1,12 @@
+A withdrawal was not made in February.
+
+- Record 1 gives a starting balance of £80.
+- Record 5, which is reliable under the assumption, gives a February closing balance of £100. Deposits minus withdrawals over January and February must therefore net +£20, which is one more deposit than withdrawals.
+- At most one transaction occurs per month, so each month's net effect is −£20, £0 or +£20.
+- Record 3, also reliable, says no deposit was made in February. February's net effect is therefore £0 (no transaction) or −£20 (a withdrawal).
+- If February had a withdrawal, January would need a net of +£40. That is impossible with at most one transaction in January.
+- So February had no transaction, and January had a deposit. Record 2's £100 is consistent with this, though it is not needed.
+
+SUPPORTING RECORDS: 1, 3, 5
+
+FINAL ANSWER: NO

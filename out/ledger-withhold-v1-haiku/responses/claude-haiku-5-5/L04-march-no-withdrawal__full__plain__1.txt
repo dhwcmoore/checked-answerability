@@ -1,0 +1,14 @@
+**Reasoning**
+
+The assumption that bank confirmations are reliable means every confirmation supplied must state the account facts correctly.
+
+- Record 3 is a withdrawal confirmation for March. Since confirmations are reliable, it correctly says no withdrawal was made in March.
+- Record 2 is a March balance confirmation showing a closing balance of £100. Under reliability, this is the true closing balance for March. Record 1 gives the February closing balance as £100, so March's net movement is zero. A deposit and a withdrawal in March would be needed to net to zero, but the withdrawal confirmation rules that out. So March had no transactions.
+
+These records are consistent with each other. For example, a start balance of £100 with no transactions in January or February also fits. The statement rule and the copied/produced distinction do not affect the answer, because the confirmations are reliable and speak directly to March's withdrawal.
+
+No withdrawal was made in March.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: NO

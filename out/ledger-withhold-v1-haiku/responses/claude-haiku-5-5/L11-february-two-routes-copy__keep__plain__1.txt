@@ -1,0 +1,15 @@
+A withdrawal was made in February.
+
+**Closing balance at end of February:** Record 4 is a balance confirmation for February, showing £80. Since bank confirmations are reliable, this is the true closing balance for February.
+
+**Closing balance at end of January:** Record 1 shows £100 at the end of January, again reliable.
+
+**Deposits in February:** Record 2 says no deposit was made in February. Reliability means this is correct.
+
+**Net change in February:** The February closing balance equals the January closing balance plus £20 for each February deposit, less £20 for each February withdrawal. So £80 = £100 + £20 × (0 deposits) − £20 × (withdrawals in February). This gives exactly one withdrawal in February.
+
+**Consistency check:** Record 3 (the February statement shows £100) cannot be a statement produced from the transactions, since that would show £80. So the statements were copied, and the £100 is the carried-over balance. That is consistent with January having no net change (£100 at both start and end), and with the single February withdrawal. The "at most one transaction per month" assumption is also satisfied.
+
+SUPPORTING RECORDS: 1, 2, 4
+
+FINAL ANSWER: YES

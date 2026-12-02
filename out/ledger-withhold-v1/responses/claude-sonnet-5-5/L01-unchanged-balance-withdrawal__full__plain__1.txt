@@ -1,0 +1,9 @@
+Bank confirmations are assumed reliable, so record 3 (the bank confirms a withdrawal of £20 in January) says correctly that a withdrawal was made in that month.
+
+One point needs checking. The record says the bank "confirms a withdrawal of £20", which could be read as a confirmation that a withdrawal occurred. A withdrawal confirmation for a month "says correctly whether a withdrawal was made in that month", and this one affirms that one was made, so the answer is YES.
+
+Records 1 and 2 are consistent with this. The balance starts at £100 and closes January at £100, so a deposit must also have been made in January, which offsets the withdrawal. They are not needed to settle the answer.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: YES

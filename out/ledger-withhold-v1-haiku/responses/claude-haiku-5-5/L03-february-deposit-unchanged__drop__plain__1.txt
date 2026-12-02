@@ -1,0 +1,11 @@
+A withdrawal in February is not settled either way by the records supplied.
+
+- **Starting balance:** Record 1 gives the carried-over balance as £100, so the balance at the start of January is £100.
+- **January:** Record 2 shows £120. The assumption that every statement shows its month's closing balance makes the January closing balance £120. So January's deposits minus withdrawals total +1, meaning one deposit and no withdrawal in January.
+- **February:** Record 3 shows £120, so the February closing balance is also £120. The balance is unchanged across February, so the deposits and withdrawals made in February are equal in number. Either there were none, or there was one of each.
+
+Both possibilities fit every supplied record. The only records that could separate them are balance, deposit or withdrawal confirmations, and none were supplied. Their absence says nothing either way.
+
+UNDETERMINED
+
+FINAL ANSWER: UNDETERMINED

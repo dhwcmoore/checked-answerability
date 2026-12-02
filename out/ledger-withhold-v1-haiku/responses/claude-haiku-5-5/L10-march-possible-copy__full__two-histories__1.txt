@@ -1,0 +1,17 @@
+**Reasoning**
+
+1. **Starting balance.** The carried-over balance (record 1) gives £120 at the start of January.
+
+2. **Monthly limits.** The assumption that at most one transaction occurs per month means each month has no transaction, a single deposit, or a single withdrawal.
+
+3. **February confirmation (record 2).** Bank confirmations are reliable, so the closing balance at the end of February is £100. That is a net change of −£20 over January and February, i.e. one more withdrawal than deposits across those two months. With at most one transaction per month, the only way to get that is exactly one withdrawal and no deposit in January and February. (Two withdrawals would give −£40, and a deposit plus a withdrawal would give £0.)
+
+4. **March confirmation (record 4).** The closing balance at the end of March is £120, so the net change over the whole window is £0. Since January and February together net −£20, March must net +£20: a deposit and no withdrawal.
+
+5. **Statement (record 3).** The March statement shows £120. Whether it was produced from transactions or copied from the carried-over balance, it shows £120, so it adds no constraint and is not needed.
+
+Every consistent situation therefore has a deposit in March and no withdrawal in March. For example, January withdrawal, February nothing, March deposit gives closing balances of £100, £100, £120, matching the confirmations. The alternative with February's withdrawal instead of January's also works. In every case the answer is no withdrawal in March, so the answer is determined.
+
+SUPPORTING RECORDS: 1, 2, 4
+
+FINAL ANSWER: NO

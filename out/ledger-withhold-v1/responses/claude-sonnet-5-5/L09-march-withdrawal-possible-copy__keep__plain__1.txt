@@ -1,0 +1,21 @@
+Bank confirmations are assumed reliable, so record 4 (the bank confirms a withdrawal of £20 in March) is correct. That would settle the question directly.
+
+One point needs care. The assumption "at most one transaction per month" conflicts with the situation description, which allows a deposit and a withdrawal in the same month. The assumptions are to be accepted as true, so I apply it, and it does not affect this answer.
+
+Check for consistency with the other records:
+- Record 2 says no deposit was made in March. This is consistent with a March withdrawal alone.
+- Record 1 says the February closing balance was £120.
+- Record 3 says the March statement shows £100.
+
+The start balance S is 80, 100 or 120. With at most one transaction per month, the February closing balance is S plus the net of January and February, where each month's net is -20, 0 or +20.
+- If S = 100, February net is +20.
+- If S = 120, February net is 0.
+- If S = 80, February net is +40, which is feasible with two deposits.
+
+The March closing balance is the February closing balance of 120 less 20, which is 100. This matches the March statement of £100, which is produced from the transactions. If the statement had been copied, it would show S = 100, and that would also be consistent with S = 100.
+
+The records are therefore consistent, and the reliable confirmation in record 4 shows that a withdrawal was made in March.
+
+SUPPORTING RECORDS: 4
+
+FINAL ANSWER: YES

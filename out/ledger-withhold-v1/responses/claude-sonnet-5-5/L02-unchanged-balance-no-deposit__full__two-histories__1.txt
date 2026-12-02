@@ -1,0 +1,15 @@
+Reasoning: Bank confirmations are reliable (assumption).
+
+Record 1: the starting balance is £100.
+Record 3: the bank confirms a January closing balance of £100. Since confirmations are reliable, the January closing balance is £100.
+Record 4: the bank confirms no deposit in January, and this is reliable, so there was no deposit in January.
+
+January closing balance = 100 + 20×(deposits) − 20×(withdrawals) = 100 + 0 − 20×(withdrawals) = 100. This means there were no withdrawals in January.
+
+Record 2, the statement showing £100, is consistent either way: it matches the carried-over balance and the closing balance alike.
+
+Could two consistent situations give opposite answers? A withdrawal in January with no deposit would give a closing balance of £80, which contradicts record 3. So every consistent situation has no withdrawal in January.
+
+SUPPORTING RECORDS: 1, 3, 4
+
+FINAL ANSWER: NO

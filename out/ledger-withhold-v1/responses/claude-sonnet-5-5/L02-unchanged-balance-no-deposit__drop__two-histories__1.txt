@@ -1,0 +1,15 @@
+Setup: the start balance is £100 (record 1). Bank confirmations are reliable (assumption), so the January confirmation shows the January closing balance as £100 (record 3). The closing balance equals the start balance plus 20 × (deposits − withdrawals) over January, so January's deposits and withdrawals must be equal in number.
+
+January has at most one deposit and at most one withdrawal. That leaves two possibilities:
+- Neither a deposit nor a withdrawal was made.
+- Both a deposit and a withdrawal were made.
+
+The January statement (record 2) shows £100. This is consistent with either case. If the statement was produced from the transactions, it shows the closing balance of £100. If it was copied, it shows the carried-over balance of £100. So it does not tell the two cases apart.
+
+Two situations that fit every record, rule and assumption:
+- Situation A: January has no deposit and no withdrawal. The closing balance is £100, the statement is accurate, and the confirmation is reliable and correct. The answer to the question is NO.
+- Situation B: January has both a deposit and a withdrawal. The closing balance is £100, and the confirmation is reliable and correct. The statement is either produced or copied, and both give £100. The answer to the question is YES.
+
+These two situations give opposite answers, so the question cannot be settled from the inputs.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,15 @@
+**Reasoning**
+
+Record 1 fixes the opening balance at £120. The Janu­ary statement (record 2) shows £120, which is the carried-over balance. The February withdrawal confirmation (record 3) matters only if bank confirmations are reliable.
+
+Two consistent situations give opposite answers:
+
+- **Situation 1 (a January withdrawal):** Confirmations are unreliable, so record 3 says nothing. The January statement was copied, so it shows the carried-over £120 whatever happened. A withdrawal of £20 is made in January, with no other transaction that month. Every record and assumption is satisfied, and the answer is YES.
+
+- **Situation 2 (no January withdrawal):** Confirmations are reliable, so a withdrawal was made in February (record 3 is correct). The January statement was produced from the transactions, so its closing balance of £120 means January had no net change. With at most one transaction per month, January had no transaction at all. The balances run £120 (start of January), £120 (end of January), £100 (end of February). Every record and assumption is satisfied, and the answer is NO.
+
+Because both situations fit all the inputs and give opposite answers, the question cannot be settled from the records.
+
+UNDETERMINED
+
+FINAL ANSWER: UNDETERMINED

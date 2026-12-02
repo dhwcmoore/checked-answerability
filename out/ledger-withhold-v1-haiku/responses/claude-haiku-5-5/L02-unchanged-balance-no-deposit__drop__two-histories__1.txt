@@ -1,0 +1,13 @@
+**Reasoning**
+
+1. The carried-over balance (record 1) gives the start-of-January balance as £100.
+2. The January balance confirmation (record 3) is reliable by assumption, so it shows the January closing balance, which must be £100. Since the closing balance is £100 + £20 × (deposits − withdrawals), January must have equal numbers of deposits and withdrawals: either neither, or both.
+3. The January statement (record 2) shows £100. If it was produced from the transactions, this again requires equal deposits and withdrawals in January. If it was copied, it shows the carried-over balance of £100, which is always true. Either way it is consistent with both cases in step 2.
+
+Two consistent situations give opposite answers:
+- **Situation A:** Start balance £100; no deposit and no withdrawal in January; January statement copied. Closing January balance is £100, which matches record 2 and record 3. No withdrawal in January.
+- **Situation B:** Start balance £100; one deposit and one withdrawal in January; January statement produced from transactions. Closing January balance is £100 + £20 − £20 = £100, which matches record 2 and record 3. A withdrawal was made in January.
+
+The records cannot distinguish these, so the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

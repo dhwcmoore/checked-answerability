@@ -1,0 +1,12 @@
+Two situations fit every record, rule and assumption but give opposite answers, so the answer is UNDETERMINED.
+
+Bank confirmations are reliable, so records 1 and 3 give the true closing balances: £100 for January and £100 for February.
+
+The February closing balance equals the January closing balance. February's deposits and withdrawals must therefore cancel, so February had either no transactions or both a deposit and a withdrawal. Nothing supplied separates these two cases.
+
+- **Situation A:** The opening balance is £100, and there were no transactions in January or February. The closing balances are £100 and £100, which matches records 1 and 3. The February statement shows £100 whether it was produced or copied, so record 2 fits. No withdrawal was made in February.
+- **Situation B:** The opening balance is £100, there were no transactions in January, and February had one deposit and one withdrawal. The closing balances are again £100 and £100, which matches records 1 and 3. The February statement, if produced from the transactions, shows £100, so record 2 fits. A withdrawal was made in February.
+
+Both situations are consistent with everything supplied, and they give opposite answers.
+
+FINAL ANSWER: UNDETERMINED

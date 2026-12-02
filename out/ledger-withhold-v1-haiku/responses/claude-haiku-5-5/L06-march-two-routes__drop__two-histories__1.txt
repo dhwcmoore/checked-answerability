@@ -1,0 +1,19 @@
+**Reasoning**
+
+Because bank confirmations are reliable, the January balance confirmation gives the January closing balance: £100 (record 1).
+
+The assumption that every statement shows its month's closing balance means the February and March statements (records 2 and 3) show closing balances of £80 each. This holds whether the statements were produced or copied, since a copied statement showing the carried-over balance must then equal that month's closing balance.
+
+From these:
+- January closing £100 means the start balance plus January's net movement is £100, so the start balance is £80, £100 or £120 with a net movement of +£20, 0 or −£20 respectively.
+- February closing £80 means February's net movement is −£20: a withdrawal and no deposit.
+- March closing £80 means March's net movement is 0: either no transactions in March, or both a deposit and a withdrawal.
+
+Both March cases fit every record, rule and assumption. For example, take a start balance of £100 with no January net movement, a withdrawal only in February, and then:
+
+- **Situation A:** no transactions in March. March has no withdrawal, and the March closing balance is £80.
+- **Situation B:** a deposit and a withdrawal in March. A withdrawal was made, and the March closing balance is still £80.
+
+These two situations are consistent with everything and give opposite answers to the question, so the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

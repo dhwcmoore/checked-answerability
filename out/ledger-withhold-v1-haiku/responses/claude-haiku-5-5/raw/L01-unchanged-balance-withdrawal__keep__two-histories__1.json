@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011ChcnjKsRHGSiJ7CDRLKLq",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+    },
+    {
+      "type": "text",
+      "text": "Bank confirmations are assumed to be reliable. Under the rules, a withdrawal confirmation for a month then says correctly whether a withdrawal was made in that month. Record 2 confirms a withdrawal of \u00a320 in January, so a withdrawal was made in January.\n\nEvery situation consistent with the inputs therefore gives YES. Such situations exist. For example, starting from the \u00a3100 carried-over balance (record 1), take a single January withdrawal with no other transactions. The statements can be either produced or copied without contradicting anything, so this is consistent with all records, rules and the assumption. No consistent situation gives NO, so the answer is not UNDETERMINED.\n\nSUPPORTING RECORDS: 2\n\nFINAL ANSWER: YES"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 1163,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 555,
+    "output_tokens_details": {
+      "thinking_tokens": 308
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

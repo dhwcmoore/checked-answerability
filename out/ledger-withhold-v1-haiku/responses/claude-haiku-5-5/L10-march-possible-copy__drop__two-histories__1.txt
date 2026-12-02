@@ -1,0 +1,14 @@
+**Reasoning**
+
+1. The carried-over balance (record 1) fixes the start of January at £120.
+2. Bank confirmations are assumed reliable, so the February balance confirmation (record 2) gives the February closing balance: £100. That requires a net of one more withdrawal than deposit across January and February. Either January has a withdrawal and February has no transaction, or January has no transaction and February has a withdrawal.
+3. The March statement (record 3) shows £120. If March's statements were produced from the transactions, the March closing balance would be £120, which means a net of zero across the window. Since January–February is already net −1, March would need a net of +1, so a deposit and no withdrawal. If March's statements were copied, the statement shows the carried-over balance of £120 regardless of what happened, so it tells us nothing about March's transactions.
+
+Two situations consistent with all records, rules and assumptions:
+
+- **Situation A:** January has a withdrawal, February has no transaction, March has a withdrawal. The February closing balance is £100 (confirmed). The March closing balance is £80. March's statement was copied, so it shows £120. A withdrawal was made in March.
+- **Situation B:** January has a withdrawal, February and March have no transactions. The February closing balance is £100 (confirmed). The March closing balance is £100. March's statement was copied, so it shows £120. No withdrawal was made in March.
+
+These two situations give opposite answers to the question, so the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

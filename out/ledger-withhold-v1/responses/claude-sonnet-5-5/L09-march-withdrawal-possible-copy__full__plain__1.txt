@@ -1,0 +1,7 @@
+Record 5 is a bank withdrawal confirmation for March. The assumptions say bank confirmations are reliable, and the rules say a reliable withdrawal confirmation correctly states whether a withdrawal was made in that month. So a withdrawal was made in March.
+
+The other records fit this. Record 3 says there was no deposit in March, which matches the one-transaction-per-month assumption. Record 1 gives an opening balance of £100 and record 2 a February closing balance of £120. A £20 withdrawal in March would bring the balance to £100, which matches the March statement in record 4.
+
+SUPPORTING RECORDS: 5
+
+FINAL ANSWER: YES

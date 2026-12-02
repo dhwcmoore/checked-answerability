@@ -1,0 +1,15 @@
+**Answer: YES.** A withdrawal was made in February.
+
+Let B be the balance at the start of January, and let netJan and netFeb be the net change (deposits minus withdrawals, in £20 units) in each month.
+
+- The January balance confirmation (record 1) gives B + 20·netJan = 100.
+- The February balance confirmation (record 2) gives B + 20·(netJan + netFeb) = 100.
+- Subtracting the first equation from the second gives netFeb = 0. So February's deposits and withdrawals balance out.
+- The February deposit confirmation (record 3) says a deposit was made in February. Bank confirmations are assumed reliable, so this holds.
+- Since February has a deposit and its net change is zero, it must also have a withdrawal. February had at most one deposit and one withdrawal, so exactly one of each was made.
+
+The statements are irrelevant here, because the balance confirmations and the deposit confirmation settle the question on their own.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: YES

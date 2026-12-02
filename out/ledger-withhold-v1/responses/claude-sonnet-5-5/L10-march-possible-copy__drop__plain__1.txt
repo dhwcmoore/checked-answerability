@@ -1,0 +1,13 @@
+A withdrawal in March is possible under one reading of the records and not under the other, so they do not settle it.
+
+- Record 1 gives an opening balance of £120.
+- Bank confirmations are reliable, so record 2 shows a February closing balance of £100. That is a net change of −£20 over January and February. With at most one transaction per month, exactly one of those two months had a withdrawal and the other had no transaction.
+- Record 3 is the March statement, showing £120. The records do not say whether March's statements were produced from the transactions or copied.
+  - If produced from the transactions, the March closing balance is £120. That is £20 more than February's £100, so March had a deposit and no withdrawal.
+  - If copied, the statement simply repeats the carried-over £120 and says nothing about March's transactions. March could then have had a withdrawal, a deposit or nothing.
+
+Because a March withdrawal is consistent with the copied case and ruled out in the produced case, the answer is undetermined.
+
+SUPPORTING RECORDS: none, as the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

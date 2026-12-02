@@ -1,0 +1,19 @@
+**Reasoning**
+
+Let the balance at the start of January be B₀, and let dₘ and wₘ be 1 if a deposit or withdrawal was made in month m, and 0 otherwise. The closing balance of month m is B₀ + 20·(deposits − withdrawals) through month m.
+
+Since bank confirmations are assumed reliable:
+
+- Record 3 (withdrawal confirmation, March) says correctly that no withdrawal was made in March, so w₃ = 0.
+- Record 1 (balance confirmation, February) says the February closing balance is £100.
+- Record 2 (balance confirmation, March) says the March closing balance is £100.
+
+The March closing balance equals the February closing balance plus £20 for a March deposit, minus £20 for a March withdrawal. With the February closing balance at £100 and no March withdrawal, the March closing balance is £100 + 20·d₃. Since record 2 gives £100, d₃ = 0.
+
+So every consistent situation has no withdrawal in March. A consistent situation exists: for example, B₀ = £100 with no transactions in any month satisfies all the records. No situation gives a withdrawal in March, so the answer is NO, not UNDETERMINED.
+
+The statement records and the carried-over balance are not needed, because the confirmations alone fix the March withdrawal question.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: NO

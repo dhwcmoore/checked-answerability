@@ -1,0 +1,17 @@
+**Reasoning**
+
+1. **Opening balance.** The carried-over balance (record 1) shows the start-of-January balance is £100. This is one of the allowed values (£80, £100 or £120).
+
+2. **January closing balance.** Bank confirmations are reliable (assumption), so the January balance confirmation (record 2) gives the correct closing balance: £100. That equals the opening balance, so the net change in January is zero. With at most one transaction per month, January had no transaction.
+
+3. **February closing balance.** The February balance confirmation (record 5) gives a closing balance of £80. That is £20 below the January closing balance, so February's net change is −£20. With at most one transaction in a month, and the net change being a single £20 withdrawal, February had a withdrawal and no deposit.
+
+4. **Cross-check.** The withdrawal confirmation for February (record 6) says a £20 withdrawal was made, which agrees. The deposit confirmation for February (record 3) says no deposit was made, which also agrees.
+
+5. **Statement consistency.** The February statement (record 4) shows £100. If statements were produced from transactions, it would show the February closing balance of £80, which contradicts the record. So the February statements must have been copied, in which case they show the carried-over balance of £100. This is consistent. The January statements can be either, since the records do not constrain them.
+
+Every consistent situation therefore has a withdrawal in February, so the answer is YES and there are no two situations with opposite answers.
+
+SUPPORTING RECORDS: 1, 2, 5, 6
+
+FINAL ANSWER: YES

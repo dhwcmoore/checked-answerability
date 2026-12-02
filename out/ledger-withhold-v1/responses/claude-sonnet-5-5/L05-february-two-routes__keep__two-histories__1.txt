@@ -1,0 +1,10 @@
+Bank confirmations are reliable, so records 1–3 can be taken as correct.
+
+- Records 1 and 2 show closing balances of £100 for both January and February. The balance therefore did not change during February.
+- The February change is £20 × (deposits − withdrawals), and it must be zero, so February had as many deposits as withdrawals.
+- Record 3 confirms that a deposit was made in February. That means one deposit, so there must also have been exactly one withdrawal.
+
+This is consistent. For example, start at £100, make no transactions in January, and make both a deposit and a withdrawal in February. No consistent situation has no February withdrawal, so the answer is not undetermined.
+
+SUPPORTING RECORDS: 1, 2, 3
+FINAL ANSWER: YES

@@ -1,0 +1,15 @@
+**Reasoning**
+
+1. **Statements.** The assumption that every statement shows its month's closing balance, together with records 1 and 2, gives a closing balance of £120 for January and £120 for February. (If a statement were copied, it would show the carried-over balance, but the assumption forces that balance to equal the closing balance anyway, so the result is the same.)
+
+2. **Deposit confirmation.** Bank confirmations are reliable (assumption), so record 3 means a deposit was made in February.
+
+3. **Февраль balance.** Closing February equals closing January plus £20 × (deposits − withdrawals) in February. Since both closings are £120, deposits minus withdrawals in February must be 0. With one deposit in February, there must be exactly one withdrawal in February.
+
+4. **Consistency check.** The opening balance must allow January to close at £120 (B₀ + 20(d₁ − w₁) = 120). B₀ = £120 works with no net January movement, and B₀ = £100 works with a January deposit and no withdrawal. B₀ = £80 is impossible, since it would need a net +£40 in one month. So consistent situations exist, and every one of them includes a February withdrawal. No pair of consistent situations gives opposite answers.
+
+**Answer:** Yes, a withdrawal was made in February.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: YES

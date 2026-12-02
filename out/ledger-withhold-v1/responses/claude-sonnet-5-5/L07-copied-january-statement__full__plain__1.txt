@@ -1,0 +1,15 @@
+The carried-over balance is £100 (record 1), so the opening balance was £100.
+
+Bank confirmations are reliable (assumption). The balance confirmation (record 4) therefore shows a January closing balance of £80. The deposit confirmation (record 2) says no deposit was made in January.
+
+January's closing balance is the opening £100, plus £20 per deposit, less £20 per withdrawal. With no deposit, the closing balance is £100 minus £20 for each withdrawal. A closing balance of £80 therefore means exactly one withdrawal was made in January.
+
+The statement (record 3) shows £100. That fits the case where the statements were copied, because a copied statement shows the carried-over balance. It does not conflict with the other records.
+
+The assumption that at most one transaction is made each month is also consistent with this: one withdrawal and no deposit.
+
+Answer: YES.
+
+SUPPORTING RECORDS: 1, 2, 4
+
+FINAL ANSWER: YES

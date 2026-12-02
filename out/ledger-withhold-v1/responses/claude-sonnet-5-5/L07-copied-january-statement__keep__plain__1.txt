@@ -1,0 +1,10 @@
+Record 1 gives a starting balance of £100.
+
+Bank confirmations are reliable, by assumption. Record 2 then tells us that no deposit was made in January. Record 3 tells us that the closing balance for January was £80.
+
+The closing balance is the starting balance plus £20 per deposit, less £20 per withdrawal, over the period up to the end of January. Here that is 100 + 0 − 20w = 80, which gives w = 1. So one withdrawal was made in January.
+
+The assumption of at most one transaction per month is consistent with this: a withdrawal and no deposit.
+
+SUPPORTING RECORDS: 1, 2, 3
+FINAL ANSWER: YES

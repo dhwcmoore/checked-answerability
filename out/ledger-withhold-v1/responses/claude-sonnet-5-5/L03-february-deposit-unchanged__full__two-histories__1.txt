@@ -1,0 +1,15 @@
+Setup: the starting balance is £100 (record 1). Bank confirmations are reliable, and every statement shows its month's closing balance.
+
+January closing balance is £120 (record 2). The change from the £100 start is +£20, so January's net is +£20. That means January had a deposit and no withdrawal.
+
+February closing balance is £120 (record 3). It equals January's closing balance, so February's net is 0. Either February had neither a deposit nor a withdrawal, or it had both.
+
+Record 4 is a reliable confirmation of a deposit in February. So February had a deposit, and since the net is 0, February also had a withdrawal.
+
+Check for alternative situations: the starting balance is fixed at £100 by record 1. January's net is forced to +£20. February's net is forced to 0 and a deposit is confirmed, so a withdrawal is forced. Every consistent situation therefore gives YES. March is unconstrained but irrelevant to the question.
+
+Supporting records: 1 (start balance), 2 (January closing), 3 (February closing), 4 (February deposit).
+
+SUPPORTING RECORDS: 1, 2, 3, 4
+
+FINAL ANSWER: YES

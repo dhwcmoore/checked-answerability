@@ -1,0 +1,14 @@
+The carried-over balance of £100 fixes the starting balance at £100 (record 1). Bank confirmations are reliable by assumption, so the January balance confirmation of £100 shows the January closing balance (record 2).
+
+The closing balance for January is the starting balance plus £20 for any deposit, less £20 for any withdrawal, all within January. A closing balance of £100 therefore means the January deposits and withdrawals net to zero. That leaves two possibilities:
+- Neither a deposit nor a withdrawal was made in January.
+- Both a deposit and a withdrawal were made in January.
+
+No supplied record says whether a deposit was made in January, so both possibilities remain consistent with everything given. I checked the two situations against the rules:
+
+- Situation A: starting balance £100, no January deposit and no January withdrawal. The January closing balance is £100, so the confirmation matches. The later months can be filled in freely, and the unproduced statements impose no constraint. Answer to the question: no withdrawal.
+- Situation B: starting balance £100, a January deposit and a January withdrawal. The January closing balance is again £100, so the confirmation matches. Answer to the question: a withdrawal was made.
+
+Both situations satisfy every record, rule and assumption, and they give opposite answers.
+
+FINAL ANSWER: UNDETERMINED

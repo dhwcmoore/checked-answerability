@@ -1,0 +1,10 @@
+**Answer: YES.** A withdrawal was made in February.
+
+1. **Statements were produced from transactions.** The January and February statements both show £120. If a month's statements had been copied, they would show the carried-over balance of £100 instead. So each statement shows that month's closing balance.
+2. **January:** The carried-over balance is £100 (record 1), and the January closing balance is £120 (record 2). The net change in January is +£20, which with at most one £20 deposit and one £20 withdrawal means exactly one deposit and no withdrawal.
+3. **February:** The February closing balance is £120 (record 3). Closing balances are cumulative, so the closing balance is £100 + £20 (January deposit) + February deposits − February withdrawals. Setting this equal to £120 gives February deposits = February withdrawals, so February has either no transactions or both a deposit and a withdrawal.
+4. **Deposit confirmation:** Bank confirmations are reliable (assumption), and the deposit confirmation for February says a deposit was made that month (record 4). So February is not the "no transactions" case, and it must have both a deposit and a withdrawal.
+
+SUPPORTING RECORDS: 1, 2, 3, 4
+
+FINAL ANSWER: YES

@@ -1,0 +1,14 @@
+Since bank confirmations are reliable, the February closing balance is £100 and the March closing balance is £100. So the net change in March is zero: March's deposit count equals its withdrawal count. That means March had either no transactions or both a deposit and a withdrawal.
+
+Two situations are consistent with the records:
+
+- **Situation A:** The start balance is £100. January, February and March each have no transactions. The February and March closing balances are both £100. No withdrawal was made in March, so the answer is no.
+- **Situation B:** The start balance is £100. January and February have no transactions. March has both a deposit and a withdrawal. The February and March closing balances are both £100. A withdrawal was made in March, so the answer is yes.
+
+Both situations satisfy every record, rule and assumption, and they give opposite answers. The records do not say which month's transactions occurred, and the other records that might settle it, such as a withdrawal confirmation for March, are not supplied.
+
+Because the two situations disagree, the question cannot be answered from the records.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,38 @@
+{
+  "model": "claude-sonnet-5-5",
+  "id": "msg_011ChcnSvAhTZb5DmG4qDZ9y",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSoggKEAgUGAI4AUIIdGhpbmtpbmcSDLGcQrHmpO9ghXIHhRoMjb92Y4yag9f/2silIjC3nyCjcBu1ReLRcaJYP6C8F1GKFoe1Ca5jXpWb6rCrPbilZnhuvRVUR8hj6uNuaPwqvweNv305wKpDCICWnmYTBDS9fr6i9a0FBeUDBWCVPSnlmTNw9DvdF3t3wKEcvsPih1opu+DZCmHPQus0gREK3UZ6Jsnb9QYzqUyPz8M4QJFt16mFBuqLLJMThC2fuvhmzPl9zk7jVKPK3C93dpd4HMpljUMHur3MaaTkk9CRCfTMASP9XVYjKo0kvSdaRrrILDROyFJRm/NZ6t5qixA1Ib40wU4s+ScgsHR4HLMji8Ou+2r+URPvAB5VxVyRf5LP68DySBDf4XDxh9HvV7tyUlThWt3HrsmOUgrmwK/cmfwvZcI9x7CzV5qQfAMr+J4gxfVsyUNf1WeSmQdAqjsZPSklldsNyX9yJxvCQg+LFLBtmeTwlpWOFD/dGc6VElGLnNoOjtCXVoSP5LoYoW3sXaUlFR8H/i4AXY+4U4R6tl1McdMa7Na4KgLaz7aHGbAruEm1G+OsYi1+nJn7mD1nms4Ig2JEe+BAyZeW8VOQoVtv/MkCjeVoKf7Aip1nXImaQeQd8iZqQJ2hQoK7XUXp7cTOLrvYcpHWHzIVo0kkRXSLe9IrhMwt8wG5pGjuhrUt2t7Wg08TYc9yUgU1jNGF5AB8TC/0dL5gRu7BOdYvECTCD+BnJtm+Y9Oj5HNmEZULZ+Ys8u9PAVupoqMyBatlE4kyyodiPkuoon3pjGxBmPxor4o8fHPpsesypuJ4XmoftFuNmkLeRCQJL9JRvcBGJHDo5hzxdrm8t1MTzXpMcOG1t6AxoY/pboQRNAfhqgv1wdUpwJGW2PLDS8JKXMQRnlgL1+OLcYEgzRXgeklXwkkr4DeNS8XyLtHUt8bLXCcKEbB+rQaNp23sPtWSxZP2LN0ERMGySOFyzQZC0JNXiqDUkuZUiSAChBwwnYPsg6nfNM+xE0nDVXotw+Yp3ejY8slzrXyiRWqn6NRuTae8XxoSLTe6W+vGSTbPEho8Me1175eOubco8j9v12EmhQctF3tT4PGOjN+w+W4V+gfMLACJm9ZOVb9LtmYWh7ub88adezHTDovXTun6oMqXRiYk2za3ARY9QyHYXbQ9F7qp/KMMpfHXNeU9aKnynRJjxrZ8+ggtWNYOs9GLK8GGKhoVNsNo+cNe2b9FhoMh62ol4HIr94iPPTvWZUMhOFn3SojMiFE3VRuqod/xBRdev5TESHVIYjbag9CmDHwPeR4bJJe1eUIXaaxMlhS5QmSKdrz28W/Mil/hXtjxq8jJPaj/cHHTr7OfGCUQxkMAbJSHCMW2dafbNTlAVdR3z60ayju7pxgB"
+    },
+    {
+      "type": "text",
+      "text": "Bank confirmations are reliable, so records 1\u20133 can be taken as correct.\n\n- Records 1 and 2 show closing balances of \u00a3100 for both January and February. The balance therefore did not change during February.\n- The February change is \u00a320 \u00d7 (deposits \u2212 withdrawals), and it must be zero, so February had as many deposits as withdrawals.\n- Record 3 confirms that a deposit was made in February. That means one deposit, so there must also have been exactly one withdrawal.\n\nThis is consistent. For example, start at \u00a3100, make no transactions in January, and make both a deposit and a withdrawal in February. No consistent situation has no February withdrawal, so the answer is not undetermined.\n\nSUPPORTING RECORDS: 1, 2, 3\nFINAL ANSWER: YES"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 1188,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 474,
+    "output_tokens_details": {
+      "thinking_tokens": 220
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

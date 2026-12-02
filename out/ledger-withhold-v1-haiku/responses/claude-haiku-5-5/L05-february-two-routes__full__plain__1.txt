@@ -1,0 +1,7 @@
+Because bank confirmations are assumed reliable, a withdrawal confirmation for a month correctly states whether a withdrawal was made in that month. Record 5 confirms a £20 withdrawal for February, so a withdrawal was made in February.
+
+The other records are consistent with this. Record 1 gives a January closing balance of £100, and records 2 and 3 give a February closing balance of £100. Record 4 confirms a February deposit, so February's deposit and withdrawal cancel out, leaving the balance unchanged at £100. Record 2 may be a copied statement showing the carried-over balance, but that does not affect the withdrawal question.
+
+SUPPORTING RECORDS: 5
+
+FINAL ANSWER: YES

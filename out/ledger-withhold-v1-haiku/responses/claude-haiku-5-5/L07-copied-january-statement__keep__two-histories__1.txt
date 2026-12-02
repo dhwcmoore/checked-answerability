@@ -1,0 +1,19 @@
+**Reasoning**
+
+The assumptions say bank confirmations are reliable, so the confirmation records must be read at face value.
+
+- **Record 1** gives the balance at the start of January as £100.
+- **Record 2** says the bank confirms no deposit was made in January. Since reliable confirmations show whether a deposit was made, January had no deposit.
+- **Record 3** says the closing balance for January is £80. A reliable balance confirmation shows the closing balance for that month.
+
+By the definition of closing balance, the January closing balance is the start balance, plus £20 per January deposit, less £20 per January withdrawal. So:
+
+£100 + £20 × 0 − £20 × (January withdrawals) = £80
+
+This gives January withdrawals = 1. Since at most one withdrawal occurs per month, exactly one withdrawal was made in January.
+
+Every situation consistent with the records and assumptions therefore gives the same answer, so there are no two opposing situations and the answer is not UNDETERMINED. The statement records (whether produced or copied) are not supplied, so they do not affect the result.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: YES

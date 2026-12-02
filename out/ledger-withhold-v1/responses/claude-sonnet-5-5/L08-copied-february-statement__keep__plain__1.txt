@@ -1,0 +1,10 @@
+Records 1 and 2 show that January's closing balance was £100. Record 3 shows no deposit in February, and record 4 shows February's closing balance was also £100, so no withdrawal was made in February.
+
+- **January:** The carried-over balance is £80 (record 1). January's statement shows £100 (record 2). A copied statement would show the carried-over £80, so it must have been produced from the transactions. January's closing balance was therefore £100, which means a deposit was made in January.
+- **February deposit:** Bank confirmations are reliable. The deposit confirmation says no deposit was made in February (record 3).
+- **February closing balance:** The balance confirmation shows a closing balance of £100 for February (record 4). That is the same as January's closing balance, so February's net change was zero.
+- **Conclusion:** With no deposit in February, a withdrawal would have made the balance £80. Since it stayed at £100, there was no withdrawal.
+
+SUPPORTING RECORDS: 1, 2, 3, 4
+
+FINAL ANSWER: NO

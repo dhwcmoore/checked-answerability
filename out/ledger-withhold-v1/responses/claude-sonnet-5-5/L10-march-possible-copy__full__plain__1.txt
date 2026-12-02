@@ -1,0 +1,12 @@
+Records 1, 2 and 4 settle this, given the assumption that bank confirmations are reliable.
+
+- The balance at the start of January was £120 (record 1).
+- The February closing balance was £100 (record 2), so the net change over January and February was −£20.
+- The March closing balance was £120 (record 4), so the net change over January to March was £0.
+- The change in March alone is therefore +£20 (from £100 to £120).
+- At most one transaction, a deposit or a withdrawal, is made in each month. A net change of +£20 in March can then only come from a single deposit, with no withdrawal.
+
+Record 3 is not needed. A statement showing £120 fits either a copied statement or a statement produced from the transactions.
+
+SUPPORTING RECORDS: 1, 2, 4
+FINAL ANSWER: NO

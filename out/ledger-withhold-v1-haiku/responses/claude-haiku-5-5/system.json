@@ -1,0 +1,11 @@
+{
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "endpoint": "https://api.anthropic.com",
+  "anthropic_version": "2026-10-21",
+  "max_tokens_field": "max_tokens",
+  "max_tokens": 16000,
+  "sampling": "provider default; no sampling parameter sent",
+  "experiment_id": "ledger-withhold-v1-haiku",
+  "prompt_template": "ledger-withhold-prompt/v1"
+}

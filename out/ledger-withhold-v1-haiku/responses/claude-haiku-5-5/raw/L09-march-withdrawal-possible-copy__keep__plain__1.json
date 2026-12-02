@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011Chco362yTtjEAxnuAcNZw",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+    },
+    {
+      "type": "text",
+      "text": "Yes. Withdrawal confirmation (record 4) states that the bank confirmed a withdrawal of \u00a320 in March. The assumption that bank confirmations are reliable means this confirmation correctly reports whether a withdrawal was made in March, so a withdrawal was made.\n\nThe other records are consistent with this. Deposit confirmation (record 2) says no deposit was made in March, which fits a March withdrawal given the one-transaction-per-month assumption. Balance confirmation (record 1) and the March statement (record 3) can both be satisfied with a withdrawal in March, for example with a carried-over balance of \u00a3100 and a deposit in January or February.\n\nSUPPORTING RECORDS: 4\nFINAL ANSWER: YES"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 1204,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 831,
+    "output_tokens_details": {
+      "thinking_tokens": 588
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

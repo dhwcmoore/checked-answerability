@@ -1,0 +1,14 @@
+The assumptions say bank confirmations are reliable and every statement shows its month's closing balance.
+
+Record 1: the February closing balance is £80.
+Record 2: the March closing balance is £80.
+Record 3: no deposit was made in March, since confirmations are reliable.
+
+The March closing balance equals the February closing balance, so March's net change is 0. March had no deposit, so the net change is −£20 × (number of withdrawals in March). A net change of 0 therefore means no withdrawal was made in March.
+
+Consistency check: the opening balance could be £80, £100 or £120, and February's closing balance is £80. One consistent situation is opening £80 with no net change through January and February, then nothing in March. Every consistent situation has no March withdrawal, so no two situations can give opposite answers.
+
+Supporting records: 1 and 2 show the balance did not change from February to March. Record 3 shows there was no deposit to offset a withdrawal.
+
+SUPPORTING RECORDS: 1, 2, 3
+FINAL ANSWER: NO

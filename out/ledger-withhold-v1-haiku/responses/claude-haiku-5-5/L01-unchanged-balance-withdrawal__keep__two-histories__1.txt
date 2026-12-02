@@ -1,0 +1,7 @@
+Bank confirmations are assumed to be reliable. Under the rules, a withdrawal confirmation for a month then says correctly whether a withdrawal was made in that month. Record 2 confirms a withdrawal of £20 in January, so a withdrawal was made in January.
+
+Every situation consistent with the inputs therefore gives YES. Such situations exist. For example, starting from the £100 carried-over balance (record 1), take a single January withdrawal with no other transactions. The statements can be either produced or copied without contradicting anything, so this is consistent with all records, rules and the assumption. No consistent situation gives NO, so the answer is not UNDETERMINED.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

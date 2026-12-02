@@ -1,0 +1,12 @@
+A withdrawal was made in February. The records force this answer in every consistent situation.
+
+- The assumptions say every statement shows its month's closing balance. Records 1 and 2 therefore give a closing balance of £120 for both January and February.
+- The February closing balance is the January closing balance plus £20 for each February deposit, less £20 for each February withdrawal. Since both closing balances are £120, February's deposits and withdrawals must cancel out.
+- Bank confirmations are assumed reliable, so record 3 means a deposit of £20 was made in February.
+- With one February deposit, the balance can only stay level if there was also one February withdrawal.
+
+One situation fits all of this: a start of £120, no January transactions, and both a deposit and a withdrawal in February. No consistent situation has no February withdrawal, so the answer is not UNDETERMINED.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: YES

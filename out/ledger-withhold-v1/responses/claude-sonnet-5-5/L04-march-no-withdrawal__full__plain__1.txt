@@ -1,0 +1,9 @@
+Bank confirmations are assumed reliable, so each confirmation says correctly what it reports.
+
+Record 3 is a withdrawal confirmation for March stating that no withdrawal was made. Since confirmations are reliable, this settles that no withdrawal was made in March.
+
+Records 1 and 2 are consistent with this, though they are not needed. Both closing balances are £100, so the net change from February to March is zero. With no withdrawal in March, there was also no deposit in March. This does not conflict with record 3.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: NO

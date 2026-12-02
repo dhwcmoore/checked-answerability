@@ -1,0 +1,10 @@
+Whether a withdrawal was made in February cannot be settled from these records.
+
+- Record 1 gives a start balance of £100. Record 2 is reliable, so the January closing balance was £100. January therefore had no net change. Since at most one transaction is made per month, January had no transaction.
+- Record 3 is reliable, so no deposit was made in February. February either had no transaction or had a withdrawal alone.
+- Record 4 shows £100 for February. If the statements were produced from the transactions, this is the closing balance, so there was no withdrawal. If they were copied, it shows the carried-over £100 whatever happened, so it says nothing. The records do not say which applies.
+- With a copied statement, a February withdrawal (closing balance £80) is consistent with every record, as is no withdrawal. There is no withdrawal confirmation for February.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

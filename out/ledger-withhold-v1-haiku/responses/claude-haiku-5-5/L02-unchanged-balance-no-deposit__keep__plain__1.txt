@@ -1,0 +1,11 @@
+Under the stated rules, the January closing balance equals the start-of-January balance, plus £20 per January deposit, less £20 per January withdrawal.
+
+- The carried-over balance (record 1) gives the start-of-January balance as £100.
+- Bank confirmations are assumed reliable, so the January balance confirmation (record 2) correctly shows the January closing balance as £100.
+- The January deposit confirmation (record 3) is therefore correct: no deposit was made in January.
+
+With a start of £100 and a closing of £100, the net change in January is zero. Since there was no deposit, a withdrawal would have to be offset by nothing, so the net change would be negative. That is impossible, so no withdrawal was made in January.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: NO

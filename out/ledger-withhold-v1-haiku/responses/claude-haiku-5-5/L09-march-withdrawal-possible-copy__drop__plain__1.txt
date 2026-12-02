@@ -1,0 +1,19 @@
+**Reasoning**
+
+1. **Starting balance:** The carried-over record gives £100 at the start of January (record 1).
+
+2. **February closing balance:** The bank confirmation is reliable, so the February closing balance is £120 (record 2). That means the net change over January and February is +£20. With at most one transaction per month (each worth ±£20), this requires either a deposit in January and no transaction in February, or no transaction in January and a deposit in February.
+
+3. **March deposit:** Record 3 says no deposit was made in March (reliable confirmation). So March has either no transaction or a withdrawal.
+
+4. **March statement:** Record 4 shows £100. This can be explained in two ways:
+   - If March's statements were produced from the transactions, the March closing balance is £100. That is £120 minus £20, so a withdrawal occurred in March.
+   - If March's statements were copied, the statement shows the carried-over balance of £100 regardless of what happened. The March closing balance would then be £120, meaning no March transaction.
+
+   The records do not say whether the statements were produced or copied, so both explanations remain consistent with every record and rule.
+
+5. **Other records:** No record addresses March withdrawals directly. The newest-record rule does not apply to any rule here.
+
+Both a March withdrawal and no March transaction are consistent with all the supplied records and assumptions, so the question is not settled.
+
+FINAL ANSWER: UNDETERMINED

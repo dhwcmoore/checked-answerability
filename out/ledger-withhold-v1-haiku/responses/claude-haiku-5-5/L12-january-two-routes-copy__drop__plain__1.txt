@@ -1,0 +1,5 @@
+The carried-over balance of £120 fixes the balance at the start of January at £120. Bank confirmations are reliable, so the withdrawal confirmation for February means a withdrawal was made in February. Under the one-transaction-per-month assumption, February has only that withdrawal.
+
+The January statement shows £120. That matches the January closing balance only if no transaction occurred in January, but only if the statement was produced from the transactions. If the statement was copied, it shows the carried-over balance (£120) whatever happened in January, so it says nothing about January. The records do not say whether the statements were produced or copied. Nothing else supplied covers January: there is no January deposit or withdrawal confirmation, and no January balance confirmation. So both possibilities remain open: a January withdrawal is consistent with the records if the statement was copied, and excluded if it was produced from the transactions.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,8 @@
+Under the assumptions, every statement shows its month's closing balance, so the February statement gives a closing February balance of £80 and the March statement gives a closing March balance of £80. The March net change is therefore zero.
+
+Bank confirmations are reliable, so the March deposit confirmation correctly says no deposit was made in March. The closing balance is the prior closing balance plus £20 per deposit less £20 per withdrawal. With no deposits in March, the only way to keep the balance unchanged is zero withdrawals. A March withdrawal would have lowered the balance to £60.
+
+So no withdrawal was made in March.
+
+SUPPORTING RECORDS: 1, 2, 3
+FINAL ANSWER: NO

@@ -1,0 +1,16 @@
+A withdrawal in January is neither required nor ruled out by the records, so the question cannot be settled.
+
+**What the records fix**
+- Record 1 puts the opening balance at £120.
+- Record 3, with bank confirmations assumed reliable, means a withdrawal was made in February. That says nothing about January.
+- Record 2 shows £120 for January. A statement shows the closing balance if it was produced from the transactions, or the carried-over balance if it was copied. The records do not say which, so both readings must be considered.
+
+**Two consistent situations**
+- **Situation A:** Statements were produced from the transactions. January closes at £120, which equals the opening balance. With at most one transaction per month, January had no transaction, so there was no January withdrawal. February has the confirmed withdrawal. Every record, rule and assumption holds.
+- **Situation B:** January's statement was copied, so it shows the carried-over £120 whatever happened in the month. A £20 withdrawal was made in January, and February's withdrawal is as confirmed. Every record, rule and assumption also holds.
+
+The two situations give opposite answers to the question, so the answer is undetermined.
+
+SUPPORTING RECORDS: none needed (the answer is UNDETERMINED)
+
+FINAL ANSWER: UNDETERMINED

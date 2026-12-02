@@ -1,0 +1,12 @@
+Under the assumptions, a withdrawal was made in February.
+
+1. **Closing balances:** The assumption that every statement shows its month's closing balance means the January and February closing balances are both £120. The statements are record 1 (January) and record 2 (February).
+2. **February's net movement:** Since the February closing balance equals the January closing balance, the net change in February is zero. So the number of deposits in February equals the number of withdrawals in February.
+3. **The deposit:** The deposit confirmation for February (record 3) is reliable, because bank confirmations are assumed reliable. So a deposit of £20 was made in February.
+4. **The withdrawal:** With one deposit and zero net change, exactly one withdrawal of £20 must also have been made in February.
+
+The copied-versus-produced question for the statements does not change this. The assumption fixes the statement figures as closing balances, and the argument uses only those figures and the confirmation.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: YES

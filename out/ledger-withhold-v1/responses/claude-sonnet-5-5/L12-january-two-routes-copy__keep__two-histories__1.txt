@@ -1,0 +1,12 @@
+Records 1 and 3 together settle the question.
+
+- Record 1 gives the January opening balance as £120.
+- The assumption says bank confirmations are reliable, so record 3 shows the true January closing balance of £140.
+- January's closing balance is the opening balance plus £20 for each January deposit, less £20 for each January withdrawal. A change of +£20 means one deposit and no withdrawal, because there is at most one of each per month. The assumption of at most one transaction per month points the same way.
+- Record 2 shows £120 for January. This is consistent with January's statement being copied, since a copied statement shows the carried-over balance. It does not conflict with the other records.
+
+Every consistent situation therefore has a January deposit and no January withdrawal, so no two consistent situations give opposite answers.
+
+SUPPORTING RECORDS: 1, 3
+
+FINAL ANSWER: NO

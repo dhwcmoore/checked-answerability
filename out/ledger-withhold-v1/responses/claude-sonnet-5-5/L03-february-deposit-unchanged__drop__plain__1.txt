@@ -1,0 +1,15 @@
+Start balance is £100 (record 1).
+
+The assumption that every statement shows the closing balance of its month gives:
+- January closing = £120 (record 2).
+- February closing = £120 (record 3).
+
+January: the closing balance is the start balance plus 20 × deposits less 20 × withdrawals, so £120 means January had a net change of +£20. With at most one deposit and one withdrawal, that means a deposit and no withdrawal in January.
+
+February: the closing balance is still £120, so the cumulative net change through February is +£20. January's net change was +£20, so February's net change is 0. That means either neither a deposit nor a withdrawal, or both. The records do not say which, so we cannot tell whether a withdrawal was made in February.
+
+The records and rules do not include any deposit or withdrawal confirmations, so nothing resolves this ambiguity.
+
+The answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

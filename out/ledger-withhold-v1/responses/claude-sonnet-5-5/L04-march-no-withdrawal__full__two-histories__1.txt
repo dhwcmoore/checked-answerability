@@ -1,0 +1,11 @@
+Bank confirmations are reliable (assumption), so each confirmation record is correct.
+
+Record 3 is a withdrawal confirmation for March saying no withdrawal was made. Since confirmations are reliable, a withdrawal confirmation correctly says whether a withdrawal was made in that month. So no withdrawal was made in March.
+
+Check consistency with the other records. Records 1 and 2 give a closing balance of £100 for both February and March. With no March withdrawal, the March closing balance equals the February closing balance plus £20 if a deposit was made in March. For both to be £100, there was no March deposit. This is consistent, for example with a start of £100 and no net change, or a start of £80 with a net +£20 by February and nothing in March. So a consistent situation exists.
+
+Could any consistent situation have a March withdrawal? No, because record 3 rules it out under the reliability assumption. Every consistent situation therefore gives NO.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: NO

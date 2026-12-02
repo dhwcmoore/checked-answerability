@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011ChcnjANAgDRgYUTXyaFs3",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSzggKEAgUGAI4AUIIdGhpbmtpbmcSDNJq5Uy2JTVEjaGmQxoMxgZqgBZydUfbMoPUIjBXIYTue1EB7rs+SZpUYB9KmhI2ev6DgQ+FE6UfS4bCQ6wlSzYQcZkWzzsucPLYF9kq6wdPTvKXMjzPS1zbHYYiahM57JAVrd8bKh9NbjZWVp2d/4K2d0mn87bDyDg0EX03u1kCvA3Y/FaCcBbL/W10FzFPx2o8nH0GhhxqviHw3DcEty07IHq6ty5/j+dy2L8PFF06aw5MT+CGRfhukhKukUzU78+y2V/PLUrXHkI5dJW8e2L8l+w3dPawP13O2GBGkGpvR2XniKqrASyCd+dg82pd1erE+j82lKW5ebPGdtxSyArEhfPeBomu66TX0HRnicbLHDYYeHPiWN55qQDViNZrFLqYrzU3Rcra5lfW+TqXCx0A0R3g1nvQMCEvQ65Hzy7OLl6Z4bnce24s+desd8SwkIl9x5Fn1ukUCLXcFezS85ugZWHw/fNhSk1HambEsHI4O8AAhbd3j+0Z0u4SPqyw5qrZIExkkDFQSNhBNWHn3Dahj0wqHDaEuEdYaaCoxtZAwr1GllDZWyX/lPme5uGBcvjebHgSCV1kN9gBnD2vKUZZ61g4xfYWbCdjgj9CL/u7chlQb4lv8Id3WBx5wl5XaQ9gfb6+L6cEjXBR/P7XwG1DWUzZTQDLnj0HvcuF0oLwUGYPkqjsH8U4bltI7OKDzssm1nZz4UYC6MGQgBhzeL3w0OBz06/WQL9tSBs7kmF4sSQwnAGpYpoXAtoTtda8K7eViblOq/rQlT1uxP9y+tAP3LGD+ZQtHp3n0ti8dJ66HrWc8vtrPBMsTcoRtF+U4leyPERJzo+L1uYd1X0lqXZMVQ7lS4UF0Ty7hPT64e6TtJ5mwR9i3PbdPvHpeTOHX2bqZ6srGqRkj6JguSTBox4GQ+UF6dbtWdS1x0G61y48Umq400gXmCPOSujc/oqK/FUb3ah0iMUGKT9BLF0GhSmM3X4kiGozqBKFRfQef7POyx7fofmfZlYLCxHColwTYNctVrTmG70VSCY3Doar0ckVvmmFBx4+uksh9RQuZFQ573ZxQDas9ai934XD3QnZwuxr8xL3CGX/bHU4TnwbpOWlvyLGfVBCskFm6K1Fqjea+FcUYyQwVuXnVdozQ46BNTPMEaf21nYHXUXtM1RTSB4jK/BO02qTerGiQRjR6S6rTAinvZzItYQR7T8zSP3cMqcj8ePbQ52kjwyVOMaHUudUBxQEO5Pm74l9F13hI363DN8tnX/uLrKKFFJ0Juj/RZr2cBMe3V1fVtFOsyypD9cUDbKe99VTKBWrsez8Kc5qt1Z8tASixd0+F2zG1Olpwq17WCTlSlJ5p498tqb0tn79BGCGFrFb7HEHuFaAb7atTBwK4+h8aizwk15vfvhGKrWklvxI+d2I+k/S5Vz6hifZMDG/RuoWEGY1GAE="
+    },
+    {
+      "type": "text",
+      "text": "A withdrawal was made in January.\n\nThe assumptions state that bank confirmations are reliable. Under the rules, when confirmations are reliable, a withdrawal confirmation for a month says correctly whether a withdrawal was made in that month. Record 2 is a withdrawal confirmation for January that reports a \u00a320 withdrawal, so a withdrawal was made in January.\n\nRecord 1 (the carried-over balance of \u00a3100) does not bear on whether a withdrawal occurred. It does not conflict with this conclusion, so it is not needed as support.\n\nSUPPORTING RECORDS: 2\nFINAL ANSWER: YES"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 1124,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 383,
+    "output_tokens_details": {
+      "thinking_tokens": 175
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

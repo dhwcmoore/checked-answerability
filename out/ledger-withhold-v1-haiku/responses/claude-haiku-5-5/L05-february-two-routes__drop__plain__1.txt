@@ -1,0 +1,12 @@
+**Reasoning**
+
+Bank confirmations are assumed reliable, so the two balance confirmations give the closing balances. The January confirmation gives a January closing balance of £100, and the February confirmation gives a February closing balance of £100.
+
+- **February's net movement is zero.** The February closing balance (£100) equals the January closing balance (£100), so the net change in February is £0. Since each month has at most one £20 deposit and at most one £20 withdrawal, a zero net change means February had either no transactions or both a deposit and a withdrawal.
+- **The February statement doesn't decide it.** It shows £100. If it was produced from the transactions, that matches the February closing balance. If it was copied, it shows the carried-over balance, which would then have to be £100. Both readings are consistent with the records, and neither says anything about a February withdrawal.
+- **January doesn't settle it either.** The carried-over balance could be £80, £100 or £120, and each value fits a different January pattern. None of these constrains February's transactions.
+- **No deposit or withdrawal confirmation is supplied.** Those would be the records that directly address whether a withdrawal occurred in a given month.
+
+So the records establish that February had no net movement, but they do not distinguish between "no transactions" and "a deposit and a withdrawal". Whether a withdrawal was made in February is therefore not settled.
+
+FINAL ANSWER: UNDETERMINED

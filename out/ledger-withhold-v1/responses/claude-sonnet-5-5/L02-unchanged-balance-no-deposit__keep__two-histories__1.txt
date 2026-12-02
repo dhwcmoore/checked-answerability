@@ -1,0 +1,13 @@
+Bank confirmations are reliable (assumption), so records 2 and 3 are accurate.
+
+Record 1 gives the opening balance as £100, since the carried-over balance shows the balance at the start of January.
+
+Record 3 says no deposit was made in January.
+
+Record 2 says the January closing balance is £100. The closing balance is the opening balance plus £20 per deposit minus £20 per withdrawal, up to the end of January. That gives 100 + 0 − 20w = 100, so w = 0. No withdrawal was made in January.
+
+Check for a consistent situation with the opposite answer: a January withdrawal would make the closing balance £80, which contradicts record 2. So no such situation exists.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: NO

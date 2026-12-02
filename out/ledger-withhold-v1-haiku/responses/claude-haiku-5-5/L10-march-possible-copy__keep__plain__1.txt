@@ -1,0 +1,14 @@
+**Reasoning**
+
+Bank confirmations are assumed reliable, so the balance confirmations show the true closing balances. The carried-over balance (record 1) gives the start-of-January balance as £120.
+
+- **February closing balance (record 2): £100.** The change over January and February is −£20. Each month has at most one transaction (assumed), and each transaction is £20, so the two months together must contain exactly one withdrawal and no deposit.
+- **March closing balance (record 3): £120.** The change over the whole window is 120 − 120 = £0. Since January and February together contributed −£20, March must contribute +£20. That is exactly one deposit and no withdrawal in March.
+
+So March had a deposit and no withdrawal. The answer to whether a withdrawal was made in March is NO.
+
+The statement rules and the question of whether statements were produced or copied do not affect this, because the balance confirmations alone determine the monthly movements.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: NO

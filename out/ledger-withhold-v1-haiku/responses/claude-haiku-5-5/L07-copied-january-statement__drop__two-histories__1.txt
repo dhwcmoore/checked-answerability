@@ -1,0 +1,18 @@
+**Reasoning**
+
+- Record 1 fixes the opening balance at £100.
+- Record 2, with bank confirmations reliable, shows there was no deposit in January. So any January transaction would have to be a withdrawal.
+- Record 3 shows a January statement of £100. This matches two cases:
+  - If January's statements were produced from transactions, the closing balance must be £100, which requires no January transaction at all (a withdrawal would give £80).
+  - If January's statements were copied, the statement shows the carried-over balance of £100, whatever happened in January.
+
+Two consistent situations give opposite answers:
+
+- **Situation A:** Opening balance £100. In January, one withdrawal of £20 and no deposit. January's statement was copied, so it shows £100. The deposit confirmation (no deposit) is correct. February and March have no transactions.
+- **Situation B:** Opening balance £100. No transaction in January. January's statement was produced from the transactions, giving a closing balance of £100. The deposit confirmation is correct. February and March have no transactions.
+
+Both satisfy every record, rule and assumption. Situation A has a January withdrawal and Situation B does not, so the question cannot be answered from the records.
+
+SUPPORTING RECORDS: not applicable (the answer is UNDETERMINED).
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,14 @@
+Two situations fit every record, rule and assumption but give opposite answers, so the question cannot be settled.
+
+**What is fixed**
+- Record 1 puts the starting balance at £100.
+- Bank confirmations are reliable, so record 2 means the January closing balance was £100. With at most one transaction per month, any January deposit or withdrawal would move the balance to £80 or £120. So January had no transaction.
+- Record 3 means no deposit was made in February. February therefore had either no transaction or a single withdrawal.
+
+**Two consistent situations**
+- **Situation A:** February had no transaction, and the statements were produced from the transactions. The statement shows the closing balance, £100, which matches record 4. The answer here is no withdrawal.
+- **Situation B:** February had a withdrawal, and the statements were copied. The statement then shows the carried-over balance, £100, which also matches record 4. The true February closing balance is £80, but a copied statement does not show it. The answer here is a withdrawal was made.
+
+Record 4 fits both situations, because the records do not say whether the statements were produced or copied. Nothing else in the records separates them.
+
+FINAL ANSWER: UNDETERMINED

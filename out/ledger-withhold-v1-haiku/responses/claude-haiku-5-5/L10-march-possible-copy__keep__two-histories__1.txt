@@ -1,0 +1,14 @@
+**Reasoning**
+
+1. The carried-over balance (record 1) gives the start-of-January balance as £120.
+2. Bank confirmations are assumed reliable, so the confirmations (records 2 and 3) state the true closing balances.
+3. Let each month's net movement be n₁, n₂, n₃, where each is +1 (a deposit), −1 (a withdrawal) or 0 (no transaction), since at most one transaction occurs per month.
+4. February's closing balance is £100: 120 + 20(n₁ + n₂) = 100, so n₁ + n₂ = −1.
+5. March's closing balance is £120: 120 + 20(n₁ + n₂ + n₃) = 120, so n₁ + n₂ + n₃ = 0. Therefore n₃ = +1.
+6. So March's only transaction is a deposit, and no withdrawal was made in March.
+
+Every consistent situation gives the same answer, so the answer is not undetermined. The statement records (which are not supplied) impose no constraint here, because the confirmations alone fix March's movement.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: NO

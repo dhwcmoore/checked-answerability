@@ -1,0 +1,12 @@
+**Reasoning**
+
+1. The start-of-January balance is £120 (record 1).
+2. The February balance confirmation is reliable, since bank confirmations are assumed reliable. It gives a February closing balance of £100 (record 2). So January and February together net to −£20. With at most one £20 transaction per month, this means exactly one withdrawal occurred in January or February, and the other of those two months had no transaction.
+3. The March statement shows £120 (record 3). Each month's statements were either produced from the transactions or copied, and the records do not say which.
+   - If the March statement was produced from the transactions, its £120 is the March closing balance. From the February closing of £100, that requires a March deposit, so no March withdrawal.
+   - If the March statement was copied, it shows the carried-over balance of £120 regardless of what happened in March, so it says nothing about March transactions.
+4. Both cases are consistent with all the records. The copied case allows a March withdrawal (with the withdrawal in January or February), and the produced case rules one out. The records do not say which case holds, so they do not settle whether a withdrawal was made in March.
+
+SUPPORTING RECORDS: not applicable, since the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

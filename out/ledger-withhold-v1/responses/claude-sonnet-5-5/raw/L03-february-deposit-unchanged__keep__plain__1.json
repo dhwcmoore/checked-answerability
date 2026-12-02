@@ -1,0 +1,38 @@
+{
+  "model": "claude-sonnet-5-5",
+  "id": "msg_011ChcnPyW3GWqWP4A7VdFmk",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSuQcKEAgUGAI4AUIIdGhpbmtpbmcSDImj5lIRatAtbAulBBoMIBU6QpOJl2QjsMmmIjDJTOIPQo9qz46qLW71vzpU7z6hDf//IwuE34XA+GRQ/kH9SUl3z5Ct5nMECxb9AjMq1gaod/+eHACVpYrhL6Y+EKkHw1TyH6D3GlT3xcyLTd0HokZCabsjD1FgsSDmE9eFeWFc5EZASNU4E3lZ5EI0KNw9fQcbPWRWvKljI3R0AqJpdbpfsp1/BDX2YFHIJU1ikmO53x91tvuZikfZCTukvSK7XX9usYE8+HGepEh2js5FNQyfk7kqj6hTSraa18/erTXPK6epzagrjf0ceqqN1Vta1tjCcMX5vT+Oxjx07HqA8JfeuRRY8a8L/esKgYhuK8nFG9eO1mVXl8ABrczAsiq+CUswTpOa4DyFBTS0sJxfAAib/RuD4ccVdF938po6T5eu3rWHOGWegjwTG1CPRf0ESUn7p4TSuLehQ4T3n85ssu7PFhvL3Mfc5wZAMD9lzdE4BUjPZuqZEDvFZtU8EMgO+GRtAkSk7p2om23fxqXLEB1Ljo3u05ol2Skqt54+8f6u9ZaL6Pu3ZapVnaUwJ1zUA7Y7P01kRXfW583Xyxg+p983t3foJPrUr23xo16N2RXujzmbP3Mat3Lu7SZbEJSDsbmxo3siZ+hVTafApM9/x7Exmj7yRQxYwnUUWThSIp8mUrFr0snUaea8vShdZflL/I0b2cuLRAKJoLbLcRV5IOflyVflZNMwaFrUHa4wUe58HVFb90m2W3TNuMAsJsnMiqybvKEjmL3I3nAyziL+kh/v9FX0JoVDoltP94+AG/X7bwCec958iJwysj/yNJt9koOGaOXHcC8MPe4JmsWaOFvkuNDSJruV0mbbCzBb3xkluH+udRW+Dc+l6iKhSE+KZ1F0G2Z5UKOusm7DQrbaehoO1P5TjYjg4bvi2Jynou2DrXIGBmgObgtq9Agyy3a6YERxF2PfREcHBpa+Bw2/m1cw+DohvkWc3rddQhjjDcUc+MJ8if7lkN1PYs4MOQ10Kl/4yOu9uFNw5MD1AkX98zHzDpJWY08oM8gLlrlA+++MgGbeeglviWGI77yYGhl2waxWcXt5tTQRT5zXEYZ2wDOtJOPg3JyIshsktjC3vAvWCF7SqcF6sPdcAKfyV+w+EK0x7q4alH/t97Q1vFbZRA6bd0Y+i07lxj/8+XEnyEJYGW3bFvS8Q7zy7wRCul6L3LynkJwEYZWvfvCup+gUzUC3A9+5khgB"
+    },
+    {
+      "type": "text",
+      "text": "A withdrawal was made in February.\n\n- Records 1 and 2, together with the assumption that every statement shows its month's closing balance, give a closing balance of \u00a3120 for both January and February.\n- So the February closing balance equals the January closing balance, and February's deposits and withdrawals net to zero.\n- Record 3 says a \u00a320 deposit was made in February. Bank confirmations are assumed reliable, so this is correct.\n- With a \u00a320 deposit in February, the net change is zero only if there was also a \u00a320 withdrawal that month.\n\nSUPPORTING RECORDS: 1, 2, 3\nFINAL ANSWER: YES"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 1158,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 359,
+    "output_tokens_details": {
+      "thinking_tokens": 152
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

@@ -1,0 +1,19 @@
+**Reasoning**
+
+Bank confirmations are assumed reliable, so each balance confirmation shows the true closing balance of its month. Record 1 gives a February closing balance of £100, and record 2 gives a March closing balance of £100.
+
+Since the February and March closing balances are equal, the net change in March is zero. Each month has at most one £20 deposit and at most one £20 withdrawal, so a zero net change in March means either:
+- there was no transaction in March, or
+- there was both a deposit and a withdrawal in March.
+
+Both options fit every record. The statement records are not supplied, and the deposit and withdrawal confirmations are not supplied, so nothing rules either option out. The January and February transactions can be chosen freely, as long as the February closing balance is £100.
+
+Two consistent situations give opposite answers:
+- **Situation A:** Carried-over balance £100, no transactions in any month. February and March closing balances are both £100. No withdrawal was made in March.
+- **Situation B:** Carried-over balance £100, no transactions in January or February, and one deposit and one withdrawal in March. February and March closing balances are both £100. A withdrawal was made in March.
+
+Because the records allow both answers, the question cannot be determined.
+
+UNDETERMINED
+
+FINAL ANSWER: UNDETERMINED

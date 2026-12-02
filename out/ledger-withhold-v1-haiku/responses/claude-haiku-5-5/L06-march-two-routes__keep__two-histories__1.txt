@@ -1,0 +1,15 @@
+**Reasoning**
+
+1. **Closing balances.** The assumption that every statement shows the closing balance of its month means the February statement (record 1) gives a February closing balance of £80, and the March statement (record 2) gives a March closing balance of £80.
+
+2. **March's net effect.** The change in balance during March is the March closing balance minus the February closing balance, which is £80 − £80 = £0. Each month's net effect is £20 × (deposits − withdrawals), so March's net effect of zero means either no transactions in March, or both a deposit and a withdrawal in March.
+
+3. **Bank confirmations are reliable.** The assumptions state this, so the deposit confirmation for March (record 3) correctly says no deposit was made in March. That rules out the "both a deposit and a withdrawal" case, leaving no transactions in March.
+
+4. **Consistency check.** A consistent situation exists: start balance £80, no net movement in January and February, and no transactions in March. Both statements show £80, the confirmation is correct, and every rule and assumption holds. In every consistent situation, March had no deposit, and with a net effect of zero, no withdrawal either. So the answer is the same across all consistent situations.
+
+Therefore no withdrawal was made in March.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: NO

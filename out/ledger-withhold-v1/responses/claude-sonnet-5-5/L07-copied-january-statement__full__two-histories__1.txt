@@ -1,0 +1,14 @@
+Yes, a withdrawal was made in January.
+
+- Bank confirmations are reliable (assumption), so the January balance confirmation (record 4) shows the true January closing balance of £80.
+- The carried-over balance (record 1) shows the January opening balance was £100.
+- January's closing balance is the opening balance, plus £20 for any deposit, less £20 for any withdrawal. For this to go from £100 to £80, the net change must be −£20.
+- In January there is at most one deposit and at most one withdrawal. A net change of −£20 is possible only with a withdrawal and no deposit. No transactions, or a deposit alone, would not lower the balance, and a deposit plus a withdrawal would leave it at £100.
+- The January statement (record 3) shows £100. This fits the rule that copied statements show the carried-over balance, so it does not conflict with the £80 closing balance.
+- The deposit confirmation (record 2), which says no deposit was made, agrees with this.
+
+Every consistent situation therefore has a withdrawal in January, so no two consistent situations give opposite answers.
+
+SUPPORTING RECORDS: 1, 4
+
+FINAL ANSWER: YES

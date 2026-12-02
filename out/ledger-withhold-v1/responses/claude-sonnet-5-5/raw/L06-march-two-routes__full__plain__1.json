@@ -1,0 +1,38 @@
+{
+  "model": "claude-sonnet-5-5",
+  "id": "msg_011ChcnU1j6QgEhM5Tgn1CxB",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSzAYKEAgUGAI4AUIIdGhpbmtpbmcSDA92G/7ALaVvrgqfNhoMEUAfgVDTXq3GZX0QIjDaK+JOHFTffzr1Jsi78y/NicdmjAFdA2bpbrXvulRYg1YBhxT0U6g9bXEyeiB4R4Uq6QWvOSZMNaHPeeD7V8sCZ755SVl9z+Q6/Rx1djgZZy6QJNmaWpnJDa4AqkPYX/rhKcO3iSTftZAaxtb3mhU53bmtP51bAq167irwNwx3KRr7mvAp/3jBq7F4lgVdAXOXn/SMJHOzdvPG2BrWo8qNkqd1P+SwFwgVhizWqZk5mzwp2a/93YCoCITcW9ysJbobSCiUb/h4cg67BHgAmiIWf8zr3Cyn+8YRQmAIcCzQeKaTBfrsoN/wunMmBlyitqvvGJ2UdwdUnN+A/XEu99E4RzVvYbgvFZcQ0udrK6gEyWgIIFWTVBpIvUx4nFQzR8NELOUihMxAxEzZnTJJ3qOTDxNO0xKd0AWdT7c0MpLgqXKhVYUitexWg0ePp16QDeOO3hnG02QkaW22/qi4385XrE9Q2Frxh66PC943AT2XggGwmNEjYX/fBR1HQjE7QoRrO5ko/ST6gutBkEGO3aA0RBAMrrKe9OW7HIi7dU5GqMEoWQ4NRFE3LCVjoy90nQad+a947fo5OWAx5yCZNaOZM8p/qHmVRYDix/eEBpiaQAFU/ILtOU+Xt4A5cEWILonXPzKjBlJ07uvU2k2zp0hlTK/xNAwsW8km8deC8q/7H/dfgnDOEgm9EiQMa/de/mSOcUtzlJiGa8PNZw8ayrDvBXel2I7sJVYKUOeOOvp4K5Kl76VKZ91M42DeTpSCN6a2U22MpYki9cPxojdd21G61XIFUXPQ7MLzSH+Xz/UuroWcT7cIi41bvST0ujTt2hLHHbutMPvRJYCklotAF2lIHD7mEagCuWqyNibOrcDim7pGrA7eORPI9VdiGcVSUe2/NExhjsAL3S9AId2xYnEha2b5cB12IAwbGdcxMVe0E/RtRFXIb9jteM5CQtEW9SHZqGOXmOHUEZTEOWTL5MOaJncJpXtKZDWVcK4ipshuNMwSUVLhcd/OjpBO3llTd5ASb8ozrwDWZyBcBIxMzyoSljV2jQ4QB0eX3TYqGAE="
+    },
+    {
+      "type": "text",
+      "text": "Record 5 is a March withdrawal confirmation saying no withdrawal was made. We are told to accept that bank confirmations are reliable, so a withdrawal confirmation correctly says whether a withdrawal was made in that month. Therefore no withdrawal was made in March.\n\nThe other records agree with this. Record 4 says there was no March deposit. Records 2 and 3 show a balance of \u00a380 in both February and March, so March's closing balance equals February's, as it should if nothing happened that month.\n\nSUPPORTING RECORDS: 5\n\nFINAL ANSWER: NO"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 1218,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 290,
+    "output_tokens_details": {
+      "thinking_tokens": 99
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

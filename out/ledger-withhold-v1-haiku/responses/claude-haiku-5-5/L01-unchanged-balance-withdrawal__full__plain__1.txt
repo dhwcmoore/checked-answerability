@@ -1,0 +1,9 @@
+A withdrawal was made in January.
+
+The assumption that bank confirmations are reliable means the withdrawal confirmation for January correctly states whether a withdrawal was made in January. That confirmation reports a £20 withdrawal, so one was made.
+
+The other records are consistent with this. The January balance confirmation shows a closing balance of £100, the same as the carried-over balance. That means January's deposits and withdrawals must net to zero, so a January withdrawal implies a January deposit as well. Nothing in the records contradicts this.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: YES

@@ -1,0 +1,10 @@
+Reliable bank confirmations are assumed, so each confirmation correctly reports what happened in its month.
+
+- Record 4 is a January withdrawal confirmation saying no withdrawal was made. Because confirmations are reliable, no withdrawal was made in January.
+- The other records agree with this. Record 1 gives an opening balance of £120, and record 3 gives a January closing balance of £140. That is a net +£20, which means a deposit and no withdrawal in January. Record 2 shows £120, which fits the January statement having been copied, so it shows the carried-over balance. Record 5 concerns February and does not affect January.
+
+Every situation consistent with the records, rules and assumptions has no January withdrawal, so I cannot find two consistent situations that give opposite answers.
+
+SUPPORTING RECORDS: 4
+
+FINAL ANSWER: NO

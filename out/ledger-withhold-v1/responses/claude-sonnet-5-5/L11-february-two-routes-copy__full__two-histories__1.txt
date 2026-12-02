@@ -1,0 +1,11 @@
+A withdrawal was made in February, because the bank confirmed one and confirmations are assumed reliable.
+
+- Record 6 is a February withdrawal confirmation saying a withdrawal of £20 was made. Since bank confirmations are reliable, a withdrawal was made in February.
+- The other records agree with this. Record 3 says there was no February deposit, so with one withdrawal the closing balance is £100 − £20 = £80, which matches the reliable balance confirmation in record 5. Record 2 gives a January closing balance of £100, equal to the £100 carried over in record 1, so with at most one transaction per month there was no January transaction.
+- Record 4, the February statement showing £100, fits if February's statements were copied, so they show the carried-over balance instead of the closing balance.
+
+Every record, rule and assumption is satisfied by this situation. Record 6 rules out any situation without a February withdrawal, so no two consistent situations give opposite answers.
+
+SUPPORTING RECORDS: 6
+
+FINAL ANSWER: YES

@@ -1,0 +1,16 @@
+A withdrawal was made in February.
+
+Bank confirmations are reliable by assumption, so records 1, 2 and 4 can be taken at face value.
+
+- Record 1 gives a January closing balance of £100.
+- Record 4 gives a February closing balance of £80, which is £20 lower.
+- Record 2 says no deposit was made in February.
+
+The February closing balance equals the January closing balance, plus £20 for any February deposit, less £20 for any February withdrawal. With no deposit, the £20 drop can only come from a withdrawal.
+
+The statement in record 3 shows £100. It cannot be a statement produced from the transactions, because that would show £80. So it must be copied and show the carried-over balance of £100. That is consistent with a start balance of £100 and no January transaction, so there is no conflict.
+
+Every consistent situation therefore has a February withdrawal, and no two consistent situations give opposite answers.
+
+SUPPORTING RECORDS: 1, 2, 4
+FINAL ANSWER: YES

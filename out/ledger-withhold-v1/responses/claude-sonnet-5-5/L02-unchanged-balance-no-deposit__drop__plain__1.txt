@@ -1,0 +1,12 @@
+The records do not settle whether a withdrawal was made in January.
+
+- Record 1 gives a start balance of £100.
+- Bank confirmations are reliable, so record 3 shows the January closing balance is £100.
+- The closing balance is the start balance plus £20 for each deposit and minus £20 for each withdrawal. Since it equals the start balance, January's deposits and withdrawals must cancel out. January therefore had either no transactions or both a deposit and a withdrawal.
+- Record 2 does not help. A statement produced from the transactions would show £100, and a copied statement would show the carried-over £100. Both cases give the same figure, so the statement does not say which happened.
+
+Neither possibility can be ruled out, so the answer is undetermined.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

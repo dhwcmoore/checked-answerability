@@ -1,0 +1,7 @@
+Withdrawal confirmation (record 2) states that no withdrawal was made in March. The assumption that bank confirmations are reliable means this confirmation correctly reports whether a withdrawal occurred in that month, so no withdrawal was made in March.
+
+Record 1 (March balance confirmation of £100) does not change this. It is consistent with the answer: a £100 closing balance is possible with a starting balance of £80 and one deposit, or £100 and no deposits. Neither possibility involves a March withdrawal.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

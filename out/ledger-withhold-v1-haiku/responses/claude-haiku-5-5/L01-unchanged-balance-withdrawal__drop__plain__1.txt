@@ -1,0 +1,7 @@
+The records do not settle whether a withdrawal was made in January.
+
+The carried-over balance (record 1) gives an opening balance of £100 for January. The January balance confirmation (record 2) is reliable, by the assumption, so the January closing balance is £100. The net change in January is therefore zero, which means the number of £20 deposits in January equals the number of £20 withdrawals in January. Since each month has at most one deposit and at most one withdrawal, January either had no transactions, or it had both a deposit and a withdrawal.
+
+Both possibilities fit every supplied record. No deposit confirmation or withdrawal confirmation was supplied, and the statement records do not settle the question either. So the records allow a January withdrawal and also allow none.
+
+FINAL ANSWER: UNDETERMINED

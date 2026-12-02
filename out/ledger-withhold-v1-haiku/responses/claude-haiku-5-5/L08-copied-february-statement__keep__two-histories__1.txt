@@ -1,0 +1,19 @@
+**Working:**
+
+1. **Starting balance.** The carried-over balance (record 1) gives £80 at the start of January.
+
+2. **Reliability.** The assumptions say bank confirmations are reliable, so record 4 (balance confirmation for February) correctly shows the February closing balance of £100.
+
+3. **Net change over January and February.** £100 − £80 = £20, so (deposits − withdrawals) across January and February must equal +1.
+
+4. **Transaction limits.** Across January and February there are at most two transactions in total, one per month. Deposits minus withdrawals equals +1 only if there is exactly one deposit and no withdrawal, since two deposits with one withdrawal would need three transactions.
+
+5. **February specifically.** Record 3 (reliable) says no deposit was made in February. So the single deposit must be in January, and February has no withdrawal. Because each month has at most one transaction, a January deposit leaves no room for a January withdrawal either.
+
+6. **Consistency check.** A situation with a January deposit, no February transaction, and January statements produced from the transactions fits every record. Record 2 (January statement £100) matches the January closing balance of £80 + £20. So a consistent situation exists, and every consistent situation has no February withdrawal.
+
+Since every consistent situation gives the same answer, the answer is not UNDETERMINED. The answer is NO.
+
+SUPPORTING RECORDS: 1, 3, 4
+
+FINAL ANSWER: NO

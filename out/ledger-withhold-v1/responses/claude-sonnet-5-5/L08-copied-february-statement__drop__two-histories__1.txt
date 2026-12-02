@@ -1,0 +1,12 @@
+A withdrawal in February is possible but not forced, so the records leave the question open.
+
+- Record 1 gives a starting balance of £80.
+- Record 2 shows £100 for January. If January's statement were copied, it would show the carried-over £80, so it must have been produced from the transactions. January's closing balance is therefore £100, which means a deposit was made in January. With at most one transaction per month, there was no withdrawal in January.
+- Record 3 says there was no deposit in February, and bank confirmations are reliable by assumption, so this is true. February therefore has either no transaction or a single withdrawal.
+- Record 4 shows £80 for February. This is consistent with two situations:
+  - **Situation A:** February's statement was produced from the transactions, so the closing balance is £80. Starting from £100 after January, that requires a withdrawal in February. The answer is yes.
+  - **Situation B:** February's statement was copied, so it shows the carried-over £80 whatever happened. February can then have no transaction (closing balance £100), and the answer is no.
+
+Both situations fit every record, rule and assumption, and they give opposite answers.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011ChcnqaB498YVnrjvKKJBb",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+    },
+    {
+      "type": "text",
+      "text": "Bank confirmations are assumed reliable, so the March withdrawal confirmation correctly states whether a withdrawal was made in March. It says none was. Every consistent situation therefore has no March withdrawal, so there cannot be two consistent situations with opposite answers.\n\nConsistent situations exist. For example, with an opening balance of \u00a3100, no transactions in January to March give a March closing balance of \u00a3100, matching the balance confirmation. Other openings also work with suitable deposits and withdrawals in January or February, and none of them involves a March withdrawal.\n\nThe answer is NO.\n\nSUPPORTING RECORDS: 2\n\nFINAL ANSWER: NO"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 1162,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 632,
+    "output_tokens_details": {
+      "thinking_tokens": 416
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

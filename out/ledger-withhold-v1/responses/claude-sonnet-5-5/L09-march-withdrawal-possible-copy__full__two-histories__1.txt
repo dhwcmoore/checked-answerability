@@ -1,0 +1,11 @@
+A withdrawal was made in March. The only record that bears on this directly is the March withdrawal confirmation, and the assumptions make it reliable.
+
+- Record 5 is a bank confirmation that a withdrawal of £20 was made in March. The assumption that bank confirmations are reliable means this confirmation correctly says a withdrawal was made.
+- Record 3 says no deposit was made in March, which fits with this. Under the one-transaction-per-month assumption, March has a withdrawal and no deposit.
+- The other records leave room for different histories but do not change the answer. Record 1 gives a starting balance of £100. Record 2 gives a February closing balance of £120, so January and February together had a net deposit of £20. Record 4 shows £100 for March. With a March withdrawal and no deposit, the closing balance is £120 − £20 = £100, which matches. The statement would also show £100 if it were copied, because that equals the carried-over balance. So the statement is consistent either way.
+
+I could not find two situations that both fit every record, rule and assumption but give opposite answers. Every consistent situation has a March withdrawal, so the answer is not undetermined.
+
+SUPPORTING RECORDS: 5
+
+FINAL ANSWER: YES

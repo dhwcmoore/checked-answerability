@@ -1,0 +1,7 @@
+Record 2 is a withdrawal confirmation for January: the bank confirms a withdrawal of £20. The assumption says bank confirmations are reliable. Under the rules, a reliable withdrawal confirmation for a month says correctly whether a withdrawal was made in that month. So a withdrawal was made in January.
+
+Record 1 only gives the starting balance and does not bear on this question.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: YES

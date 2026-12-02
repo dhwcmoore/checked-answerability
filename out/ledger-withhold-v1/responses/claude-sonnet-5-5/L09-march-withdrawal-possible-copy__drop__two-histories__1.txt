@@ -1,0 +1,12 @@
+**Reasoning**
+
+- Record 1 gives a starting balance of £100. Bank confirmations are reliable, so record 2 means the February closing balance is £120.
+- At most one transaction is made per month. The February closing balance is £100 + 20 × (deposits) − 20 × (withdrawals), so January and February together contain exactly one deposit, and no withdrawals, in the other month.
+- Record 3 is reliable, so no deposit was made in March. March therefore has either a withdrawal or no transaction.
+- Record 4 shows £100 for March. This can be read in two ways, and the records do not say which applies:
+  - **Situation A:** the statement was produced from the transactions. The March closing balance is £100, so the £120 balance fell by £20 and a withdrawal was made in March.
+  - **Situation B:** the statement was copied, so it shows the carried-over balance of £100 whatever happened. March could have no transaction, leaving the closing balance at £120. This is consistent with every record and assumption.
+
+Both situations fit all the records, rules and assumptions, yet they give opposite answers: a withdrawal in March in A and none in B. The question is therefore undetermined.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,11 @@
+Bank confirmations are reliable (assumption), so each confirmation says correctly what happened.
+
+Record 2 is a withdrawal confirmation for March saying no withdrawal was made. Since confirmations are reliable, no withdrawal was made in March.
+
+Check for consistency with record 1: the March closing balance is £100, so the start balance plus 20 × (deposits − withdrawals) over the window must equal 100. That is achievable, for example with a start of £100 and no net change. Alternatively, a start of £80 with one net deposit, or £120 with one net withdrawal in January or February, also works. All of these have no March withdrawal, because record 2 fixes that.
+
+I could not find two consistent situations that differ on the question. Every consistent situation has no withdrawal in March.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

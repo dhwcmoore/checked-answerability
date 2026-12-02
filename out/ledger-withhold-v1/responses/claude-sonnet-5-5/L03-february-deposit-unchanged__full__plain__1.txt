@@ -1,0 +1,13 @@
+Start balance is £100 (record 1).
+
+The assumption that every statement shows its month's closing balance, together with records 2 and 3, gives:
+- January closing balance = £120, so net January change = +£20. January therefore had a deposit and no withdrawal.
+- February closing balance = £120, so net change from January to February = 0 (cumulative net is still +£20).
+
+Bank confirmations are reliable, so record 4 correctly says a deposit was made in February. February's net change is 0 and it had a deposit (+£20), so it must also have had a withdrawal (−£20).
+
+Check: January +20 (deposit only, since a net of +20 with at most one of each requires a deposit and no withdrawal). February deposit and withdrawal net to 0, so the balance stays at £120. This is consistent.
+
+SUPPORTING RECORDS: 1, 2, 3, 4
+
+FINAL ANSWER: YES

@@ -1,0 +1,12 @@
+Bank confirmations are reliable, so the confirmations can be taken at face value.
+
+- Record 1 gives a January closing balance of £100.
+- Record 4 gives a February closing balance of £80.
+- The balance therefore fell by £20 during February.
+- Record 2 says no deposit was made in February.
+- With no deposit, the £20 fall can only be explained by a £20 withdrawal.
+
+Record 3 shows £100 for February. That is consistent with the February statement being copied, in which case it shows the carried-over balance of £100. It does not conflict with the conclusion.
+
+SUPPORTING RECORDS: 1, 2, 4
+FINAL ANSWER: YES

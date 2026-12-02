@@ -1,0 +1,11 @@
+Record 1 gives a starting balance of £100. Record 2, with confirmations reliable, shows no deposit was made in January.
+
+Record 3 shows a January statement balance of £100. There are two ways this could arise:
+- If the statements were produced from the transactions, the January closing balance is £100. That means deposits and withdrawals in January net to zero. With no deposit, there is no withdrawal either.
+- If the statements were copied, the statement shows the carried-over balance of £100, which says nothing about January's transactions. A withdrawal in January is then possible.
+
+The assumption that at most one transaction is made per month does not help here. It only rules out a deposit and a withdrawal in the same month, and we already know there was no deposit. The records do not say whether the statements were produced or copied, so a January withdrawal can be neither confirmed nor ruled out.
+
+UNDETERMINED
+
+FINAL ANSWER: UNDETERMINED

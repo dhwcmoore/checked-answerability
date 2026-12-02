@@ -1,0 +1,12 @@
+The records do not settle whether a withdrawal was made in January.
+
+- **Opening balance:** The carried-over balance (record 1) shows £100 at the start of January, so the opening balance is £100.
+- **Balance confirmation (record 3):** Bank confirmations are assumed reliable, so this shows the January closing balance was £100. With an opening balance of £100, the January deposit and withdrawal must net to zero. Either both occurred or neither did.
+- **Statement (record 2):** If January's statement was produced from the transactions, it also shows a closing balance of £100, which gives the same net-zero result. If it was copied, it shows the carried-over balance of £100 and says nothing about January's transactions. Either way it adds no constraint beyond the confirmation.
+- **Deposit and withdrawal confirmations:** None were supplied, so nothing directly states whether a withdrawal occurred.
+
+The January closing balance is consistent with a withdrawal having occurred (alongside a deposit) and with no withdrawal having occurred (no transactions). The records do not distinguish between these.
+
+UNDETERMINED
+
+FINAL ANSWER: UNDETERMINED

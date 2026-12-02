@@ -1,0 +1,14 @@
+**Reasoning**
+
+1. Bank confirmations are reliable (assumption), so each confirmation record is correct.
+2. The withdrawal confirmation (record 4) says a withdrawal was made in March.
+3. The deposit confirmation (record 2) says no deposit was made in March.
+4. The one-transaction-per-month assumption then confirms March's only transaction was that withdrawal.
+5. The balance confirmation (record 1) gives a February closing balance of £120. March's closing balance is therefore £120 − £20 = £100, which is consistent with the March statement (record 3) if that statement was produced from the transactions. (If it was copied, the carried-over balance would have to be £100, which is also allowed.) Either way, the statement does not conflict with the withdrawal.
+6. A consistent situation exists. For example, the start balance is £120, there are no transactions in January or February, and March has only a withdrawal. This gives a February closing of £120, a March closing of £100, and statements produced from transactions.
+
+Since bank confirmations are reliable, every consistent situation has a withdrawal in March, so there are no two situations with opposite answers.
+
+SUPPORTING RECORDS: 2, 4
+
+FINAL ANSWER: YES

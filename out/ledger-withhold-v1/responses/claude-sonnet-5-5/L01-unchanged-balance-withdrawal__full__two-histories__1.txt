@@ -1,0 +1,11 @@
+Bank confirmations are reliable (assumption), so record 3, the withdrawal confirmation for January, correctly says a withdrawal was made in January.
+
+Consistency check: record 2 confirms a January closing balance of £100, and record 1 gives an opening balance of £100. So January's deposits and withdrawals must net to zero. A withdrawal with a deposit in the same month gives net 0, which fits. The opening balance of £100 is also consistent with the carried-over record, since the earlier ledger's carry-over is taken to show the start balance.
+
+So the only consistent situations have a January withdrawal (and a January deposit). No consistent situation lacks a January withdrawal, so there are not two situations that give opposite answers.
+
+The answer is YES.
+
+SUPPORTING RECORDS: 3
+
+FINAL ANSWER: YES

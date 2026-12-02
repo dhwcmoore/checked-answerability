@@ -1,0 +1,18 @@
+Confirmations are reliable (assumption), so record 5 says correctly whether a withdrawal was made in February. It confirms a withdrawal of £20, which taken at face value means a withdrawal was made.
+
+I should check whether "confirms a withdrawal of £20" could be read as anything other than "a withdrawal was made". The rule says a withdrawal confirmation "says correctly whether a withdrawal was made in that month". Its content is that a withdrawal was made, so the confirmation affirms one. Even so, I'll check that the full set of records is consistent.
+
+Records 1 and 3: the closing balance is £100 in both January and February (reliable).
+Record 4: a deposit was made in February.
+Record 5: a withdrawal was made in February.
+So February has a net change of 0, which matches the January closing balance equal to the February closing balance of £100.
+
+Record 2: the February statement shows £100. This holds whether the statement was produced from the transactions (closing balance £100) or copied (which requires a carried-over balance of £100). Both are possible, so it causes no conflict.
+
+A consistent situation exists, for example a start of £100, with a January deposit and withdrawal (or neither), February with both, and March anything. Every consistent situation has a February withdrawal because of record 5, so there is no situation with the opposite answer.
+
+The answer is YES, supported by record 5. Records 3 and 4 are consistent with it but not needed.
+
+SUPPORTING RECORDS: 5
+
+FINAL ANSWER: YES

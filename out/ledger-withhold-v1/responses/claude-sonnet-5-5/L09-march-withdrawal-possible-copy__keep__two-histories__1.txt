@@ -1,0 +1,14 @@
+A withdrawal was made in March.
+
+- The assumptions say bank confirmations are reliable. Under the rules, a reliable withdrawal confirmation for a month correctly says whether a withdrawal was made in that month.
+- Record 4 is a March withdrawal confirmation stating that a withdrawal of £20 was made. So a withdrawal was made in March in every situation that fits the assumptions.
+- The other records are consistent with this and do not change it.
+  - Record 2 says there was no March deposit, so March's only transaction is the withdrawal. This fits the assumption of at most one transaction per month.
+  - Record 1 gives a February closing balance of £120. A £20 withdrawal in March then gives a March closing balance of £100, which matches the statement in record 3.
+  - The statement could instead have been copied. In that case the opening balance was £100 and the March closing balance £80, which is also consistent. The withdrawal is the same in both cases.
+
+I could not construct two consistent situations with opposite answers, because reliable confirmation fixes the answer.
+
+SUPPORTING RECORDS: 4
+
+FINAL ANSWER: YES

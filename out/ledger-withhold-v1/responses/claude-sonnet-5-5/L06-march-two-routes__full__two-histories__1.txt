@@ -1,0 +1,18 @@
+The assumptions say bank confirmations are reliable and every statement shows its month's closing balance. I check whether these fit the records and what they imply for March.
+
+Record 5 is a withdrawal confirmation for March saying no withdrawal was made. Since confirmations are reliable, this is correct, so there was no withdrawal in March.
+
+Consistency check: Record 4 gives no deposit in March, so the March closing balance equals the February closing balance. Records 2 and 3 both show £80, which agrees.
+
+Record 1 gives a January closing balance of £100. Record 2 gives a February closing balance of £80. The start balance S is £80, £100 or £120.
+- January: S + 20·(d1 − w1) = 100.
+- February: 100 + 20·(d2 − w2) = 80, so d2 − w2 = −1. That means February had a withdrawal and no deposit.
+- A valid situation exists, for example S = 100 with no January transactions, or S = 80 with a January deposit.
+
+Under the assumptions, the withdrawal confirmation settles the question as NO, in every consistent situation. The statement and balance records are consistent with this, and the March balance of £80 matches the February balance with no transactions in March.
+
+The supporting record is 5. Records 3 and 4 are consistent with it but are not needed.
+
+SUPPORTING RECORDS: 5
+
+FINAL ANSWER: NO

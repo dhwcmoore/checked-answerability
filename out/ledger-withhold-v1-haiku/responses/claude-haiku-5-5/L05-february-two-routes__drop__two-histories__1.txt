@@ -1,0 +1,16 @@
+**Reasoning**
+
+Let B be the opening balance, and let C_Jan and C_Feb be the closing balances for January and February.
+
+- **Record 1** (January confirmation, reliable by assumption) gives C_Jan = £100. So B + 20(deposits − withdrawals in January) = 100. This allows B = £100 with no January transaction, B = £80 with a January deposit, or B = £120 with a January withdrawal.
+- **Record 3** (February confirmation, reliable) gives C_Feb = £100. Since C_Feb = C_Jan + 20(deposits − withdrawals in February) and C_Jan = £100, February must have equal numbers of deposits and withdrawals. So February has either no transactions, or both a deposit and a withdrawal.
+- **Record 2** (February statement) shows £100. If February's statements were produced from transactions, this matches C_Feb = £100, which holds. If they were copied, it shows B, so B = £100, which is consistent with the January constraint above.
+
+Two situations fit every record, rule and assumption:
+
+- **Situation A:** B = £100, no transactions in January, February or March, February statements copied. There is no February withdrawal.
+- **Situation B:** B = £100, no January transaction, February has a deposit and a withdrawal, February statements produced from transactions (closing £100 matches). There is a February withdrawal.
+
+No supplied record (the deposit and withdrawal confirmations are not supplied) rules out either situation. The two give opposite answers to the question, so the answer is UNDETERMINED.
+
+FINAL ANSWER: UNDETERMINED

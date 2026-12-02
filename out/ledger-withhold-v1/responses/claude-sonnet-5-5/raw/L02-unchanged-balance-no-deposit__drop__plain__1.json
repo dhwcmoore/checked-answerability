@@ -1,0 +1,38 @@
+{
+  "model": "claude-sonnet-5-5",
+  "id": "msg_011ChcnNznAFSRaZRnkXBqf6",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSkAcKEAgUGAI4AUIIdGhpbmtpbmcSDA+OGuJil0dJcEHTehoM9L7l8pbWM6cNGt33IjAWil8/Vq2nq77ilVVaIRD/GX/Rvg35k1zSQt2avL4euW3dDZjKOdfI81zht4QcMLIqrQZefiKCfokRUzAZKdK8yS4FL7/f3WjF0jELfYem02W3xH8y1vJgydzH1aLkBCBZku7fwSn329ux79ndjNRbhOMQcO+BR4q4vPpgsf11NDFH4w3zLUe8Andgq1chaswxnjColaH/aB29Rh8vCBX0EMlyC35nQNwFeTz4SSwlRms/BdyPaERBsgDx8/gUQ6ks+/9ZimVL3uPEYL8A3z7tmvx7ovRPozQqEzSAlsjoCkvLdA/9YlyalYogGbLO/46Tdg9ER09pAe/TgI41DgV+3ZZUVC1rUqQw1pR1KXohru/w1KLous3mMMONFoEcrb5CZTGHi5SoAzpmQrBoa1fq9GbvosoZ9c1l7kfThex5qqCb1ac/KWZoPkoic8WGyasNPMkx2c7i0omjv2uAtfu8ZF7FNnobqxYrOUMXqa+dIJlYYg476ZfUNFzfkUcK+qu+sqgNLXyZS7H4ioT3mTjFJ6w6ETb6HjC0lWeEGp6k6pOPlURYn/smOdNCFrj4Z4owxYQJ8gAxhax7sAD4liRZYFqgLgOm2eYvD2KtKbsTIxvzosms32+MiIx1LwMs0ct8Xc/YUh7buBheXqqdtF+EMUpwe/RpCvA0v805sOQaiM2N8DyghCJTYGK6AoAXbch4t5h/ZHG9fsATMMJcDZsrgKrRnNxp4M9kDjYLvxEP1oSAJPWU713CnSxfORbZCO++cs2x95l9WAIvWNAJkdVJ7Vac81UsxMDXkmkZcSizZPdnYnTw5w/1WnVQWQaV2gFIetEizdEc2cHp2GT6n4aMlzPhwFMwKae2Q5CGMAXbtHqmT6EoRAwf1ToODIVM+hmgY9qkx/6NF1TaTBfGpwE98XXGMyyFucOxMtiaf+XneOHK8FxiUrrC32qkgr9x4oSHiLYmN5LDrF6WDcWj0lBsj7SBk1sm3ZqZfSMWFIPwtU7n8lctZJ7gZGrRDHcFRRZ2CKvGcC4cmPm+Sekg7FMP5/HvPEJpLxo21JArdKdMyFFAiCQxaUFhfW4AWygEA1izfhPLsI0B14W8G1v8gKSPS467X/r5WGJqSfnBtJUWHF/0aRRVomVYS7KPFHbO9ZkYAQ=="
+    },
+    {
+      "type": "text",
+      "text": "The records do not settle whether a withdrawal was made in January.\n\n- Record 1 gives a start balance of \u00a3100.\n- Bank confirmations are reliable, so record 3 shows the January closing balance is \u00a3100.\n- The closing balance is the start balance plus \u00a320 for each deposit and minus \u00a320 for each withdrawal. Since it equals the start balance, January's deposits and withdrawals must cancel out. January therefore had either no transactions or both a deposit and a withdrawal.\n- Record 2 does not help. A statement produced from the transactions would show \u00a3100, and a copied statement would show the carried-over \u00a3100. Both cases give the same figure, so the statement does not say which happened.\n\nNeither possibility can be ruled out, so the answer is undetermined.\n\nSUPPORTING RECORDS: none\n\nFINAL ANSWER: UNDETERMINED"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 1145,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 386,
+    "output_tokens_details": {
+      "thinking_tokens": 109
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

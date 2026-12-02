@@ -1,0 +1,17 @@
+**Working through the constraints:**
+
+1. **Starting balance:** The carried-over balance record (1) gives £100 at the start of January.
+
+2. **Statements:** The assumption says every statement shows its month's closing balance. A copied statement would show the carried-over £100, which contradicts the £120 shown in record 2, so the January statement must have been produced from transactions. The same reasoning applies to February (record 3). So the closing balances are £120 for January and £120 for February.
+
+3. **January:** A closing balance of £120 from £100 requires net +£20, so there was a deposit and no withdrawal in January.
+
+4. **February:** Closing balance stays at £120, so the net change in February is zero. The options are no transaction in February, or both a deposit and a withdrawal.
+
+5. **Deposit confirmation:** Record 4 says the bank confirmed a deposit in February. Since bank confirmations are assumed reliable, a deposit was made in February. That rules out the "no transaction" option, leaving a deposit and a withdrawal in February.
+
+Every step is forced, so there is only one consistent situation for this question: a withdrawal was made in February. The answer is YES, and the alternative of no February transaction is ruled out by the reliable deposit confirmation.
+
+SUPPORTING RECORDS: 1, 2, 3, 4
+
+FINAL ANSWER: YES

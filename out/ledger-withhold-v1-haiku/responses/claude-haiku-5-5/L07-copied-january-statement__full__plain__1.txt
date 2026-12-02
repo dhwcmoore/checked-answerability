@@ -1,0 +1,13 @@
+Start-of-January balance: the carried-over balance is £100 (record 1), so the start-of-January balance is £100.
+
+Closing balance for January: the balance confirmation shows £80 (record 4). Bank confirmations are assumed reliable, so this is the true closing balance. The closing balance is £100 plus £20 for each January deposit, less £20 for each January withdrawal. So the net change in January is −£20.
+
+Deposits in January: the deposit confirmation says no deposit was made (record 2). Since confirmations are reliable, there were no January deposits. A net change of −£20 with no deposits means exactly one withdrawal of £20 was made in January. This is consistent with the assumption of at most one transaction per month.
+
+The January statement (record 3) shows £100, which matches the carried-over balance rather than the £80 closing balance. That means the statements were copied rather than produced from the transactions. This is consistent with the conclusion and does not change it.
+
+So a withdrawal was made in January.
+
+SUPPORTING RECORDS: 1, 2, 4
+
+FINAL ANSWER: YES

@@ -1,0 +1,6 @@
+Yes. Withdrawal confirmation (record 4) states that the bank confirmed a withdrawal of £20 in March. The assumption that bank confirmations are reliable means this confirmation correctly reports whether a withdrawal was made in March, so a withdrawal was made.
+
+The other records are consistent with this. Deposit confirmation (record 2) says no deposit was made in March, which fits a March withdrawal given the one-transaction-per-month assumption. Balance confirmation (record 1) and the March statement (record 3) can both be satisfied with a withdrawal in March, for example with a carried-over balance of £100 and a deposit in January or February.
+
+SUPPORTING RECORDS: 4
+FINAL ANSWER: YES

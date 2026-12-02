@@ -1,0 +1,17 @@
+Because bank confirmations are reliable, all three records can be taken as accurate.
+
+- Record 1 gives a January closing balance of £100.
+- Record 2 gives a February closing balance of £100.
+- Record 3 confirms a deposit in February.
+
+Let the opening balance be B, and let the January net change be d1 and the February net change be d2. Each month's net change is −20, 0 or +20.
+
+February's closing balance is the January closing balance plus d2. Both are £100, so d2 = 0.
+
+February had a deposit (record 3), which contributes +20. For the net change to be 0, there must also have been a withdrawal of £20 in February.
+
+This holds whatever the opening balance was, because the opening balance cancels out of the February comparison.
+
+SUPPORTING RECORDS: 1, 2, 3
+
+FINAL ANSWER: YES

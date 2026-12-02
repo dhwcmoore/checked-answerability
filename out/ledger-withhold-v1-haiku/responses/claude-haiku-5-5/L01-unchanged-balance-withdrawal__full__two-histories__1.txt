@@ -1,0 +1,11 @@
+**Reasoning**
+
+The assumption says bank confirmations are reliable. Under the rules, a withdrawal confirmation for a month then correctly says whether a withdrawal was made in that month. Record 3 is a withdrawal confirmation for January that states a £20 withdrawal, so a withdrawal was made in January.
+
+I checked that this is consistent with the other records. The carried-over balance (record 1) gives a start balance of £100. Record 2, a reliable balance confirmation, gives a January closing balance of £100. That means January's deposits and withdrawals net to zero, so January has one £20 deposit and one £20 withdrawal. This is allowed by the rules, since at most one of each is made per month. The statement rule and the unrecorded order of transactions do not affect the answer.
+
+Because every consistent situation includes a January withdrawal, there are no two situations with opposite answers, so the answer is YES.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: YES

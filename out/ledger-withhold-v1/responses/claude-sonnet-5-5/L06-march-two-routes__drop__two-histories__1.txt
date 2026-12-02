@@ -1,0 +1,15 @@
+**Reasoning**
+
+- The assumptions say bank confirmations are reliable and every statement shows its month's closing balance. So the closing balances are £100 for January (record 1), £80 for February (record 2) and £80 for March (record 3).
+- February's net change is 80 − 100 = −£20. That means a withdrawal and no deposit in February.
+- March's net change is 80 − 80 = £0. Since each month has at most one deposit and one withdrawal, March had either no transactions or both a deposit and a withdrawal. A withdrawal in March happens exactly when a deposit does.
+- The records give no way to tell these two cases apart. Nothing is supplied about whether March had a deposit or a withdrawal.
+
+**Two consistent situations**
+
+1. Start balance £100. January: no transactions. February: withdrawal only. March: no transactions. The closing balances are £100, £80 and £80, which match every record. No withdrawal was made in March.
+2. The same, except March has both a deposit and a withdrawal. The closing balances are still £100, £80 and £80, which match every record. A withdrawal was made in March.
+
+Both situations satisfy all the records, rules and assumptions, yet they give opposite answers to the question.
+
+FINAL ANSWER: UNDETERMINED

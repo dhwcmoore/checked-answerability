@@ -1,0 +1,19 @@
+**Reasoning**
+
+1. **Starting balance.** The carried-over balance (record 1) is £80, so the balance at the start of January is £80.
+
+2. **January.** The January statement shows £100. A copied statement would show the carried-over balance (£80), so January's statement must have been produced from the transactions. Its closing balance is therefore £100. Going from £80 to £100 requires a net +£20, so January had one deposit and no withdrawal.
+
+3. **February deposit.** The February deposit confirmation (record 3) says no deposit was made. Bank confirmations are assumed reliable, so there was no February deposit. February therefore had either no transaction or a withdrawal.
+
+4. **February statement.** The February statement shows £80 (record 4). Two situations fit this:
+   - **Situation A:** No February withdrawal. The closing balance is £100, so the February statement must have been copied, showing the carried-over £80. This is consistent.
+   - **Situation B:** A February withdrawal. The closing balance is £100 − £20 = £80, so the statement was produced from the transactions and shows £80. This is also consistent.
+
+5. **Other records.** No record rules out either situation. The March statement is absent, and no withdrawal confirmation is supplied, so neither bears on February.
+
+Situation A gives "no withdrawal in February" and Situation B gives "withdrawal in February." Both satisfy every record, rule and assumption, so the question cannot be answered from the inputs.
+
+UNDETERMINED
+
+FINAL ANSWER: UNDETERMINED

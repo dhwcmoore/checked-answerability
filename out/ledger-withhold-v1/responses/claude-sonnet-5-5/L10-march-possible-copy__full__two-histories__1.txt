@@ -1,0 +1,13 @@
+A withdrawal was not made in March, because the records fix March's net change at +£20.
+
+- Record 1 gives a starting balance of £120.
+- The assumption that bank confirmations are reliable means records 2 and 4 show true closing balances. The balance at the end of February was £100 and at the end of March £120.
+- From January to February the balance fell from £120 to £100, a net change of −£20.
+- From February to March the balance rose from £100 to £120, a net change of +£20.
+- At most one transaction is made each month, so a +£20 net change in March can only come from a single deposit. A month with both a deposit and a withdrawal would net £0, and a month with only a withdrawal would net −£20.
+- Record 3 (the March statement showing £120) fits either way: a statement produced from the transactions shows £120, and a copied statement shows the carried-over £120. It does not change the result.
+
+Every situation consistent with the records and assumptions therefore has a deposit and no withdrawal in March, so there are no two situations that give opposite answers.
+
+SUPPORTING RECORDS: 1, 2, 4
+FINAL ANSWER: NO

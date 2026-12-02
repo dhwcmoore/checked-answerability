@@ -1,0 +1,11 @@
+The records do not settle whether a withdrawal was made in February.
+
+Bank confirmations are reliable, so records 1 and 3 give the closing balances: £100 for January and £100 for February. The balance therefore did not change during February. Each month has at most one £20 deposit and one £20 withdrawal, so February either had both a deposit and a withdrawal, or neither.
+
+Record 2 adds nothing. A statement showing £100 fits a statement produced from the transactions, which would show the closing balance of £100. It equally fits a copied statement, which would show the carried-over balance, and that balance could be £100.
+
+Nothing else records February's individual transactions, so both cases remain possible. The January figures do not help either, because a £100 closing balance is consistent with any of the three starting balances.
+
+SUPPORTING RECORDS: none
+
+FINAL ANSWER: UNDETERMINED

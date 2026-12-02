@@ -1,0 +1,15 @@
+The start balance is £100 (record 1). Every statement shows its month's closing balance (assumption), so the January closing balance is £120 and the February closing balance is £120.
+
+January: the net change is +£20 (120 − 100). With at most one deposit and one withdrawal per month, the net change of +20 means a deposit and no withdrawal in January.
+
+February: the closing balance is still £120, so the net change in February is 0. Either there was neither a deposit nor a withdrawal, or there was both.
+
+So the question is whether February had both or neither. Is that settled by anything else? Bank confirmations are reliable, but no confirmation records are supplied, and an unsupplied record tells us nothing. March is unconstrained.
+
+Two consistent situations:
+- Situation A: start £100, January deposit only, February no transactions, February balance £120. No withdrawal in February.
+- Situation B: start £100, January deposit only, February deposit and withdrawal, February balance £120. Withdrawal in February.
+
+Both fit records 1–3 and all the rules and assumptions: statements are produced from the transactions, and confirmations are reliable (no confirmation records are given to contradict either situation). The answers to the question are opposite, so the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

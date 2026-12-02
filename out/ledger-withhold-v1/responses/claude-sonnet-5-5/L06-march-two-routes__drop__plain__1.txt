@@ -1,0 +1,14 @@
+The records do not settle whether a withdrawal was made in March.
+
+Bank confirmations are reliable and every statement shows its month's closing balance. So the closing balances are:
+- January: £100 (record 1)
+- February: £80 (record 2)
+- March: £80 (record 3)
+
+February's net change is £80 − £100 = −£20. March's net change is £80 − £80 = £0.
+
+A net change of £0 in March happens in two ways. Either there was no deposit and no withdrawal, or there was both a deposit and a withdrawal. Nothing in the records tells these apart. No deposit or withdrawal confirmation is supplied for March, and the order of transactions within a month is not recorded.
+
+The January balance of £100 fits any of the three possible opening balances, so it adds nothing further.
+
+FINAL ANSWER: UNDETERMINED

@@ -1,0 +1,15 @@
+Bank confirmations are reliable, so record 6 (a withdrawal confirmed for February) says correctly that a withdrawal was made in February.
+
+Check for consistency with the other records:
+- Record 1 gives a starting balance of £100.
+- Record 2 gives a January closing balance of £100.
+- Record 3 says no deposit was made in February.
+- Record 5 gives a February closing balance of £80.
+- A February withdrawal with no deposit takes the balance from £100 to £80, which matches record 5.
+- Record 4 shows £100 for February. That is the carried-over balance, so it fits a copied statement and is not a conflict.
+
+The records are consistent, and the withdrawal in February is directly confirmed.
+
+SUPPORTING RECORDS: 6
+
+FINAL ANSWER: YES

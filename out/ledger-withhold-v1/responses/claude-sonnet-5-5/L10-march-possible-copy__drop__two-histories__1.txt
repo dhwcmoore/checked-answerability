@@ -1,0 +1,17 @@
+**Reasoning**
+
+- Record 1 gives a starting balance of £120.
+- Bank confirmations are reliable (assumption), so record 2 means the February closing balance is £100. That is a net change of −£20 over January and February.
+- With at most one transaction per month, this means exactly one withdrawal in January or February and nothing in the other month. The March question is still open.
+- Record 3 is the March statement showing £120. It could mean either of two things:
+  - **Produced from the transactions:** the March closing balance is £120, so March's net change is +£20. March had a deposit and no withdrawal.
+  - **Copied:** the statement shows the carried-over balance of £120 whatever happened, so it tells us nothing about March.
+
+**Two consistent situations with opposite answers**
+
+- **Situation A:** The start balance is £120. January has a withdrawal, February has nothing, and March has a deposit. The March statement is produced from the transactions and shows £120. This is consistent with every record, so no withdrawal was made in March.
+- **Situation B:** The start balance is £120. January has a withdrawal, February has nothing, and March has a withdrawal. The March statement is copied and shows £120. The February confirmation of £100 still holds, and the March closing balance is £80. This is consistent with every record, so a withdrawal was made in March.
+
+Both situations satisfy all the records, rules and assumptions but give opposite answers, so the question is undetermined.
+
+FINAL ANSWER: UNDETERMINED

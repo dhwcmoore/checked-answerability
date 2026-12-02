@@ -1,0 +1,9 @@
+Bank confirmations are assumed reliable, so the March withdrawal confirmation correctly states whether a withdrawal was made in March. It says none was. Every consistent situation therefore has no March withdrawal, so there cannot be two consistent situations with opposite answers.
+
+Consistent situations exist. For example, with an opening balance of £100, no transactions in January to March give a March closing balance of £100, matching the balance confirmation. Other openings also work with suitable deposits and withdrawals in January or February, and none of them involves a March withdrawal.
+
+The answer is NO.
+
+SUPPORTING RECORDS: 2
+
+FINAL ANSWER: NO

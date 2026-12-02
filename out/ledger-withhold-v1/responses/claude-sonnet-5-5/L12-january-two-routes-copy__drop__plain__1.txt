@@ -1,0 +1,11 @@
+The records do not settle whether a withdrawal was made in January.
+
+- Record 1 gives an opening balance of £120.
+- Record 2 shows £120 for January, and the records do not say whether the statement was produced from the transactions or copied.
+  - If it was produced from the transactions, January's closing balance is £120, the same as the opening balance. With at most one transaction per month, that means no transaction at all in January, so no withdrawal.
+  - If it was copied, it simply repeats the carried-over £120 and says nothing about January's activity. A January withdrawal is then possible, and so is no withdrawal.
+- Record 3, with reliable confirmations, shows a withdrawal in February. That says nothing about January.
+
+Both outcomes remain possible, so the answer is undetermined.
+
+FINAL ANSWER: UNDETERMINED

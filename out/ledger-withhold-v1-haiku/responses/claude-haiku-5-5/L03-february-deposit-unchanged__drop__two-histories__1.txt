@@ -1,0 +1,18 @@
+**Working through the constraints**
+
+- Each month's net change is −£20, £0 or +£20. The closing balance of a month is the start balance plus the cumulative net change.
+- Statement 2 (January) shows £120. Since every statement shows its month's closing balance, the closing balance of January is £120. That requires the starting balance to be £100 (one net deposit in January) or £120 (no net change in January). A starting balance of £80 would need a net change of +£40, which is impossible, so £80 is ruled out.
+- Statement 3 (February) shows £120, so the closing balance of February is also £120. That means February's net change is zero: either no transactions, or a deposit and a withdrawal both made.
+- Both statements are consistent with being produced from the transactions. If either had been copied, it would show the carried-over £100 rather than £120, so both were produced from the transactions.
+- No record of a balance, deposit or withdrawal confirmation was supplied, so nothing rules out either pattern for February.
+
+**Two consistent situations with opposite answers**
+
+- Situation A: starting balance £120, no transactions in January, no transactions in February. No withdrawal in February.
+- Situation B: starting balance £120, no transactions in January, one deposit and one withdrawal in February. A withdrawal was made in February.
+
+Both satisfy every record, rule and assumption, and they give opposite answers to the question. The records do not determine whether a withdrawal was made in February.
+
+UNDETERMINED
+
+FINAL ANSWER: UNDETERMINED

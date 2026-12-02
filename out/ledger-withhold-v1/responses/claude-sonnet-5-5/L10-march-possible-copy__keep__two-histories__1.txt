@@ -1,0 +1,12 @@
+**Reasoning**
+
+- Bank confirmations are assumed reliable, so each balance confirmation gives the true closing balance of its month. The closing balance in February was £100 (record 2) and in March was £120 (record 3).
+- The March closing balance is the February closing balance plus March's deposits less March's withdrawals. So March's net change is £120 − £100 = +£20.
+- At most one transaction is made in a month, so March cannot have had both a deposit and a withdrawal. A net change of +£20 therefore means one deposit and no withdrawal.
+- This holds in every situation consistent with the inputs. The carried-over balance (record 1) does not affect the March difference, and the unknown details of January and February do not matter either. No two consistent situations give opposite answers.
+
+**Answer:** No withdrawal was made in March.
+
+SUPPORTING RECORDS: 2, 3
+
+FINAL ANSWER: NO
