@@ -54,8 +54,10 @@ The ledger model has no counterpart of agency rule R, and so no rule-application
 | Assumption | Wording | Holds of a history when | What it closes |
 |---|---|---|---|
 | `statements_current` | Every statement shows the closing balance of its month. | Every month's statements are fresh | Copying |
-| `confirmations_reliable` | Bank confirmations are accurate. | Confirmations are reliable | Whether a confirmation counts |
+| `confirmations_reliable` | Bank confirmations are reliable. | Confirmations are reliable | Whether a confirmation counts |
 | `one_transaction_a_month` | At most one transaction, a deposit or a withdrawal, is made in each month. | No month has both | Aggregation |
+
+The wording of `confirmations_reliable` was first "Bank confirmations are accurate." It was changed on 2 December 2026, before either run was registered, so that the assumption uses the term of the observation rules.
 
 The first two are the counterparts of `renewals_current` and `visits_find_residence`. The third has no counterpart. It closes the aggregation gap by assumption, as `statements_current` closes the copying gap.
 

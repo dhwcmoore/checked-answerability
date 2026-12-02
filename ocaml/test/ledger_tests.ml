@@ -216,7 +216,7 @@ let () =
     [ "plain"; "two-histories" ];
   let prompt = Paired.read (Filename.concat d "prompts/L01-unchanged-balance-withdrawal__drop__plain.txt") in
   ok "ledger run: the prompt states the records shown and nothing of residency"
-    (Interpret.contains prompt "  1. Carried-over balance: shows £100."
+    (Interpret.contains prompt "  1. Carried-over balance: the earlier ledger carries over a balance of £100."
     && Interpret.contains prompt "  2. Balance confirmation, January: the bank confirms a closing balance of £100."
     && (not (Interpret.contains prompt "  3."))
     && not (Interpret.contains (String.lowercase_ascii prompt) "applicant"));

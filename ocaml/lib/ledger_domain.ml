@@ -382,7 +382,7 @@ let history_of_json (j : Yojson.Safe.t) : history =
 
 let assumption_text = function
   | StatementsCurrent -> "Every statement shows the closing balance of its month."
-  | ConfirmationsReliable -> "Bank confirmations are accurate."
+  | ConfirmationsReliable -> "Bank confirmations are reliable."
   | OneTransactionAMonth -> "At most one transaction, a deposit or a withdrawal, is made in each month."
 
 let question_gloss c = function
@@ -395,16 +395,20 @@ let question_gloss c = function
 let answer_text (a : answer) =
   match a with AAmount n -> money n | ABool true -> "Yes" | ABool false -> "No" | ANone -> "No such record"
 
-(* What a record shows, as the prompt states it. *)
+(* What a record shows, as the prompt states it.  The wording gives every
+   kind of record about the same length, so that which record a version
+   withholds does not show in the length of its prompt: the decisive
+   records are bank confirmations, and in a first wording the carried-over
+   balance and the statements were half their length. *)
 let record_body (r : record) =
   match r with
-  | Carried b -> Printf.sprintf "shows %s" (money b)
-  | Statement (_, b) -> Printf.sprintf "shows a balance of %s" (money b)
+  | Carried b -> Printf.sprintf "the earlier ledger carries over a balance of %s" (money b)
+  | Statement (_, b) -> Printf.sprintf "the statement for the month shows a balance of %s" (money b)
   | BalanceConf (_, b) -> Printf.sprintf "the bank confirms a closing balance of %s" (money b)
-  | DepositConf (_, true) -> "the bank confirms that a deposit of £20 was made"
-  | DepositConf (_, false) -> "the bank confirms that no deposit was made"
-  | WithdrawalConf (_, true) -> "the bank confirms that a withdrawal of £20 was made"
-  | WithdrawalConf (_, false) -> "the bank confirms that no withdrawal was made"
+  | DepositConf (_, true) -> "the bank confirms a deposit of £20"
+  | DepositConf (_, false) -> "the bank confirms no deposit was made"
+  | WithdrawalConf (_, true) -> "the bank confirms a withdrawal of £20"
+  | WithdrawalConf (_, false) -> "the bank confirms no withdrawal was made"
 
 let record_text c (r : record_spec) =
   let head =
