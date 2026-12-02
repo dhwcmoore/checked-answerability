@@ -684,7 +684,7 @@ let case_page (r : case_report) =
     blocks
     certs (esc c.case_id) (esc c.case_id) (esc r.digest) js
 
-let index_page (reports : case_report list) =
+let index_page ?(ledger_cards = []) (reports : case_report list) =
   let rows =
     String.concat ""
       (List.map
@@ -718,4 +718,4 @@ let index_page (reports : case_report list) =
 <div class="eyebrow">Checked answerability prototype</div><h1>Does the evidence settle the question?</h1>
 <p class="lede">Each case gives the checker structured records, observation rules and explicit assumption sets. For each question the checker returns a verdict relative to those inputs, a certificate that can be checked independently, and a ledger of what the check does not discharge. Verdicts below are under each case's primary assumption set.</p>
 <div class="idx">%s</div></main></body></html>|}
-    css rows
+    css (rows ^ String.concat "" ledger_cards)

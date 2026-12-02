@@ -51,7 +51,7 @@ jobs:
         run: |
           mkdir site
           cp out/index.html site/
-          for d in out/R0*/; do cp -r "$d" site/; done
+          for d in out/R0*/ out/L01-unchanged-balance-withdrawal/; do cp -r "$d" site/; done
 
       - uses: actions/upload-pages-artifact@v3
         with:

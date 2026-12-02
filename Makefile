@@ -46,11 +46,13 @@ build:
 test: build
 	dune test
 
+LEDGER_DEMO_CASE = cases/ledger/L01-unchanged-balance-withdrawal.json
+
 demo: build
-	dune exec --no-print-directory ocaml/bin/answer.exe -- -o out --check cases/*.json
+	dune exec --no-print-directory ocaml/bin/answer.exe -- -o out --check --ledger-case $(LEDGER_DEMO_CASE) cases/*.json
 
 verify: demo
-	@for f in cases/*.json; do \
+	@for f in cases/*.json $(LEDGER_DEMO_CASE); do \
 	  id=$$(basename $$f .json); \
 	  dune exec --no-print-directory ocaml/bin/verify.exe -- $$f out/$$id/certificates/*.json || exit 1; \
 	done
