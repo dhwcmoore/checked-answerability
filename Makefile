@@ -9,11 +9,11 @@
 #   make paired     prepare (once), verify and score the paired experiment in out/paired-v1
 #   make withhold   prepare (once), verify and score the withholding pilot in out/withhold-v1
 #   make assume     prepare (once), verify and score the assumption experiment in out/assume-v1-haiku
-#   make runs       verify and rescore all five registered experiment runs
+#   make runs       verify and rescore every registered experiment run, residency and ledger
 #   make test-runner        test the model runner against a local mock of both APIs, on both runs
 #   make check-extraction   fail if ocaml/extracted or ocaml/extracted_ledger is stale
 #   make clean      remove build products and generated screens; keeps experiment runs in
-#                   out/paired-*, out/withhold-* and out/assume-*
+#                   out/paired-*, out/withhold-*, out/assume-* and out/ledger-*
 
 COQC ?= coqc
 COQFLAGS = -R . CheckedAnswerability
@@ -102,6 +102,8 @@ runs:
 	$(MAKE) withhold WSPEC=experiments/withhold-v1-haiku.json WRUN=out/withhold-v1-haiku
 	$(MAKE) assume ASPEC=experiments/assume-v1-haiku.json ARUN=out/assume-v1-haiku
 	$(MAKE) assume ASPEC=experiments/assume-v1-sonnet.json ARUN=out/assume-v1-sonnet
+	$(MAKE) withhold WSPEC=experiments/ledger-withhold-v1.json WRUN=out/ledger-withhold-v1
+	$(MAKE) withhold WSPEC=experiments/ledger-withhold-v1-haiku.json WRUN=out/ledger-withhold-v1-haiku
 
 test-runner: paired withhold
 	python3 experiments/test_run_models.py $(RUN) _build/default/ocaml/bin/paired.exe
@@ -114,5 +116,5 @@ paper:
 clean:
 	dune clean
 	@# Experiment runs hold model replies that may exist nowhere else; keep them.
-	@if [ -d out ]; then find out -mindepth 1 -maxdepth 1 ! -name 'paired-*' ! -name 'withhold-*' ! -name 'assume-*' -exec rm -rf {} +; fi
+	@if [ -d out ]; then find out -mindepth 1 -maxdepth 1 ! -name 'paired-*' ! -name 'withhold-*' ! -name 'assume-*' ! -name 'ledger-*' -exec rm -rf {} +; fi
 	cd theories && rm -f *.vo *.vok *.vos *.glob .*.aux .lia.cache checked.ml checked.mli ledger_checked.ml ledger_checked.mli
