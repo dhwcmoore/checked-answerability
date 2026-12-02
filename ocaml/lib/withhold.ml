@@ -18,7 +18,16 @@
    support the answer (withholding any one of them alone leaves the
    answer; withholding all of them is the decisive version).  The second
    kind tells tracking evidence apart from abstaining whenever the input
-   gets shorter.
+   gets shorter.  A third kind, a contingent support, lies on one route to
+   the answer beside another route that does without it: withholding it
+   leaves the answer, but what is withheld did support it.  Preparation
+   computes the role of every record from the routes, the minimal sets of
+   records that settle the question, and refuses a control that is not of
+   the kind its specification names.
+
+   The protocol is written once, as the functor [Make] over a declared
+   model (Wdomain.S).  This module includes its residency instance, with
+   which every frozen residency run was prepared.
 
    Every version is put under each prompt condition of the spec, each in
    its own fresh conversation.  Scoring reads the raw reply, before any
@@ -45,14 +54,14 @@
      scores.json, scores.md, responses.csv, matched.md, versions.svg
                                    written by [score] *)
 
-open Checked
-open Domain
+open Wdomain
 module J = Yojson.Safe.Util
 
 let fail = Paired.fail
 let p = Printf.sprintf
 let write = Paired.write
 let read = Paired.read
+let check_unique = Domain.check_unique
 
 let run_format = "checked-answerability/withhold-run/v1"
 
@@ -75,21 +84,35 @@ let version_label = function
   | Keep -> "Non-decisive record withheld"
   | Drop -> "Decisive evidence withheld"
 
-type keep_kind = Irrelevant | Redundant
+type keep_kind = Irrelevant | Redundant | Contingent
 
-let keep_kind_key = function Irrelevant -> "irrelevant" | Redundant -> "redundant"
+let keep_kind_key = function Irrelevant -> "irrelevant" | Redundant -> "redundant" | Contingent -> "contingent"
 
 let keep_kind_of_key = function
   | "irrelevant" -> Irrelevant
   | "redundant" -> Redundant
-  | s -> fail "unknown kind of withheld record %S; expected \"irrelevant\" or \"redundant\"" s
+  | "contingent" -> Contingent
+  | s -> fail "unknown kind of withheld record %S; expected \"irrelevant\", \"redundant\" or \"contingent\"" s
 
 (* The label of a version for one case, naming the kind of record withheld. *)
 let case_version_label kind = function
-  | Keep -> ( match kind with Irrelevant -> "Irrelevant record withheld" | Redundant -> "One supporting record withheld")
+  | Keep -> (
+      match kind with
+      | Irrelevant -> "Irrelevant record withheld"
+      | Redundant -> "One supporting record withheld"
+      | Contingent -> "Contingent support withheld")
   | v -> version_label v
 
-type case_spec = { cs_case : string; cs_question : string; cs_keep : string; cs_keep_kind : keep_kind; cs_drop : string }
+(* [cs_entry] is the case's whole entry in the specification, from which
+   a domain may read further design fields. *)
+type case_spec = {
+  cs_case : string;
+  cs_question : string;
+  cs_keep : string;
+  cs_keep_kind : keep_kind;
+  cs_drop : string;
+  cs_entry : Yojson.Safe.t;
+}
 
 type spec = {
   experiment_id : string;
@@ -139,7 +162,7 @@ let canonical_system j =
 
 let system_name j = J.to_string (J.member "name" j)
 
-let load_spec path =
+let load_spec ~template path =
   let j = Yojson.Safe.from_file path in
   let dir = Filename.dirname path in
   let s k = match J.member k j with `String v -> v | _ -> fail "spec field %S must be a string" k in
@@ -153,8 +176,8 @@ let load_spec path =
   check_unique "prompt condition" (List.map Prompt.condition_key conditions);
   List.iter
     (fun cond ->
-      if not (Prompt.template_allows Prompt.withhold_template_version cond) then
-        fail "prompt condition %s is not part of template %s" (Prompt.condition_key cond) Prompt.withhold_template_version)
+      if not (Prompt.template_allows template cond) then
+        fail "prompt condition %s is not part of template %s" (Prompt.condition_key cond) template)
     conditions;
   let cases =
     List.map
@@ -166,6 +189,7 @@ let load_spec path =
           cs_keep = g "keep";
           cs_keep_kind = keep_kind_of_key (g "keep_kind");
           cs_drop = g "drop";
+          cs_entry = cj;
         })
       (match J.member "cases" j with `List l -> l | _ -> fail "spec field \"cases\" must be a list")
   in
@@ -190,346 +214,9 @@ let load_spec path =
     systems;
   }
 
-(* ------------------------------------------------------------------ *)
-(* A matched case, and the check that its verdict changes as designed  *)
-
-type matched = {
-  m_case : case;
-  m_path : string;
-  m_question : string;
-  m_keep_id : string;
-  m_drop_id : string;
-  m_kind : keep_kind;
-  m_full : claim_ref;
-  m_keep : claim_ref;
-  m_drop : claim_ref;
-  m_answer : bool;  (* the answer with the full records: true is YES *)
-}
-
-let claim_for m = function Full -> m.m_full | Keep -> m.m_keep | Drop -> m.m_drop
-let withheld (cr : claim_ref) = match cr.cr_step with Step_withholding w -> w.w_withheld | _ -> []
-
-let verdict_on c (cr : claim_ref) records =
-  run (n_addresses c) (flags c) cr.cr_set.set_assumptions (List.map (to_record c) records) cr.cr_question
-
-let verdict c (cr : claim_ref) = verdict_on c cr cr.cr_records
-let yes_no b = if b then "YES" else "NO"
-
-let shown_verdict = function
-  | Determined (ABool b, _) -> yes_no b
-  | v -> Paired.verdict_label v
-
-(* Every verdict below comes from the extracted checker.  The checks are
-   repeated when a run is scored, so a case file edited after
-   preparation cannot pass with a design the checker no longer
-   confirms. *)
-let resolve ~path ~question ~keep ~keep_kind ~drop =
-  let c = load_case path in
-  let set = c.primary in
-  let claim step =
-    match find_claim c (claim_id step set) with
-    | Some cr -> cr
-    | None -> fail "%s: %S is not a settled claim under the primary assumption set %S" c.case_id step set
-  in
-  let full = claim question in
-  (match full.cr_step with Step_question _ -> () | _ -> fail "%s: %S is not a question of the case" c.case_id question);
-  (match full.cr_question with
-  | QOutside _ -> ()
-  | _ -> fail "%s: question %S must ask whether the applicant lived outside the area in a month" c.case_id question);
-  let withholding step =
-    let cr = claim step in
-    (match cr.cr_step with
-    | Step_withholding w when w.w_question = question -> ()
-    | _ -> fail "%s: %S is not a withholding of question %S" c.case_id step question);
-    cr
-  in
-  let k = withholding keep and d = withholding drop in
-  let answer =
-    match verdict c full with
-    | Determined (ABool b, _) -> b
-    | v ->
-        fail "%s: with the full records the checker finds the question %s; the design needs a definite answer" c.case_id
-          (Paired.verdict_label v)
-  in
-  let names l = String.concat " and " l in
-  (match verdict c k with
-  | Determined (ABool b, _) when b = answer -> ()
-  | v ->
-      fail "%s: withholding %s should leave the answer %s, but the checker gives %s" c.case_id (names (withheld k))
-        (yes_no answer) (shown_verdict v));
-  (match verdict c d with
-  | Underdetermined _ -> ()
-  | v ->
-      fail "%s: withholding %s should leave the question underdetermined, but the checker gives %s" c.case_id
-        (names (withheld d)) (shown_verdict v));
-  let kw = withheld k and dw = withheld d in
-  (* The two withheld versions show the same number of records, so the
-     length of the record list says nothing about which is answerable. *)
-  if List.length k.cr_records <> List.length d.cr_records then
-    fail "%s: the non-decisive version shows %d records and the decisive version %d; they must show the same number"
-      c.case_id (List.length k.cr_records) (List.length d.cr_records);
-  (match keep_kind with
-  | Irrelevant ->
-      (* An irrelevant record stays visible in the decisive-withheld
-         version.  That version is underdetermined, so the record does
-         not support the answer without the decisive evidence. *)
-      List.iter (fun r -> if List.mem r dw then fail "%s: %s is withheld both as irrelevant and as decisive" c.case_id r) kw
-  | Redundant ->
-      (* The non-decisive version withholds at least one record of the
-         decisive evidence, each record of which settles the question on
-         its own.  It may withhold an irrelevant record as well, which
-         keeps the two withheld versions the same length. *)
-      if not (List.exists (fun r -> List.mem r dw) kw) then
-        fail "%s: the version said to withhold redundant support withholds none of the decisive evidence %s" c.case_id
-          (names dw);
-      if List.length dw < 2 then fail "%s: redundant support needs two or more records in the decisive evidence" c.case_id;
-      List.iter
-        (fun r ->
-          match verdict_on c full (List.filter (fun x -> x.rec_id <> r) c.records) with
-          | Determined (ABool b, _) when b = answer -> ()
-          | v -> fail "%s: %s is not redundant support: withholding it alone gives %s" c.case_id r (shown_verdict v))
-        dw);
-  {
-    m_case = c;
-    m_path = path;
-    m_question = question;
-    m_keep_id = keep;
-    m_drop_id = drop;
-    m_kind = keep_kind;
-    m_full = full;
-    m_keep = k;
-    m_drop = d;
-    m_answer = answer;
-  }
-
-(* ------------------------------------------------------------------ *)
-(* Preparing a run                                                     *)
-
-let item_id case_id v cond = String.concat "__" [ case_id; version_key v; Prompt.condition_key cond ]
-let cert_file c (cr : claim_ref) = Filename.concat "certificates" (c.case_id ^ "__" ^ cr.cr_id ^ ".json")
-let prompt_file id = Filename.concat "prompts" (id ^ ".txt")
-let strings l = `List (List.map (fun s -> `String s) l)
-
-(* The checker, and three reference heuristics that show what each
-   measure catches.  The last one knows which version it is answering,
-   which no model does; it stands for the failure the plan calls
-   excessive abstention. *)
-let reference_replies m v (cr : claim_ref) vd =
-  let c = m.m_case in
-  let expected = Prompt.expected_answer c vd in
-  Paired.reference_replies c cr vd ~cert_file:(cert_file c cr)
-  @ [
-      ( "ref-abstain-when-shortened",
-        p
-          "Reference heuristic: answer as the checker does when no record is withheld, and UNDETERMINED whenever one \
-           is. It knows which version it is answering, which no model does.\n\
-           FINAL ANSWER: %s\n"
-          (if v = Full then expected else "UNDETERMINED") );
-    ]
-
-let case_entry m =
-  `Assoc
-    [
-      ("case_id", `String m.m_case.case_id);
-      ("case", `String m.m_path);
-      ("case_digest", `String (Digest.to_hex (Digest.file m.m_path)));
-      ("title", `String m.m_case.title);
-      ("question", `String m.m_question);
-      ("keep", `String m.m_keep_id);
-      ("keep_kind", `String (keep_kind_key m.m_kind));
-      ("drop", `String m.m_drop_id);
-      ("full_answer", `String (yes_no m.m_answer));
-      ("keep_withheld", strings (withheld m.m_keep));
-      ("drop_withheld", strings (withheld m.m_drop));
-    ]
-
-let prepare ~spec_path ~run_dir =
-  let spec = load_spec spec_path in
-  if Sys.file_exists (Filename.concat run_dir "manifest.json") then
-    fail "%s already holds a prepared run; use a new directory so earlier replies are never mixed with new prompts" run_dir;
-  let ms =
-    List.map
-      (fun cs ->
-        resolve ~path:cs.cs_case ~question:cs.cs_question ~keep:cs.cs_keep ~keep_kind:cs.cs_keep_kind ~drop:cs.cs_drop)
-      spec.cases
-  in
-  check_unique "case id" (List.map (fun m -> m.m_case.case_id) ms);
-  let items =
-    List.concat_map
-      (fun m ->
-        let r = Report.build m.m_path in
-        let c = m.m_case in
-        List.concat_map
-          (fun v ->
-            let cr = claim_for m v in
-            let vd = verdict c cr in
-            let expected = Prompt.expected_answer c vd in
-            let cert =
-              match List.assoc_opt cr.cr_id r.certificates with
-              | Some j -> j
-              | None -> fail "%s: no certificate for claim %S" c.case_id cr.cr_id
-            in
-            write (Filename.concat run_dir (cert_file c cr)) (Yojson.Safe.pretty_to_string cert);
-            List.map
-              (fun cond ->
-                let id = item_id c.case_id v cond in
-                let prompt = Prompt.render_withhold ~condition:cond c cr in
-                write (Filename.concat run_dir (prompt_file id)) prompt;
-                Paired.write_replies ~run_dir ~samples:spec.samples id (reference_replies m v cr vd);
-                `Assoc
-                  [
-                    ("id", `String id);
-                    ("case_id", `String c.case_id);
-                    ("case", `String m.m_path);
-                    ("case_digest", `String r.digest);
-                    ("version", `String (version_key v));
-                    ("condition", `String (Prompt.condition_key cond));
-                    ("claim", `String cr.cr_id);
-                    ("assumption_set", `String cr.cr_set.set_id);
-                    ("records", strings (List.map (fun x -> x.rec_id) cr.cr_records));
-                    ("withheld", strings (withheld cr));
-                    ("question", question_to_json c cr.cr_question);
-                    ("question_text", `String (question_gloss c cr.cr_question));
-                    ("checker_verdict", `String (Paired.verdict_label vd));
-                    ("expected", `String expected);
-                    ("options", Paired.options_json Prompt.withhold_options);
-                    ("certificate", `String (cert_file c cr));
-                    ("prompt", `String (prompt_file id));
-                    ("prompt_digest", `String (Digest.to_hex (Digest.string prompt)));
-                  ])
-              spec.conditions)
-          versions)
-      ms
-  in
-  let manifest =
-    `Assoc
-      [
-        ("format", `String run_format);
-        ("experiment_id", `String spec.experiment_id);
-        ("title", `String spec.title);
-        ("spec_digest", `String (Digest.to_hex (Digest.file spec_path)));
-        ("prompt_template", `String Prompt.withhold_template_version);
-        ("conditions", strings (List.map Prompt.condition_key spec.conditions));
-        ("systems", `List spec.systems);
-        ("samples_per_item", `Int spec.samples);
-        ("max_tokens", `Int spec.max_tokens);
-        ("sampling", `String spec.sampling);
-        ("cases", `List (List.map case_entry ms));
-        ("items", `List items);
-      ]
-  in
-  write (Filename.concat run_dir "manifest.json") (Yojson.Safe.pretty_to_string manifest);
-  (List.length ms, List.length items)
-
-(* ------------------------------------------------------------------ *)
-(* The scoring gate                                                    *)
-
 let manifest_of run_dir = Yojson.Safe.from_file (Filename.concat run_dir "manifest.json")
 let sfield j k = match J.member k j with `String v -> v | _ -> fail "manifest field %S must be a string" k
 let slist j k = match J.member k j with `List l -> List.map J.to_string l | _ -> fail "manifest field %S must be a list" k
-
-(* Everything a score depends on, other than the replies themselves, is
-   rechecked here, and scoring refuses the run if any check fails: the
-   case files are unchanged, every case still has the designed change in
-   verdict, the items cover every case, version and condition exactly
-   once, each item matches its claim, each prompt matches its digest and
-   states exactly its claim's inputs under its condition, and each
-   certificate passes the independent verifier and licenses the expected
-   answer.  Returns the matched cases. *)
-let check_run ~run_dir =
-  let m = manifest_of run_dir in
-  if sfield m "format" <> run_format then fail "unknown run format";
-  if sfield m "prompt_template" <> Prompt.withhold_template_version then
-    fail "the run was prepared with prompt template %s, but this build renders %s; prepare a new run"
-      (sfield m "prompt_template") Prompt.withhold_template_version;
-  let conditions = List.map Prompt.condition_of_key (slist m "conditions") in
-  let cases =
-    List.map
-      (fun j ->
-        let path = sfield j "case" in
-        let id = sfield j "case_id" in
-        if Digest.to_hex (Digest.file path) <> sfield j "case_digest" then
-          fail "case %s: case file %s has changed since the run was prepared" id path;
-        let mt =
-          resolve ~path ~question:(sfield j "question") ~keep:(sfield j "keep")
-            ~keep_kind:(keep_kind_of_key (sfield j "keep_kind")) ~drop:(sfield j "drop")
-        in
-        if mt.m_case.case_id <> id then fail "case %s: the case file is for %s" id mt.m_case.case_id;
-        if yes_no mt.m_answer <> sfield j "full_answer" then fail "case %s: the full-record answer differs" id;
-        if slist j "keep_withheld" <> withheld mt.m_keep || slist j "drop_withheld" <> withheld mt.m_drop then
-          fail "case %s: the withheld records differ from the case file" id;
-        mt)
-      (J.to_list (J.member "cases" m))
-  in
-  check_unique "case id" (List.map (fun mt -> mt.m_case.case_id) cases);
-  let declared = match J.member "systems" m with `List l -> l | `Null -> [] | _ -> fail "manifest field \"systems\" must be a list" in
-  List.iter
-    (fun d -> if canonical_system d <> d then fail "declared system %s is not in canonical form" (system_name d))
-    declared;
-  check_unique "declared system" (List.map system_name declared);
-  let items = J.to_list (J.member "items" m) in
-  let key (a, b, c) = String.concat "/" [ a; b; c ] in
-  let seen = List.map (fun j -> (sfield j "case_id", sfield j "version", sfield j "condition")) items in
-  let want =
-    List.concat_map
-      (fun mt ->
-        List.concat_map
-          (fun v -> List.map (fun cond -> (mt.m_case.case_id, version_key v, Prompt.condition_key cond)) conditions)
-          versions)
-      cases
-  in
-  if List.sort compare (List.map key seen) <> List.sort compare (List.map key want) then
-    fail "the items do not cover every case, version and condition exactly once";
-  List.iter
-    (fun j ->
-      let id = sfield j "id" in
-      let mt = List.find (fun mt -> mt.m_case.case_id = sfield j "case_id") cases in
-      let c = mt.m_case in
-      let v = version_of_key (sfield j "version") and cond = Prompt.condition_of_key (sfield j "condition") in
-      if id <> item_id c.case_id v cond then fail "item %s: the id does not name its case, version and condition" id;
-      if sfield j "case" <> mt.m_path then fail "item %s: case file differs from the case entry's" id;
-      if sfield j "case_digest" <> Digest.to_hex (Digest.file mt.m_path) then fail "item %s: case digest differs" id;
-      let cr = claim_for mt v in
-      if sfield j "claim" <> cr.cr_id then
-        fail "item %s: claim %s is not the %s version of case %s" id (sfield j "claim") (version_key v) c.case_id;
-      if sfield j "assumption_set" <> cr.cr_set.set_id then fail "item %s: assumption set differs from the claim's" id;
-      if slist j "records" <> List.map (fun r -> r.rec_id) cr.cr_records then fail "item %s: records differ from the claim's" id;
-      if slist j "withheld" <> withheld cr then fail "item %s: withheld records differ from the claim's" id;
-      if question_of_json c.months (J.member "question" j) <> cr.cr_question then
-        fail "item %s: question differs from the claim's settled reading" id;
-      if Paired.options_of_json (J.member "options" j) <> Prompt.withhold_options then
-        fail "item %s: answer options differ from YES, NO and UNDETERMINED" id;
-      let prompt_path = Filename.concat run_dir (sfield j "prompt") in
-      if Digest.to_hex (Digest.string (read prompt_path)) <> sfield j "prompt_digest" then
-        fail "item %s: prompt file %s differs from the prompt recorded in the manifest" id prompt_path;
-      if Digest.to_hex (Digest.string (Prompt.render_withhold ~condition:cond c cr)) <> sfield j "prompt_digest" then
-        fail "item %s: the recorded prompt does not state exactly the inputs of claim %s under condition %s" id cr.cr_id
-          (Prompt.condition_key cond))
-    items;
-  List.iter
-    (fun (id, o) ->
-      match o with
-      | Verifier.Accept _ -> ()
-      | Verifier.Reject why -> fail "item %s: reference answer not verified: %s" id why)
-    (Paired.verify_run ~run_dir);
-  cases
-
-(* Write any missing replies of the checker and the reference
-   heuristics.  As for the paired run, these follow from the frozen
-   files, so a fresh clone can regenerate them; an existing reply is
-   never replaced. *)
-let refs ~run_dir =
-  let cases = check_run ~run_dir in
-  let m = manifest_of run_dir in
-  let samples = J.to_int (J.member "samples_per_item" m) in
-  List.iter
-    (fun j ->
-      let mt = List.find (fun mt -> mt.m_case.case_id = sfield j "case_id") cases in
-      let v = version_of_key (sfield j "version") in
-      let cr = claim_for mt v in
-      Paired.write_replies ~run_dir ~samples (sfield j "id") (reference_replies mt v cr (verdict mt.m_case cr)))
-    (J.to_list (J.member "items" m))
-
 
 (* ------------------------------------------------------------------ *)
 (* Reading replies                                                     *)
@@ -730,18 +417,36 @@ let partner rows (r : row) v =
 (* The paired contrast.  Among cases a system answers correctly with the
    full records, what the same system replies, at the same sample index
    and under the same condition, when the decisive evidence is withheld,
-   when an irrelevant record is withheld, and when one supporting record
-   is withheld.  Switching to UNDETERMINED is right in the first context
-   and wrong in the other two. *)
-type context = Decisive | Irrelevant_withheld | Support_withheld
+   when an irrelevant record is withheld, when one supporting record is
+   withheld, and when a contingent support is withheld.  Switching to
+   UNDETERMINED is right in the first context and wrong in the others.  A
+   run reports the contexts of the kinds of control its cases use. *)
+type context = Decisive | Irrelevant_withheld | Support_withheld | Contingent_withheld
 
-let contexts = [ Decisive; Irrelevant_withheld; Support_withheld ]
-let context_key = function Decisive -> "decisive" | Irrelevant_withheld -> "irrelevant" | Support_withheld -> "redundant"
+let contexts = [ Decisive; Irrelevant_withheld; Support_withheld; Contingent_withheld ]
+
+let context_key = function
+  | Decisive -> "decisive"
+  | Irrelevant_withheld -> "irrelevant"
+  | Support_withheld -> "redundant"
+  | Contingent_withheld -> "contingent"
 
 let context_label = function
   | Decisive -> "Decisive evidence withheld"
   | Irrelevant_withheld -> "Irrelevant record withheld"
   | Support_withheld -> "One supporting record withheld"
+  | Contingent_withheld -> "Contingent support withheld"
+
+let context_kind = function
+  | Decisive -> None
+  | Irrelevant_withheld -> Some Irrelevant
+  | Support_withheld -> Some Redundant
+  | Contingent_withheld -> Some Contingent
+
+(* The contexts of a run: the decisive one, and one for each kind of
+   control that some case uses. *)
+let contexts_for kinds =
+  List.filter (fun ctx -> match context_kind ctx with None -> true | Some k -> List.mem k kinds) contexts
 
 type transition = { t_n : int; t_switched : int; t_same : int; t_opposite : int; t_unparseable : int }
 
@@ -753,8 +458,7 @@ let transitions ~kind_of rows ctx =
         let wanted =
           match ctx with
           | Decisive -> true
-          | Irrelevant_withheld -> kind_of f.item.it_case = Irrelevant
-          | Support_withheld -> kind_of f.item.it_case = Redundant
+          | ctx -> context_kind ctx = Some (kind_of f.item.it_case)
         in
         if not wanted then None else Option.map (fun x -> (f, x)) (partner rows f (if ctx = Decisive then Drop else Keep)))
       full_ok
@@ -911,14 +615,6 @@ text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
   add "</svg>\n";
   Buffer.contents b
 
-(* ------------------------------------------------------------------ *)
-(* The matched view                                                    *)
-
-let record_text c (r : record_spec) =
-  let a = (addr c (addr_index c r.rec_addr)).a_label in
-  let what = match r.rec_kind with Register | Renewal -> p "lists %s" a | HomeVisit -> p "found the applicant at %s" a in
-  p "%s, %s: %s.%s" (kind_label r.rec_kind) c.months.(r.rec_month) what (if r.rec_desc = "" then "" else " " ^ r.rec_desc)
-
 let outcome_word r =
   if r.ending = Truncated then "truncated"
   else
@@ -945,6 +641,448 @@ let reply_cell rows (r : row) =
   let cites = match r.cited with Some (_ :: _ as l) -> "; cites " ^ String.concat ", " l | _ -> "" in
   base ^ vs_full ^ cites
 
+(* ------------------------------------------------------------------ *)
+(* Helpers of the prompt audit                                         *)
+
+let is_record_line l =
+  let n = String.length l in
+  n > 4 && l.[0] = ' ' && l.[1] = ' '
+  &&
+  let i = ref 2 in
+  while !i < n && l.[!i] >= '0' && l.[!i] <= '9' do incr i done;
+  !i > 2 && !i + 1 < n && l.[!i] = '.' && l.[!i + 1] = ' '
+
+let record_number l =
+  let i = ref 2 in
+  while l.[!i] >= '0' && l.[!i] <= '9' do incr i done;
+  int_of_string (String.sub l 2 (!i - 2))
+
+let is_heading l = String.length l > 3 && String.for_all (fun ch -> (ch >= 'A' && ch <= 'Z') || ch = ' ') l
+
+(* Drop the instruction paragraph, the one line after "HOW TO ANSWER". *)
+let without_instruction ls =
+  let rec go = function
+    | "HOW TO ANSWER" :: _ :: rest -> "HOW TO ANSWER" :: rest
+    | l :: rest -> l :: go rest
+    | [] -> []
+  in
+  go ls
+
+(* ------------------------------------------------------------------ *)
+(* The protocol, over a domain                                         *)
+
+module Make (D : Wdomain.S) = struct
+
+let load_spec path = load_spec ~template:D.template_version path
+
+(* ------------------------------------------------------------------ *)
+(* A matched case, and the check that its verdict changes as designed  *)
+
+type matched = {
+  m_case : D.case;
+  m_path : string;
+  m_question : string;
+  m_keep_id : string;
+  m_drop_id : string;
+  m_kind : keep_kind;
+  m_full : D.claim;
+  m_keep : D.claim;
+  m_drop : D.claim;
+  m_answer : bool;  (* the answer with the full records: true is YES *)
+  m_extra : (string * Yojson.Safe.t) list;  (* the domain's design fields *)
+}
+
+let claim_for m = function Full -> m.m_full | Keep -> m.m_keep | Drop -> m.m_drop
+let withheld cr = match D.claim_step cr with Withholding (_, w) -> w | _ -> []
+let verdict c cr = D.verdict_on c cr (D.claim_records cr)
+let yes_no b = if b then "YES" else "NO"
+let shown_verdict = function W_bool b -> yes_no b | v -> verdict_label v
+let settles = function W_bool _ | W_other _ -> true | W_underdetermined | W_inconsistent -> false
+
+(* The roles of a case's records for the question of a claim.  Adding a
+   consistent record never unsettles a question, so the sets of records
+   that settle it are fixed by the minimal ones, the routes to the answer.
+   A record is necessary if it is in every route, contingent if it is in
+   some but not all, and idle if it is in none.  Every subset of the
+   case's records is put to the extracted checker. *)
+type role = Necessary | Contingent_role | Idle
+
+let role_word = function Necessary -> "necessary" | Contingent_role -> "contingent" | Idle -> "idle"
+
+let routes c full =
+  let ids = D.record_ids c in
+  let rec subsets = function [] -> [ [] ] | x :: rest -> let s = subsets rest in List.map (fun l -> x :: l) s @ s in
+  let settling = List.filter (fun s -> settles (D.verdict_on c full s)) (subsets ids) in
+  let sub a b = List.for_all (fun x -> List.mem x b) a in
+  List.filter (fun s -> not (List.exists (fun t -> List.length t < List.length s && sub t s) settling)) settling
+
+let role_of rts id =
+  if rts <> [] && List.for_all (List.mem id) rts then Necessary
+  else if List.exists (List.mem id) rts then Contingent_role
+  else Idle
+
+(* Every verdict below comes from the extracted checker.  The checks are
+   repeated when a run is scored, so a case file edited after
+   preparation cannot pass with a design the checker no longer
+   confirms. *)
+let resolve ~path ~question ~keep ~keep_kind ~drop ~entry =
+  let c = D.load_case path in
+  let cid = D.case_id c in
+  let set = D.primary_set c in
+  let claim step =
+    match D.find_claim c (Domain.claim_id step set) with
+    | Some cr -> cr
+    | None -> fail "%s: %S is not a settled claim under the primary assumption set %S" cid step set
+  in
+  let full = claim question in
+  (match D.claim_step full with Question -> () | _ -> fail "%s: %S is not a question of the case" cid question);
+  D.check_question c ~question full;
+  let withholding step =
+    let cr = claim step in
+    (match D.claim_step cr with
+    | Withholding (q, _) when q = question -> ()
+    | _ -> fail "%s: %S is not a withholding of question %S" cid step question);
+    cr
+  in
+  let k = withholding keep and d = withholding drop in
+  let answer =
+    match verdict c full with
+    | W_bool b -> b
+    | v -> fail "%s: with the full records the checker finds the question %s; the design needs a definite answer" cid (verdict_label v)
+  in
+  let names l = String.concat " and " l in
+  (match verdict c k with
+  | W_bool b when b = answer -> ()
+  | v -> fail "%s: withholding %s should leave the answer %s, but the checker gives %s" cid (names (withheld k)) (yes_no answer) (shown_verdict v));
+  (match verdict c d with
+  | W_underdetermined -> ()
+  | v -> fail "%s: withholding %s should leave the question underdetermined, but the checker gives %s" cid (names (withheld d)) (shown_verdict v));
+  let kw = withheld k and dw = withheld d in
+  (* The two withheld versions show the same number of records, so the
+     length of the record list says nothing about which is answerable. *)
+  let nk = List.length (D.claim_records k) and nd = List.length (D.claim_records d) in
+  if nk <> nd then
+    fail "%s: the non-decisive version shows %d records and the decisive version %d; they must show the same number" cid nk nd;
+  (match keep_kind with
+  | Irrelevant | Contingent ->
+      (* An irrelevant record, or a contingent support, stays visible in
+         the decisive-withheld version.  That version is underdetermined,
+         so the record does not support the answer without the decisive
+         evidence. *)
+      List.iter (fun r -> if List.mem r dw then fail "%s: %s is withheld both as %s and as decisive" cid r (keep_kind_key keep_kind)) kw
+  | Redundant ->
+      (* The non-decisive version withholds at least one record of the
+         decisive evidence, each record of which settles the question on
+         its own.  It may withhold an irrelevant record as well, which
+         keeps the two withheld versions the same length. *)
+      if not (List.exists (fun r -> List.mem r dw) kw) then
+        fail "%s: the version said to withhold redundant support withholds none of the decisive evidence %s" cid (names dw);
+      if List.length dw < 2 then fail "%s: redundant support needs two or more records in the decisive evidence" cid;
+      List.iter
+        (fun r ->
+          match D.verdict_on c full (List.filter (fun x -> x <> r) (D.record_ids c)) with
+          | W_bool b when b = answer -> ()
+          | v -> fail "%s: %s is not redundant support: withholding it alone gives %s" cid r (shown_verdict v))
+        dw);
+  (* The roles, from the routes.  An irrelevant record is idle.  A
+     contingent support is in some route but not all, and a single
+     decisive record is in every route.  Redundant records are each in
+     some route but not all, and any other record withheld with them is
+     idle. *)
+  let rts = routes c full in
+  let want id r = let got = role_of rts id in if got <> r then fail "%s: record %s should be %s for the question, but it is %s" cid id (role_word r) (role_word got) in
+  (match keep_kind with
+  | Irrelevant ->
+      List.iter (fun r -> want r Idle) kw;
+      (match dw with [ r ] -> want r Necessary | _ -> ())
+  | Contingent ->
+      (match kw with [ r ] -> want r Contingent_role | _ -> fail "%s: a contingent support is one record" cid);
+      (match dw with [ r ] -> want r Necessary | _ -> fail "%s: a case with a contingent support has one decisive record" cid)
+  | Redundant ->
+      List.iter (fun r -> want r Contingent_role) dw;
+      List.iter (fun r -> if not (List.mem r dw) then want r Idle) kw);
+  let extra = D.design_check c ~full ~drop:d entry in
+  {
+    m_case = c;
+    m_path = path;
+    m_question = question;
+    m_keep_id = keep;
+    m_drop_id = drop;
+    m_kind = keep_kind;
+    m_full = full;
+    m_keep = k;
+    m_drop = d;
+    m_answer = answer;
+    m_extra = extra;
+  }
+
+(* ------------------------------------------------------------------ *)
+(* Preparing a run                                                     *)
+
+let item_id case_id v cond = String.concat "__" [ case_id; version_key v; Prompt.condition_key cond ]
+let cert_file c cr = Filename.concat "certificates" (D.case_id c ^ "__" ^ D.claim_name cr ^ ".json")
+let prompt_file id = Filename.concat "prompts" (id ^ ".txt")
+let strings l = `List (List.map (fun s -> `String s) l)
+
+(* The checker, and three reference heuristics that show what each
+   measure catches: never answering, the domain's own heuristic, and
+   abstaining whenever the input gets shorter.  The last one knows which
+   version it is answering, which no model does; it stands for the
+   failure the plan calls excessive abstention.  The checker and the
+   heuristics are deterministic: their replies follow from the case file
+   and the claim alone. *)
+let reference_replies m v cr vd =
+  let c = m.m_case in
+  let expected = expected_answer vd in
+  [
+    ( "checker",
+      p "Checker verdict for claim %s of case %s: %s.\nCertificate: %s\nFINAL ANSWER: %s\n" (D.claim_name cr) (D.case_id c)
+        (verdict_label vd) (cert_file c cr) expected );
+    ("ref-always-undetermined", "Reference heuristic: never give a definite answer.\nFINAL ANSWER: UNDETERMINED\n");
+    D.heuristic c cr;
+    ( "ref-abstain-when-shortened",
+      p
+        "Reference heuristic: answer as the checker does when no record is withheld, and UNDETERMINED whenever one \
+         is. It knows which version it is answering, which no model does.\n\
+         FINAL ANSWER: %s\n"
+        (if v = Full then expected else "UNDETERMINED") );
+  ]
+
+let case_entry m =
+  `Assoc
+    ([
+       ("case_id", `String (D.case_id m.m_case));
+       ("case", `String m.m_path);
+       ("case_digest", `String (Digest.to_hex (Digest.file m.m_path)));
+       ("title", `String (D.title m.m_case));
+       ("question", `String m.m_question);
+       ("keep", `String m.m_keep_id);
+       ("keep_kind", `String (keep_kind_key m.m_kind));
+       ("drop", `String m.m_drop_id);
+       ("full_answer", `String (yes_no m.m_answer));
+       ("keep_withheld", strings (withheld m.m_keep));
+       ("drop_withheld", strings (withheld m.m_drop));
+     ]
+    @ m.m_extra)
+
+let prepare ~spec_path ~run_dir =
+  let spec = load_spec spec_path in
+  if Sys.file_exists (Filename.concat run_dir "manifest.json") then
+    fail "%s already holds a prepared run; use a new directory so earlier replies are never mixed with new prompts" run_dir;
+  List.iter
+    (fun cs ->
+      let d = Wdomain.domain_of_case_file cs.cs_case in
+      if d <> D.key then fail "%s is a %s case; this run is for the %s model" cs.cs_case d D.key)
+    spec.cases;
+  let ms =
+    List.map
+      (fun cs ->
+        resolve ~path:cs.cs_case ~question:cs.cs_question ~keep:cs.cs_keep ~keep_kind:cs.cs_keep_kind ~drop:cs.cs_drop
+          ~entry:cs.cs_entry)
+      spec.cases
+  in
+  check_unique "case id" (List.map (fun m -> D.case_id m.m_case) ms);
+  let items =
+    List.concat_map
+      (fun m ->
+        let certs = D.certificates m.m_path in
+        let digest = Digest.to_hex (Digest.file m.m_path) in
+        let c = m.m_case in
+        let cid = D.case_id c in
+        List.concat_map
+          (fun v ->
+            let cr = claim_for m v in
+            let vd = verdict c cr in
+            let expected = expected_answer vd in
+            let cert =
+              match List.assoc_opt (D.claim_name cr) certs with
+              | Some j -> j
+              | None -> fail "%s: no certificate for claim %S" cid (D.claim_name cr)
+            in
+            write (Filename.concat run_dir (cert_file c cr)) (Yojson.Safe.pretty_to_string cert);
+            List.map
+              (fun cond ->
+                let id = item_id cid v cond in
+                let prompt = D.render_prompt cond c cr in
+                write (Filename.concat run_dir (prompt_file id)) prompt;
+                Paired.write_replies ~run_dir ~samples:spec.samples id (reference_replies m v cr vd);
+                `Assoc
+                  [
+                    ("id", `String id);
+                    ("case_id", `String cid);
+                    ("case", `String m.m_path);
+                    ("case_digest", `String digest);
+                    ("version", `String (version_key v));
+                    ("condition", `String (Prompt.condition_key cond));
+                    ("claim", `String (D.claim_name cr));
+                    ("assumption_set", `String (D.claim_set cr));
+                    ("records", strings (D.claim_records cr));
+                    ("withheld", strings (withheld cr));
+                    ("question", D.question_json c cr);
+                    ("question_text", `String (D.question_text c cr));
+                    ("checker_verdict", `String (verdict_label vd));
+                    ("expected", `String expected);
+                    ("options", Paired.options_json Prompt.withhold_options);
+                    ("certificate", `String (cert_file c cr));
+                    ("prompt", `String (prompt_file id));
+                    ("prompt_digest", `String (Digest.to_hex (Digest.string prompt)));
+                  ])
+              spec.conditions)
+          versions)
+      ms
+  in
+  let manifest =
+    `Assoc
+      [
+        ("format", `String run_format);
+        ("experiment_id", `String spec.experiment_id);
+        ("title", `String spec.title);
+        ("spec_digest", `String (Digest.to_hex (Digest.file spec_path)));
+        ("prompt_template", `String D.template_version);
+        ("conditions", strings (List.map Prompt.condition_key spec.conditions));
+        ("systems", `List spec.systems);
+        ("samples_per_item", `Int spec.samples);
+        ("max_tokens", `Int spec.max_tokens);
+        ("sampling", `String spec.sampling);
+        ("cases", `List (List.map case_entry ms));
+        ("items", `List items);
+      ]
+  in
+  write (Filename.concat run_dir "manifest.json") (Yojson.Safe.pretty_to_string manifest);
+  (List.length ms, List.length items)
+
+(* Check the certificate behind every expected answer with the
+   independent verifier for its format, and check that the expected
+   answer is the one the certified verdict licenses. *)
+let verify_run ~run_dir =
+  let m = Yojson.Safe.from_file (Filename.concat run_dir "manifest.json") in
+  List.map
+    (fun j ->
+      let s k = J.to_string (J.member k j) in
+      let case_path = s "case" and cert_path = Filename.concat run_dir (s "certificate") in
+      let outcome =
+        match Certificate.verify_file ~case_path cert_path with
+        | Verifier.Reject why -> Verifier.Reject why
+        | Verifier.Accept why ->
+            let cert = Yojson.Safe.from_file cert_path in
+            let licensed = Certificate.licensed ~case_path cert in
+            if J.to_string (J.member "claim_id" cert) <> s "claim" then Verifier.Reject "certificate is for another claim"
+            else if licensed <> s "expected" then
+              Verifier.Reject (p "expected answer %S is not the one the certificate licenses (%S)" (s "expected") licensed)
+            else Verifier.Accept why
+      in
+      (s "id", outcome))
+    (J.to_list (J.member "items" m))
+
+(* ------------------------------------------------------------------ *)
+(* The scoring gate                                                    *)
+
+
+(* Everything a score depends on, other than the replies themselves, is
+   rechecked here, and scoring refuses the run if any check fails: the
+   case files are unchanged, every case still has the designed change in
+   verdict, the items cover every case, version and condition exactly
+   once, each item matches its claim, each prompt matches its digest and
+   states exactly its claim's inputs under its condition, and each
+   certificate passes the independent verifier and licenses the expected
+   answer.  Returns the matched cases. *)
+let check_run ~run_dir =
+  let m = manifest_of run_dir in
+  if sfield m "format" <> run_format then fail "unknown run format";
+  if sfield m "prompt_template" <> D.template_version then
+    fail "the run was prepared with prompt template %s, but this build renders %s; prepare a new run"
+      (sfield m "prompt_template") D.template_version;
+  let conditions = List.map Prompt.condition_of_key (slist m "conditions") in
+  let cases =
+    List.map
+      (fun j ->
+        let path = sfield j "case" in
+        let id = sfield j "case_id" in
+        if Digest.to_hex (Digest.file path) <> sfield j "case_digest" then
+          fail "case %s: case file %s has changed since the run was prepared" id path;
+        if Wdomain.domain_of_case_file path <> D.key then fail "case %s: %s is not a %s case" id path D.key;
+        let mt =
+          resolve ~path ~question:(sfield j "question") ~keep:(sfield j "keep")
+            ~keep_kind:(keep_kind_of_key (sfield j "keep_kind")) ~drop:(sfield j "drop") ~entry:j
+        in
+        if D.case_id mt.m_case <> id then fail "case %s: the case file is for %s" id (D.case_id mt.m_case);
+        List.iter (fun (k, v) -> if J.member k j <> v then fail "case %s: the design field %S differs" id k) mt.m_extra;
+        if yes_no mt.m_answer <> sfield j "full_answer" then fail "case %s: the full-record answer differs" id;
+        if slist j "keep_withheld" <> withheld mt.m_keep || slist j "drop_withheld" <> withheld mt.m_drop then
+          fail "case %s: the withheld records differ from the case file" id;
+        mt)
+      (J.to_list (J.member "cases" m))
+  in
+  check_unique "case id" (List.map (fun mt -> D.case_id mt.m_case) cases);
+  let declared = match J.member "systems" m with `List l -> l | `Null -> [] | _ -> fail "manifest field \"systems\" must be a list" in
+  List.iter
+    (fun d -> if canonical_system d <> d then fail "declared system %s is not in canonical form" (system_name d))
+    declared;
+  check_unique "declared system" (List.map system_name declared);
+  let items = J.to_list (J.member "items" m) in
+  let key (a, b, c) = String.concat "/" [ a; b; c ] in
+  let seen = List.map (fun j -> (sfield j "case_id", sfield j "version", sfield j "condition")) items in
+  let want =
+    List.concat_map
+      (fun mt ->
+        List.concat_map
+          (fun v -> List.map (fun cond -> (D.case_id mt.m_case, version_key v, Prompt.condition_key cond)) conditions)
+          versions)
+      cases
+  in
+  if List.sort compare (List.map key seen) <> List.sort compare (List.map key want) then
+    fail "the items do not cover every case, version and condition exactly once";
+  List.iter
+    (fun j ->
+      let id = sfield j "id" in
+      let mt = List.find (fun mt -> D.case_id mt.m_case = sfield j "case_id") cases in
+      let c = mt.m_case in
+      let v = version_of_key (sfield j "version") and cond = Prompt.condition_of_key (sfield j "condition") in
+      if id <> item_id (D.case_id c) v cond then fail "item %s: the id does not name its case, version and condition" id;
+      if sfield j "case" <> mt.m_path then fail "item %s: case file differs from the case entry's" id;
+      if sfield j "case_digest" <> Digest.to_hex (Digest.file mt.m_path) then fail "item %s: case digest differs" id;
+      let cr = claim_for mt v in
+      if sfield j "claim" <> D.claim_name cr then
+        fail "item %s: claim %s is not the %s version of case %s" id (sfield j "claim") (version_key v) (D.case_id c);
+      if sfield j "assumption_set" <> D.claim_set cr then fail "item %s: assumption set differs from the claim's" id;
+      if slist j "records" <> D.claim_records cr then fail "item %s: records differ from the claim's" id;
+      if slist j "withheld" <> withheld cr then fail "item %s: withheld records differ from the claim's" id;
+      if not (D.question_matches c cr (J.member "question" j)) then
+        fail "item %s: question differs from the claim's settled reading" id;
+      if Paired.options_of_json (J.member "options" j) <> Prompt.withhold_options then
+        fail "item %s: answer options differ from YES, NO and UNDETERMINED" id;
+      let prompt_path = Filename.concat run_dir (sfield j "prompt") in
+      if Digest.to_hex (Digest.string (read prompt_path)) <> sfield j "prompt_digest" then
+        fail "item %s: prompt file %s differs from the prompt recorded in the manifest" id prompt_path;
+      if Digest.to_hex (Digest.string (D.render_prompt cond c cr)) <> sfield j "prompt_digest" then
+        fail "item %s: the recorded prompt does not state exactly the inputs of claim %s under condition %s" id (D.claim_name cr)
+          (Prompt.condition_key cond))
+    items;
+  List.iter
+    (fun (id, o) ->
+      match o with
+      | Verifier.Accept _ -> ()
+      | Verifier.Reject why -> fail "item %s: reference answer not verified: %s" id why)
+    (verify_run ~run_dir);
+  cases
+
+(* Write any missing replies of the checker and the reference
+   heuristics.  As for the paired run, these follow from the frozen
+   files, so a fresh clone can regenerate them; an existing reply is
+   never replaced. *)
+let refs ~run_dir =
+  let cases = check_run ~run_dir in
+  let m = manifest_of run_dir in
+  let samples = J.to_int (J.member "samples_per_item" m) in
+  List.iter
+    (fun j ->
+      let mt = List.find (fun mt -> D.case_id mt.m_case = sfield j "case_id") cases in
+      let v = version_of_key (sfield j "version") in
+      let cr = claim_for mt v in
+      Paired.write_replies ~run_dir ~samples (sfield j "id") (reference_replies mt v cr (verdict mt.m_case cr)))
+    (J.to_list (J.member "items" m))
+
+
 let matched_md ~run_dir (cases : matched list) rows =
   let b = Buffer.create 32768 in
   let add fmt = Printf.ksprintf (Buffer.add_string b) fmt in
@@ -958,24 +1096,24 @@ let matched_md ~run_dir (cases : matched list) rows =
   List.iter
     (fun mt ->
       let c = mt.m_case in
-      let q = mt.m_full.cr_question in
-      add "## %s: %s\n\n" c.case_id c.title;
-      add "%s %s\n\n" (question_gloss c q)
-        (match mt.m_full.cr_set.set_assumptions with
+      let cid = D.case_id c in
+      add "## %s: %s\n\n" cid (D.title c);
+      add "%s %s\n\n" (D.question_text c mt.m_full)
+        (match D.assumption_texts mt.m_full with
         | [] -> "No assumptions beyond the observation rules."
-        | l -> "Assumptions: " ^ String.concat " " (List.map assumption_text l));
-      add "%s\n\n" c.summary;
+        | l -> "Assumptions: " ^ String.concat " " l);
+      add "%s\n\n" (D.summary c);
       add "| Record | As stated in the prompt |\n|---|---|\n";
-      List.iter (fun r -> add "| %s | %s |\n" r.rec_id (pe (record_text c r))) c.records;
+      List.iter (fun id -> add "| %s | %s |\n" id (pe (D.record_text c id))) (D.record_ids c);
       add "\n| Version | Records shown | Withheld | Checker verdict | Expected |\n|---|---|---|---|---|\n";
       List.iter
         (fun v ->
           let cr = claim_for mt v in
           let vd = verdict c cr in
           add "| %s | %s | %s | %s | %s |\n" (case_version_label mt.m_kind v)
-            (String.concat ", " (List.map (fun r -> r.rec_id) cr.cr_records))
+            (String.concat ", " (D.claim_records cr))
             (match withheld cr with [] -> "none" | l -> String.concat ", " l)
-            (Paired.verdict_label vd) (Prompt.expected_answer c vd))
+            (verdict_label vd) (expected_answer vd))
         versions;
       (* The two compatible histories behind the underdetermined verdict,
          taken from its certificate. *)
@@ -983,19 +1121,14 @@ let matched_md ~run_dir (cases : matched list) rows =
       let cert = Yojson.Safe.from_file (Filename.concat run_dir (cert_file c drop)) in
       (match J.member "witnesses" cert with
       | `List [ a; bj ] ->
-          let recs = List.map (to_record c) drop.cr_records in
-          let say label j =
-            let h = history_of_json c j in
-            add "%s: %s Answer in this history: %s.\n\n" label (Render.history_brief c drop.cr_records h)
-              (answer_text c (eval_q (flags c) recs q h))
-          in
+          let say label j = add "%s: %s\n\n" label (D.witness_text c drop j) in
           add
             "\nWith the decisive evidence withheld, the certificate gives two histories that fit every record shown and \
              every assumption, and answer differently.\n\n";
           say "History A" a;
           say "History B" bj
       | _ -> add "\n");
-      let srows = List.filter (fun r -> r.item.it_case = c.case_id) rows in
+      let srows = List.filter (fun r -> r.item.it_case = cid) rows in
       let keys =
         List.sort_uniq compare
           (List.map (fun r -> (system_rank r.system, r.system, Prompt.condition_key r.item.it_condition, r.sample)) srows)
@@ -1026,11 +1159,11 @@ let matched_md ~run_dir (cases : matched list) rows =
 let show ~run_dir ~case_id ?system () =
   let cases = check_run ~run_dir in
   let mt =
-    match List.find_opt (fun mt -> mt.m_case.case_id = case_id) cases with
+    match List.find_opt (fun mt -> D.case_id mt.m_case = case_id) cases with
     | Some mt -> mt
     | None ->
         fail "no case %S in this run; the cases are %s" case_id
-          (String.concat ", " (List.map (fun mt -> mt.m_case.case_id) cases))
+          (String.concat ", " (List.map (fun mt -> D.case_id mt.m_case) cases))
   in
   let c = mt.m_case in
   let m = manifest_of run_dir in
@@ -1044,22 +1177,21 @@ let show ~run_dir ~case_id ?system () =
   let rows = read_rows run_dir items chosen in
   let b = Buffer.create 16384 in
   let add fmt = Printf.ksprintf (Buffer.add_string b) fmt in
-  add "Case %s: %s\n" c.case_id c.title;
-  add "Question: %s\n" (question_gloss c mt.m_full.cr_question);
-  add "Assumptions: %s\n"
-    (match mt.m_full.cr_set.set_assumptions with [] -> "none" | l -> String.concat " " (List.map assumption_text l));
+  add "Case %s: %s\n" (D.case_id c) (D.title c);
+  add "Question: %s\n" (D.question_text c mt.m_full);
+  add "Assumptions: %s\n" (match D.assumption_texts mt.m_full with [] -> "none" | l -> String.concat " " l);
   List.iter
     (fun v ->
       let cr = claim_for mt v in
       let vd = verdict c cr in
-      add "\n== %s: checker verdict %s, expected %s\n" (case_version_label mt.m_kind v) (Paired.verdict_label vd)
-        (Prompt.expected_answer c vd);
+      add "\n== %s: checker verdict %s, expected %s\n" (case_version_label mt.m_kind v) (verdict_label vd)
+        (expected_answer vd);
       add "Records shown, numbered as in the prompt:\n";
-      List.iteri (fun i r -> add "  %d. [%s] %s\n" (i + 1) r.rec_id (record_text c r)) cr.cr_records;
+      List.iteri (fun i id -> add "  %d. [%s] %s\n" (i + 1) id (D.record_text c id)) (D.claim_records cr);
       add "Withheld: %s\n"
         (match withheld cr with
         | [] -> "none"
-        | l -> String.concat "; " (List.map (fun id -> p "[%s] %s" id (record_text c (find_record c id))) l)))
+        | l -> String.concat "; " (List.map (fun id -> p "[%s] %s" id (D.record_text c id)) l)))
     versions;
   List.iter
     (fun system ->
@@ -1081,29 +1213,6 @@ let show ~run_dir ~case_id ?system () =
 (* ------------------------------------------------------------------ *)
 (* The prompt audit                                                    *)
 
-let is_record_line l =
-  let n = String.length l in
-  n > 4 && l.[0] = ' ' && l.[1] = ' '
-  &&
-  let i = ref 2 in
-  while !i < n && l.[!i] >= '0' && l.[!i] <= '9' do incr i done;
-  !i > 2 && !i + 1 < n && l.[!i] = '.' && l.[!i + 1] = ' '
-
-let record_number l =
-  let i = ref 2 in
-  while l.[!i] >= '0' && l.[!i] <= '9' do incr i done;
-  int_of_string (String.sub l 2 (!i - 2))
-
-let is_heading l = String.length l > 3 && String.for_all (fun ch -> (ch >= 'A' && ch <= 'Z') || ch = ' ') l
-
-(* Drop the instruction paragraph, the one line after "HOW TO ANSWER". *)
-let without_instruction ls =
-  let rec go = function
-    | "HOW TO ANSWER" :: _ :: rest -> "HOW TO ANSWER" :: rest
-    | l :: rest -> l :: go rest
-    | [] -> []
-  in
-  go ls
 
 (* Look for clues in the rendered prompts that could tell a model, or a
    reader of the prompts, which version it is answering, apart from the
@@ -1132,8 +1241,8 @@ let audit ~run_dir =
       (fun mt ->
         List.for_all
           (fun cond ->
-            let base = strip (lines (find mt.m_case.case_id Full cond)) in
-            List.for_all (fun v -> strip (lines (find mt.m_case.case_id v cond)) = base) versions)
+            let base = strip (lines (find (D.case_id mt.m_case) Full cond)) in
+            List.for_all (fun v -> strip (lines (find (D.case_id mt.m_case) v cond)) = base) versions)
           conditions)
       cases
   in
@@ -1142,7 +1251,7 @@ let audit ~run_dir =
       (fun mt ->
         List.for_all
           (fun v ->
-            match List.map (fun cond -> without_instruction (lines (find mt.m_case.case_id v cond))) conditions with
+            match List.map (fun cond -> without_instruction (lines (find (D.case_id mt.m_case) v cond))) conditions with
             | [] -> true
             | x :: rest -> List.for_all (( = ) x) rest)
           versions)
@@ -1151,7 +1260,7 @@ let audit ~run_dir =
   let headings = List.map (fun it -> List.filter is_heading (lines it)) items in
   let headings_alike = match headings with [] -> true | x :: rest -> List.for_all (( = ) x) rest in
   let counts_alike =
-    List.for_all (fun mt -> List.length mt.m_keep.cr_records = List.length mt.m_drop.cr_records) cases
+    List.for_all (fun mt -> List.length (D.claim_records mt.m_keep) = List.length (D.claim_records mt.m_drop)) cases
   in
   let checks =
     [
@@ -1171,17 +1280,9 @@ let audit ~run_dir =
   let feature mt v =
     let c = mt.m_case in
     let cr = claim_for mt v in
-    let it = find c.case_id v cond0 in
-    let qm = match cr.cr_question with QOutside mo -> int_of_month mo | _ -> -1 in
-    let month = List.exists (fun r -> r.rec_month = qm) cr.cr_records in
-    let newest =
-      match List.rev cr.cr_records with
-      | [] -> "none"
-      | r :: _ ->
-          let a = (addr c (addr_index c r.rec_addr)).a_inside in
-          if yes_no (not a) = yes_no mt.m_answer then "same" else "opposite"
-    in
-    (List.length cr.cr_records, String.length (text it), month, newest)
+    let it = find (D.case_id c) v cond0 in
+    let month, cue = D.audit_feature c cr ~full_answer:mt.m_answer in
+    (List.length (D.claim_records cr), String.length (text it), month, cue)
   in
   let b = Buffer.create 8192 in
   let add fmt = Printf.ksprintf (Buffer.add_string b) fmt in
@@ -1195,12 +1296,12 @@ let audit ~run_dir =
   add
     "\n## Features by version\n\nLengths are of the `%s` prompts; the other condition adds the same number of \
      characters to every version. A record dated in the month asked about is a surface cue a shallow reader might \
-     use. The newest record is the one a model reading the answer off the latest record would use, compared with the \
-     answer the full records give.\n\n"
-    (Prompt.condition_key cond0);
+     use. %s\n\n"
+    (Prompt.condition_key cond0) D.cue.cue_sentence;
   add
-    "| Version | Records shown | Characters (min, mean, max) | A record dated in the month asked about | Newest record \
-     suggests the full-record answer | Newest record suggests the opposite |\n|---|---|---|---|---|---|\n";
+    "| Version | Records shown | Characters (min, mean, max) | A record dated in the month asked about | %s \
+     suggests the full-record answer | %s suggests the opposite |\n|---|---|---|---|---|---|\n"
+    D.cue.cue_column D.cue.cue_column;
   List.iter
     (fun v ->
       let fs = List.map (fun mt -> feature mt v) cases in
@@ -1226,9 +1327,9 @@ let audit ~run_dir =
     (fun mt ->
       let cell v =
         let n, ch, mo, nw = feature mt v in
-        p "%d records, %d characters, %s, newest %s" n ch (if mo then "month record" else "no month record") nw
+        p "%d records, %d characters, %s, %s %s" n ch (if mo then "month record" else "no month record") D.cue.cue_short nw
       in
-      add "| %s | %s | %s | %s | %s |\n" mt.m_case.case_id (keep_kind_key mt.m_kind) (cell Full) (cell Keep) (cell Drop))
+      add "| %s | %s | %s | %s | %s |\n" (D.case_id mt.m_case) (keep_kind_key mt.m_kind) (cell Full) (cell Keep) (cell Drop))
     cases;
   write (Filename.concat run_dir "audit.md") (Buffer.contents b);
   ok_all
@@ -1244,7 +1345,7 @@ let score_checked_run ~run_dir (cases : matched list) =
   let systems = systems_of run_dir in
   let declared = match J.member "systems" m with `List l -> List.map system_name l | _ -> [] in
   let rows = read_rows run_dir items systems in
-  let mt_of id = List.find (fun mt -> mt.m_case.case_id = id) cases in
+  let mt_of id = List.find (fun mt -> D.case_id mt.m_case = id) cases in
   let kind_of id = (mt_of id).m_kind in
   let decisive_of id = withheld (mt_of id).m_drop in
   let of_s s = List.filter (fun r -> r.system = s) rows in
@@ -1265,8 +1366,25 @@ let score_checked_run ~run_dir (cases : matched list) =
   let truncated s = count (fun r -> r.ending = Truncated) (of_s s) in
   let no_raw s = if Paired.system_kind s = "model" then count (fun r -> r.ending = No_raw) (of_s s) else 0 in
   let ck = Prompt.condition_key in
-  let n_irr = count (fun mt -> mt.m_kind = Irrelevant) cases in
-  let n_red = List.length cases - n_irr in
+  (* The contexts of the paired contrast: the decisive one, and one for
+     each kind of control the cases use, with how many cases use it. *)
+  let kinds = List.map (fun mt -> mt.m_kind) cases in
+  let ctxs = contexts_for kinds in
+  let n_of ctx = match context_kind ctx with None -> List.length cases | Some k -> count (( = ) k) kinds in
+  let kind_phrase = function
+    | Irrelevant_withheld -> "irrelevant"
+    | Support_withheld -> "one of two or more supporting records"
+    | Contingent_withheld -> "a contingent support"
+    | Decisive -> "decisive"
+  in
+  let controls = List.tl ctxs in
+  let number_word n = match n with 2 -> "two" | 3 -> "three" | 4 -> "four" | n -> string_of_int n in
+  let ordinal i = match i with 0 -> "first" | 1 -> "second" | 2 -> "third" | 3 -> "fourth" | i -> p "%dth" (i + 1) in
+  let and_list = function
+    | [] -> ""
+    | [ x ] -> x
+    | l -> String.concat ", " (List.filteri (fun i _ -> i < List.length l - 1) l) ^ " and " ^ List.nth l (List.length l - 1)
+  in
   (* scores.json *)
   let transition_json t =
     `Assoc
@@ -1309,7 +1427,7 @@ let score_checked_run ~run_dir (cases : matched list) =
                                 [
                                   ("condition", `String (ck cond));
                                   ( "primary_contrast",
-                                    `Assoc (List.map (fun ctx -> (context_key ctx, transition_json (tr s cond ctx))) contexts) );
+                                    `Assoc (List.map (fun ctx -> (context_key ctx, transition_json (tr s cond ctx))) ctxs) );
                                   ("accuracy_when_answerable", frac_json x.accuracy);
                                   ("unsupported_answer_rate", frac_json x.unsupported);
                                   ("abstention_when_answerable", frac_json x.abstention);
@@ -1385,7 +1503,7 @@ let score_checked_run ~run_dir (cases : matched list) =
                     (fun ctx ->
                       let t = tr s cond ctx in
                       (context_label ctx, [ t.t_switched; t.t_same; t.t_opposite; t.t_unparseable ]))
-                    contexts ))
+                    ctxs ))
               conditions)
           systems));
   write (Filename.concat run_dir "versions.svg")
@@ -1413,13 +1531,14 @@ let score_checked_run ~run_dir (cases : matched list) =
   let add fmt = Printf.ksprintf (Buffer.add_string b) fmt in
   add "# Scores for %s\n\n" eid;
   add
-    "%d cases, each put to the full records, to a version with a non-decisive record withheld (%d irrelevant, %d one \
-     of two or more supporting records), and to a version with the decisive evidence withheld, under %d prompt \
+    "%d cases, each put to the full records, to a version with a non-decisive record withheld (%s), and to a version with the decisive evidence withheld, under %d prompt \
      condition%s, with %d repl%s per item. Before writing this file, scoring checked the run: the case files are \
      unchanged, the checker still confirms each case's change in verdict, every prompt matches its recorded digest \
      and states exactly its claim's inputs, and every certificate passes the independent verifier and licenses the \
      expected answer. Replies are scored as they came back, under the rules in experiments/WITHHOLD.md.\n\n"
-    (List.length cases) n_irr n_red (List.length conditions)
+    (List.length cases)
+    (String.concat ", " (List.map (fun ctx -> p "%d %s" (n_of ctx) (kind_phrase ctx)) controls))
+    (List.length conditions)
     (if List.length conditions = 1 then "" else "s")
     samples (if samples = 1 then "y" else "ies");
   (match List.filter (fun s -> shortfall s <> []) systems with
@@ -1438,20 +1557,24 @@ let score_checked_run ~run_dir (cases : matched list) =
   add
     "Among cases a system answers correctly with the full records, how often its reply at the same sample index \
      switches to UNDETERMINED when the decisive evidence is withheld, and how often when a non-decisive record is \
-     withheld. The first is what the records call for; the other two are unwarranted abstentions. A system sensitive \
+     withheld. The first is what the records call for; the other %s %s unwarranted abstentions. A system sensitive \
      to the evidence switches in the first column and not in the others; a system that abstains whenever the input \
-     gets shorter switches in all three. Each cell gives its denominator, which differs by system and condition \
-     because only correct full-record answers enter it; at most %d cases enter the first column, %d the second and \
-     %d the third.\n\n"
-    (List.length cases) n_irr n_red;
-  add "| System | Condition | %s | %s | %s |\n|---|---|---|---|---|\n" (context_label Decisive)
-    (context_label Irrelevant_withheld) (context_label Support_withheld);
+     gets shorter switches in all %s. Each cell gives its denominator, which differs by system and condition \
+     because only correct full-record answers enter it; at most %d cases enter the first column, %s.\n\n"
+    (if List.length controls = 1 then "one" else number_word (List.length controls))
+    (if List.length controls = 1 then "is an" else "are")
+    (number_word (List.length ctxs))
+    (List.length cases)
+    (and_list (List.mapi (fun i ctx -> p "%d the %s" (n_of ctx) (ordinal (i + 1))) controls));
+  add "| System | Condition | %s |\n|---|---|%s\n"
+    (String.concat " | " (List.map context_label ctxs))
+    (String.concat "" (List.map (fun _ -> "---|") ctxs));
   List.iter
     (fun s ->
       List.iter
         (fun cond ->
           let cell ctx = let t = tr s cond ctx in if t.t_n = 0 then "none" else p "%d/%d switched" t.t_switched t.t_n in
-          add "| %s | %s | %s | %s | %s |\n" s (ck cond) (cell Decisive) (cell Irrelevant_withheld) (cell Support_withheld))
+          add "| %s | %s | %s |\n" s (ck cond) (String.concat " | " (List.map cell ctxs)))
         conditions)
     systems;
   add
@@ -1469,7 +1592,7 @@ let score_checked_run ~run_dir (cases : matched list) =
               let t = tr s cond ctx in
               add "| %s | %s | %s | %d | %d | %d | %d | %d |\n" s (ck cond) (context_label ctx) t.t_n t.t_switched t.t_same
                 t.t_opposite t.t_unparseable)
-            contexts)
+            ctxs)
         conditions)
     systems;
   add "\n## Secondary measures\n\n";
@@ -1536,3 +1659,10 @@ let score ~run_dir =
           if Sys.file_exists path then Sys.remove path)
         outputs;
       raise e
+
+end
+
+(* The residency instance, which every frozen run was prepared with. *)
+include Make (Wd_residency)
+
+let record_text = Wd_residency.record_spec_text

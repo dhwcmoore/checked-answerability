@@ -47,7 +47,7 @@ let () =
             | Verifier.Reject why ->
                 incr bad;
                 Printf.printf "REJECT %s: %s\n" id why)
-          (Paired.verify_run ~run_dir);
+          (Withhold.verify_run ~run_dir);
         exit (if !bad = 0 then 0 else 1)
     | [ _; "refs"; run_dir ] ->
         Withhold.refs ~run_dir;
