@@ -1,10 +1,12 @@
 # Checked answerability: a first prototype
 
+**Start here:** the [live worked example](https://dhwcmoore.github.io/checked-answerability/R01-core/) and the [paper](paper/checked-answerability.pdf). On the example page, switch the assumption set to "Alternative: renewals are current". With the same two records, the question whether the applicant lived outside the area in March changes from underdetermined to Yes, and adding the March home visit makes that assumption set inconsistent. The page marks each verdict the switch changes. [All six cases](https://dhwcmoore.github.io/checked-answerability/) are drawn the same way.
+
 This prototype returns a machine-checkable verdict on whether structured evidence determines the answer to a question, relative to a declared observation model and an explicit set of assumptions. When the evidence does not determine the answer, it exhibits two compatible histories that disagree. In every case it lists the obligations the check does not discharge.
 
 The checker is written in Rocq (Coq 8.18), proved sound and complete over a finite declared model, and extracted to OCaml. A separate verifier checks the certificates. The same checker serves as the reference for experiments with language models, which measure separately how often a model gives an answer the evidence does not support and how often it declines one the evidence does.
 
-The paper [Checked Answerability: A Verified Benchmark for When Language Models Should Answer or Abstain](paper/checked-answerability.pdf) describes the checker, the evaluation design and the results; its LaTeX source is in `paper/`, and `make paper` builds it.
+The paper, *Checked Answerability: A Verified Benchmark for When Language Models Should Answer or Abstain*, describes the checker, the evaluation design and the results; its LaTeX source is in `paper/`, and `make paper` builds it.
 
 ## A worked example
 
