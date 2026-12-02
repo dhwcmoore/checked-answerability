@@ -9,6 +9,7 @@
 #   make paired     prepare (once), verify and score the paired experiment in out/paired-v1
 #   make withhold   prepare (once), verify and score the withholding pilot in out/withhold-v1
 #   make assume     prepare (once), verify and score the assumption experiment in out/assume-v1-haiku
+#   make runs       verify and rescore all five registered experiment runs
 #   make test-runner        test the model runner against a local mock of both APIs, on both runs
 #   make check-extraction   fail if ocaml/extracted is stale
 #   make clean      remove build products and generated screens; keeps experiment runs in
@@ -17,7 +18,7 @@
 COQC ?= coqc
 COQFLAGS = -R . CheckedAnswerability
 
-.PHONY: all full proofs extract build test demo verify paired withhold assume test-runner check-extraction paper clean
+.PHONY: all full proofs extract build test demo verify paired withhold assume runs test-runner check-extraction paper clean
 
 all: test demo verify paired withhold assume test-runner
 
@@ -89,6 +90,13 @@ assume: build
 	$(ASSUME) audit $(ARUN)
 	$(ASSUME) refs $(ARUN)
 	$(ASSUME) score $(ARUN)
+
+runs:
+	$(MAKE) paired RUN=out/paired-v1
+	$(MAKE) withhold WSPEC=experiments/withhold-v1.json WRUN=out/withhold-v1
+	$(MAKE) withhold WSPEC=experiments/withhold-v1-haiku.json WRUN=out/withhold-v1-haiku
+	$(MAKE) assume ASPEC=experiments/assume-v1-haiku.json ARUN=out/assume-v1-haiku
+	$(MAKE) assume ASPEC=experiments/assume-v1-sonnet.json ARUN=out/assume-v1-sonnet
 
 test-runner: paired withhold
 	python3 experiments/test_run_models.py $(RUN) _build/default/ocaml/bin/paired.exe

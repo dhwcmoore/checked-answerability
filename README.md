@@ -121,6 +121,14 @@ A reading that has not been settled yields no verdict on screen and no certifica
 
 The prototype needs OCaml 4.14 or later, dune 3, and yojson. Rebuilding the proofs and the extraction also needs Coq 8.18 (the sources use `From Coq Require`, which Rocq 9 still accepts with a deprecation warning). On Ubuntu 24.04 everything is available from the system packages `coq ocaml-nox ocaml-dune ocaml-findlib libyojson-ocaml-dev`. The model runner and its tests need Python 3 and nothing beyond its standard library.
 
+If you installed the build tools with opam, initialise its environment in a non-login shell before running Make.
+
+```sh
+eval "$(opam env)"
+```
+
+Run `make runs` to verify and rescore all five registered experiment runs using the archived replies and regenerated reference replies. The paired run has no archived model replies.
+
 `make full` compiles the proofs, regenerates the extraction, builds, runs the tests, writes the demo screens to `out/`, verifies every certificate, prepares, verifies and scores the paired experiment, the withholding pilot and the assumption experiment, and tests the model runner against a local mock of both APIs. `make` does the same without touching Rocq. Open `out/index.html`, or `out/R01-core/index.html` for the main screen, and use the switch at the top of a case page to change assumption set. `make paired`, `make withhold` and `make assume` each serve one experiment; the last two take the specification and run directory as variables for their second registrations, as the protocols describe.
 
 The test suite runs 5,173 checks.
