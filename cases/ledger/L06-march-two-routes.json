@@ -1,0 +1,98 @@
+{
+  "domain": "ledger",
+  "case_id": "L06-march-two-routes",
+  "title": "Two routes to no withdrawal in March",
+  "summary": "Under current statements the balance is £80 at the end of February and of March. The bank confirms that neither a deposit nor a withdrawal was made in March. Either confirmation settles the question.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "records": [
+    {
+      "id": "bal-jan",
+      "kind": "balance_confirmation",
+      "month": "January",
+      "amount": 100
+    },
+    {
+      "id": "st-feb",
+      "kind": "statement",
+      "month": "February",
+      "amount": 80
+    },
+    {
+      "id": "st-mar",
+      "kind": "statement",
+      "month": "March",
+      "amount": 80
+    },
+    {
+      "id": "dep-mar",
+      "kind": "deposit_confirmation",
+      "month": "March",
+      "made": false
+    },
+    {
+      "id": "wd-mar",
+      "kind": "withdrawal_confirmation",
+      "month": "March",
+      "made": false
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions: bank confirmations are reliable, statements are current",
+      "assumptions": [
+        "confirmations_reliable",
+        "statements_current"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "withdrawal",
+      "user_text": "Was a withdrawal made in March?",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "withdrawal",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-bal-jan-wd-mar",
+      "label": "Withhold the balance confirmation for January and the withdrawal confirmation for March",
+      "question": "withdrawal",
+      "withheld": [
+        "bal-jan",
+        "wd-mar"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    },
+    {
+      "id": "without-dep-mar-wd-mar",
+      "label": "Withhold the deposit confirmation for March and the withdrawal confirmation for March",
+      "question": "withdrawal",
+      "withheld": [
+        "dep-mar",
+        "wd-mar"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ]
+}

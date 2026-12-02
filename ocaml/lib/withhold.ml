@@ -1666,3 +1666,51 @@ end
 include Make (Wd_residency)
 
 let record_text = Wd_residency.record_spec_text
+
+(* The ledger instance (experiments/LEDGER.md). *)
+module Ledger = Make (Wd_ledger)
+
+(* ------------------------------------------------------------------ *)
+(* Dispatch on the declared model                                      *)
+
+(* The domain of a run, read from the case files it names: a residency
+   case file has no "domain" field.  A run is for one domain. *)
+let domain_of_paths paths =
+  match List.sort_uniq compare (List.map Wdomain.domain_of_case_file paths) with
+  | [ d ] -> d
+  | [] -> fail "the run names no case files"
+  | l -> fail "the run mixes case files of the %s models" (String.concat " and " l)
+
+let domain_of_spec spec_path =
+  let j = Yojson.Safe.from_file spec_path in
+  let dir = Filename.dirname spec_path in
+  domain_of_paths
+    (List.map (fun c -> Filename.concat dir (J.to_string (J.member "case" c))) (J.to_list (J.member "cases" j)))
+
+let domain_of_run run_dir = domain_of_paths (List.map (fun c -> sfield c "case") (J.to_list (J.member "cases" (manifest_of run_dir))))
+
+type ops = {
+  op_prepare : spec_path:string -> run_dir:string -> int * int;
+  op_verify_run : run_dir:string -> (string * Verifier.outcome) list;
+  op_refs : run_dir:string -> unit;
+  op_audit : run_dir:string -> bool;
+  op_score : run_dir:string -> int * int;
+  op_show : run_dir:string -> case_id:string -> ?system:string -> unit -> string;
+}
+
+let residency_ops = { op_prepare = prepare; op_verify_run = verify_run; op_refs = refs; op_audit = audit; op_score = score; op_show = show }
+
+let ledger_ops =
+  {
+    op_prepare = Ledger.prepare;
+    op_verify_run = Ledger.verify_run;
+    op_refs = Ledger.refs;
+    op_audit = Ledger.audit;
+    op_score = Ledger.score;
+    op_show = Ledger.show;
+  }
+
+let ops_for = function
+  | "residency" -> residency_ops
+  | "ledger" -> ledger_ops
+  | d -> fail "unknown declared model %S" d

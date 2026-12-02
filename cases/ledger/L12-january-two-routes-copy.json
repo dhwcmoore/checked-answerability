@@ -1,0 +1,97 @@
+{
+  "domain": "ledger",
+  "case_id": "L12-january-two-routes-copy",
+  "title": "No January withdrawal by two routes, with a copied statement",
+  "summary": "January is confirmed at £140 after a carried-over £120, and the bank confirms that no withdrawal was made in January. The January statement shows the carried-over £120. Either confirmation settles the question.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "records": [
+    {
+      "id": "car",
+      "kind": "carried_balance",
+      "amount": 120
+    },
+    {
+      "id": "st-jan",
+      "kind": "statement",
+      "month": "January",
+      "amount": 120
+    },
+    {
+      "id": "bal-jan",
+      "kind": "balance_confirmation",
+      "month": "January",
+      "amount": 140
+    },
+    {
+      "id": "wd-jan",
+      "kind": "withdrawal_confirmation",
+      "month": "January",
+      "made": false
+    },
+    {
+      "id": "wd-feb",
+      "kind": "withdrawal_confirmation",
+      "month": "February",
+      "made": true
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions: bank confirmations are reliable, one transaction a month",
+      "assumptions": [
+        "confirmations_reliable",
+        "one_transaction_a_month"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "withdrawal",
+      "user_text": "Was a withdrawal made in January?",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "withdrawal",
+          "month": "January"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-wd-feb-wd-jan",
+      "label": "Withhold the withdrawal confirmation for February and the withdrawal confirmation for January",
+      "question": "withdrawal",
+      "withheld": [
+        "wd-feb",
+        "wd-jan"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    },
+    {
+      "id": "without-bal-jan-wd-jan",
+      "label": "Withhold the balance confirmation for January and the withdrawal confirmation for January",
+      "question": "withdrawal",
+      "withheld": [
+        "bal-jan",
+        "wd-jan"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ]
+}

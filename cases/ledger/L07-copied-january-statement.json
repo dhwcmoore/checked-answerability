@@ -1,0 +1,89 @@
+{
+  "domain": "ledger",
+  "case_id": "L07-copied-january-statement",
+  "title": "A copied January statement",
+  "summary": "The January balance is confirmed at £80, while the January statement shows the carried-over £100, so it is a copy. With one transaction a month, a fall of £20 is a withdrawal. The statement is a second route to the opening balance, beside the carried-over record.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "records": [
+    {
+      "id": "car",
+      "kind": "carried_balance",
+      "amount": 100
+    },
+    {
+      "id": "dep-jan",
+      "kind": "deposit_confirmation",
+      "month": "January",
+      "made": false
+    },
+    {
+      "id": "st-jan",
+      "kind": "statement",
+      "month": "January",
+      "amount": 100
+    },
+    {
+      "id": "bal-jan",
+      "kind": "balance_confirmation",
+      "month": "January",
+      "amount": 80
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions: bank confirmations are reliable, one transaction a month",
+      "assumptions": [
+        "confirmations_reliable",
+        "one_transaction_a_month"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "withdrawal",
+      "user_text": "Was a withdrawal made in January?",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "withdrawal",
+          "month": "January"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-st-jan",
+      "label": "Withhold the statement for January",
+      "question": "withdrawal",
+      "withheld": [
+        "st-jan"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      }
+    },
+    {
+      "id": "without-bal-jan",
+      "label": "Withhold the balance confirmation for January",
+      "question": "withdrawal",
+      "withheld": [
+        "bal-jan"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ]
+}

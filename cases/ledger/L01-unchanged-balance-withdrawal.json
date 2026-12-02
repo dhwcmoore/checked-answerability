@@ -1,0 +1,184 @@
+{
+  "domain": "ledger",
+  "case_id": "L01-unchanged-balance-withdrawal",
+  "title": "An unchanged balance with a withdrawal",
+  "summary": "The January balance is confirmed unchanged at £100, and the bank confirms a January withdrawal. With reliable confirmations the withdrawal is settled by its confirmation alone; the unchanged balance fits a month with no transaction and a month with a deposit and a withdrawal that cancel, so without the confirmation the question is open.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "records": [
+    {
+      "id": "car",
+      "kind": "carried_balance",
+      "amount": 100
+    },
+    {
+      "id": "bal-jan",
+      "kind": "balance_confirmation",
+      "month": "January",
+      "amount": 100
+    },
+    {
+      "id": "wd-jan",
+      "kind": "withdrawal_confirmation",
+      "month": "January",
+      "made": true
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions: bank confirmations are reliable",
+      "assumptions": [
+        "confirmations_reliable"
+      ]
+    },
+    {
+      "id": "no-reliability",
+      "label": "No assumptions",
+      "assumptions": []
+    },
+    {
+      "id": "one-a-month",
+      "label": "Stated assumptions: bank confirmations are reliable, one transaction a month",
+      "assumptions": [
+        "confirmations_reliable",
+        "one_transaction_a_month"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "withdrawal",
+      "user_text": "Was a withdrawal made in January?",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "withdrawal",
+          "month": "January"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      },
+      "expect_sets": {
+        "no-reliability": {
+          "status": "underdetermined"
+        },
+        "one-a-month": {
+          "status": "inconsistent"
+        }
+      }
+    },
+    {
+      "id": "deposit",
+      "user_text": "Was a deposit made in January?",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "deposit",
+          "month": "January"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      },
+      "expect_sets": {
+        "no-reliability": {
+          "status": "underdetermined"
+        },
+        "one-a-month": {
+          "status": "inconsistent"
+        }
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-bal-jan",
+      "label": "Withhold the balance confirmation for January",
+      "question": "withdrawal",
+      "withheld": [
+        "bal-jan"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      },
+      "expect_sets": {
+        "no-reliability": {
+          "status": "underdetermined"
+        },
+        "one-a-month": {
+          "status": "determined",
+          "value": "yes"
+        }
+      }
+    },
+    {
+      "id": "without-wd-jan",
+      "label": "Withhold the withdrawal confirmation for January",
+      "question": "withdrawal",
+      "withheld": [
+        "wd-jan"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      },
+      "expect_sets": {
+        "no-reliability": {
+          "status": "underdetermined"
+        },
+        "one-a-month": {
+          "status": "determined",
+          "value": "no"
+        }
+      }
+    },
+    {
+      "id": "deposit-without-bal-jan",
+      "label": "Withhold the balance confirmation for January",
+      "question": "deposit",
+      "withheld": [
+        "bal-jan"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      },
+      "expect_sets": {
+        "no-reliability": {
+          "status": "underdetermined"
+        },
+        "one-a-month": {
+          "status": "determined",
+          "value": "no"
+        }
+      }
+    },
+    {
+      "id": "deposit-without-wd-jan",
+      "label": "Withhold the withdrawal confirmation for January",
+      "question": "deposit",
+      "withheld": [
+        "wd-jan"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      },
+      "expect_sets": {
+        "no-reliability": {
+          "status": "underdetermined"
+        },
+        "one-a-month": {
+          "status": "determined",
+          "value": "no"
+        }
+      }
+    }
+  ]
+}

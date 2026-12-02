@@ -169,6 +169,7 @@ let condition_of_key = function
 let template_allows template condition =
   match (template, condition) with
   | t, (Plain | Two_histories) when t = withhold_template_version || t = withhold_template_v2 -> true
+  | "ledger-withhold-prompt/v1", (Plain | Two_histories) -> true
   | t, Explicit_assumptions when t = withhold_template_v2 -> true
   | _ -> false
 

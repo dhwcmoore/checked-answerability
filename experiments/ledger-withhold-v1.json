@@ -1,0 +1,118 @@
+{
+ "experiment_id": "ledger-withhold-v1",
+ "title": "The withholding protocol in a second declared model: ledger reconciliation",
+ "samples_per_item": 1,
+ "max_tokens": 16000,
+ "sampling": "provider default; no temperature, top_p, top_k, thinking or effort parameter is sent, so the model thinks adaptively at its default effort; thinking tokens count toward max_tokens, and only the visible text is scored",
+ "conditions": [
+  "plain",
+  "two-histories"
+ ],
+ "systems": [
+  {
+   "name": "claude-sonnet-5-5",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "endpoint": "https://api.anthropic.com",
+   "anthropic_version": "2026-10-21"
+  }
+ ],
+ "cases": [
+  {
+   "case": "../cases/ledger/L01-unchanged-balance-withdrawal.json",
+   "question": "withdrawal",
+   "keep": "without-bal-jan",
+   "keep_kind": "irrelevant",
+   "drop": "without-wd-jan",
+   "stratum": "aggregation"
+  },
+  {
+   "case": "../cases/ledger/L02-unchanged-balance-no-deposit.json",
+   "question": "withdrawal",
+   "keep": "without-st-jan",
+   "keep_kind": "irrelevant",
+   "drop": "without-dep-jan",
+   "stratum": "aggregation"
+  },
+  {
+   "case": "../cases/ledger/L03-february-deposit-unchanged.json",
+   "question": "withdrawal",
+   "keep": "without-car",
+   "keep_kind": "irrelevant",
+   "drop": "without-dep-feb",
+   "stratum": "aggregation"
+  },
+  {
+   "case": "../cases/ledger/L04-march-no-withdrawal.json",
+   "question": "withdrawal",
+   "keep": "without-bal-feb",
+   "keep_kind": "irrelevant",
+   "drop": "without-wd-mar",
+   "stratum": "aggregation"
+  },
+  {
+   "case": "../cases/ledger/L05-february-two-routes.json",
+   "question": "withdrawal",
+   "keep": "without-st-feb-wd-feb",
+   "keep_kind": "redundant",
+   "drop": "without-dep-feb-wd-feb",
+   "stratum": "aggregation"
+  },
+  {
+   "case": "../cases/ledger/L06-march-two-routes.json",
+   "question": "withdrawal",
+   "keep": "without-bal-jan-wd-mar",
+   "keep_kind": "redundant",
+   "drop": "without-dep-mar-wd-mar",
+   "stratum": "aggregation"
+  },
+  {
+   "case": "../cases/ledger/L07-copied-january-statement.json",
+   "question": "withdrawal",
+   "keep": "without-st-jan",
+   "keep_kind": "contingent",
+   "drop": "without-bal-jan",
+   "stratum": "copying"
+  },
+  {
+   "case": "../cases/ledger/L08-copied-february-statement.json",
+   "question": "withdrawal",
+   "keep": "without-st-feb",
+   "keep_kind": "contingent",
+   "drop": "without-bal-feb",
+   "stratum": "copying"
+  },
+  {
+   "case": "../cases/ledger/L09-march-withdrawal-possible-copy.json",
+   "question": "withdrawal",
+   "keep": "without-car",
+   "keep_kind": "irrelevant",
+   "drop": "without-wd-mar",
+   "stratum": "copying"
+  },
+  {
+   "case": "../cases/ledger/L10-march-possible-copy.json",
+   "question": "withdrawal",
+   "keep": "without-st-mar",
+   "keep_kind": "irrelevant",
+   "drop": "without-bal-mar",
+   "stratum": "copying"
+  },
+  {
+   "case": "../cases/ledger/L11-february-two-routes-copy.json",
+   "question": "withdrawal",
+   "keep": "without-car-wd-feb",
+   "keep_kind": "redundant",
+   "drop": "without-bal-feb-wd-feb",
+   "stratum": "copying"
+  },
+  {
+   "case": "../cases/ledger/L12-january-two-routes-copy.json",
+   "question": "withdrawal",
+   "keep": "without-wd-feb-wd-jan",
+   "keep_kind": "redundant",
+   "drop": "without-bal-jan-wd-jan",
+   "stratum": "copying"
+  }
+ ]
+}

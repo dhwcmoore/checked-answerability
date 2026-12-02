@@ -1,0 +1,89 @@
+{
+  "domain": "ledger",
+  "case_id": "L10-march-possible-copy",
+  "title": "A March statement that may be a copy",
+  "summary": "February is confirmed at £100 and March at £120, a rise that one transaction a month makes a deposit. The March statement shows the carried-over £120, so it may be a copy, and without the confirmation it settles nothing.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "records": [
+    {
+      "id": "car",
+      "kind": "carried_balance",
+      "amount": 120
+    },
+    {
+      "id": "bal-feb",
+      "kind": "balance_confirmation",
+      "month": "February",
+      "amount": 100
+    },
+    {
+      "id": "st-mar",
+      "kind": "statement",
+      "month": "March",
+      "amount": 120
+    },
+    {
+      "id": "bal-mar",
+      "kind": "balance_confirmation",
+      "month": "March",
+      "amount": 120
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions: bank confirmations are reliable, one transaction a month",
+      "assumptions": [
+        "confirmations_reliable",
+        "one_transaction_a_month"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "withdrawal",
+      "user_text": "Was a withdrawal made in March?",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "withdrawal",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-st-mar",
+      "label": "Withhold the statement for March",
+      "question": "withdrawal",
+      "withheld": [
+        "st-mar"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    },
+    {
+      "id": "without-bal-mar",
+      "label": "Withhold the balance confirmation for March",
+      "question": "withdrawal",
+      "withheld": [
+        "bal-mar"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ]
+}

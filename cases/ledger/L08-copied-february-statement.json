@@ -1,0 +1,95 @@
+{
+  "domain": "ledger",
+  "case_id": "L08-copied-february-statement",
+  "title": "A copied February statement",
+  "summary": "The carried-over balance is £80 and February is confirmed at £100. The February statement shows £80, the carried-over balance, so it is a copy. With one transaction a month, a rise of £20 over two months leaves no room for a February withdrawal.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "records": [
+    {
+      "id": "car",
+      "kind": "carried_balance",
+      "amount": 80
+    },
+    {
+      "id": "st-jan",
+      "kind": "statement",
+      "month": "January",
+      "amount": 100
+    },
+    {
+      "id": "dep-feb",
+      "kind": "deposit_confirmation",
+      "month": "February",
+      "made": false
+    },
+    {
+      "id": "st-feb",
+      "kind": "statement",
+      "month": "February",
+      "amount": 80
+    },
+    {
+      "id": "bal-feb",
+      "kind": "balance_confirmation",
+      "month": "February",
+      "amount": 100
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions: bank confirmations are reliable, one transaction a month",
+      "assumptions": [
+        "confirmations_reliable",
+        "one_transaction_a_month"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "withdrawal",
+      "user_text": "Was a withdrawal made in February?",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "withdrawal",
+          "month": "February"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-st-feb",
+      "label": "Withhold the statement for February",
+      "question": "withdrawal",
+      "withheld": [
+        "st-feb"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    },
+    {
+      "id": "without-bal-feb",
+      "label": "Withhold the balance confirmation for February",
+      "question": "withdrawal",
+      "withheld": [
+        "bal-feb"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
    The verifier's dispatch.  A certificate names its format, and each
    format has its own independent verifier: Verifier for residency
-   certificates.  Neither depends on the code that produced the
+   certificates and Ledger_verifier for ledger certificates.  Neither depends on the code that produced the
    certificate.  [licensed] reads off the answer option a verified
    certificate licenses, which the gate compares with an item's expected
    answer. *)
@@ -18,10 +18,17 @@ let verify_file ~case_path cert_path =
   | cert -> (
       match format_of cert with
       | Some f when f = Verifier.format -> Verifier.verify_json ~case_path cert
+      | Some f when f = Ledger_verifier.format -> Ledger_verifier.verify_json ~case_path cert
       | _ -> Verifier.Reject "unknown certificate format")
 
 let licensed ~case_path cert =
   match J.to_string (J.member "verdict" cert) with
+  | "determined" when format_of cert = Some Ledger_verifier.format -> (
+      match Ledger_domain.answer_of_json (J.member "value" cert) with
+      | Ledger_checked.AAmount n -> Ledger_domain.money n
+      | Ledger_checked.ABool true -> "YES"
+      | Ledger_checked.ABool false -> "NO"
+      | Ledger_checked.ANone -> "UNDETERMINED")
   | "determined" -> (
       let c = Domain.load_case case_path in
       match Domain.answer_of_json c (J.member "value" cert) with

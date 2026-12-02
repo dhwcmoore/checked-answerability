@@ -1,4 +1,5 @@
-(* verify: check certificates against a case file.
+(* verify: check certificates against a case file, with the independent
+   verifier for each certificate's format (residency or ledger).
    Usage: verify CASE.json CERT.json [CERT.json ...]
    Exits with status 1 if any certificate is rejected. *)
 
@@ -10,7 +11,7 @@ let () =
       let bad = ref 0 in
       List.iter
         (fun cert ->
-          match Verifier.verify_file ~case_path cert with
+          match Certificate.verify_file ~case_path cert with
           | Verifier.Accept why -> Printf.printf "ACCEPT %s: %s\n" (Filename.basename cert) why
           | Verifier.Reject why ->
               incr bad;

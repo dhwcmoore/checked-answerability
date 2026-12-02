@@ -1,6 +1,6 @@
-(executable
- (name run_tests)
- (libraries answerability yojson))
+(executables
+ (names run_tests ledger_tests)
+ (libraries answerability ledger_checked yojson))
 
 (rule
  (alias runtest)
@@ -16,3 +16,16 @@
    %{project_root}/experiments/paired-v1.json
    %{project_root}/experiments/withhold-v1.json
    %{project_root}/experiments/assume-v1-haiku.json)))
+
+(rule
+ (alias runtest)
+ (deps
+  (glob_files %{project_root}/cases/ledger/*.json)
+  (glob_files %{project_root}/cases/withhold/*.json)
+  (glob_files %{project_root}/experiments/*.json))
+ (action
+  (run
+   %{exe:ledger_tests.exe}
+   %{project_root}/cases/ledger
+   %{project_root}/experiments/ledger-withhold-v1.json
+   %{project_root}/cases/withhold/W01-visit-settles.json)))

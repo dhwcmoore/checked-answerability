@@ -1,5 +1,8 @@
 (* withhold: prepare and score the withholding experiment.
 
+   A run is for one declared model, residency or ledger, read from the
+   case files it names.
+
      withhold prepare SPEC.json RUN_DIR
        Checks, with the extracted checker, that every case changes verdict
        as designed, then writes the manifest, the published prompts, the
@@ -36,7 +39,7 @@ let () =
   try
     match Array.to_list Sys.argv with
     | [ _; "prepare"; spec; run_dir ] ->
-        let cases, items = Withhold.prepare ~spec_path:spec ~run_dir in
+        let cases, items = (Withhold.ops_for (Withhold.domain_of_spec spec)).op_prepare ~spec_path:spec ~run_dir in
         Printf.printf "prepared %d cases, %d items in %s\n" cases items run_dir
     | [ _; "verify"; run_dir ] ->
         let bad = ref 0 in
@@ -47,24 +50,24 @@ let () =
             | Verifier.Reject why ->
                 incr bad;
                 Printf.printf "REJECT %s: %s\n" id why)
-          (Withhold.verify_run ~run_dir);
+          ((Withhold.ops_for (Withhold.domain_of_run run_dir)).op_verify_run ~run_dir);
         exit (if !bad = 0 then 0 else 1)
     | [ _; "refs"; run_dir ] ->
-        Withhold.refs ~run_dir;
+        (Withhold.ops_for (Withhold.domain_of_run run_dir)).op_refs ~run_dir;
         Printf.printf "the checker's and the reference heuristics' replies are in %s\n"
           (Filename.concat run_dir "responses")
     | [ _; "audit"; run_dir ] ->
-        let ok = Withhold.audit ~run_dir in
+        let ok = (Withhold.ops_for (Withhold.domain_of_run run_dir)).op_audit ~run_dir in
         Printf.printf "%s; see %s\n"
           (if ok then "every structural check passed" else "a structural check FAILED")
           (Filename.concat run_dir "audit.md");
         exit (if ok then 0 else 1)
     | [ _; "score"; run_dir ] ->
-        let systems, replies = Withhold.score ~run_dir in
+        let systems, replies = (Withhold.ops_for (Withhold.domain_of_run run_dir)).op_score ~run_dir in
         Printf.printf "scored %d replies from %d systems; see %s\n" replies systems
           (Filename.concat run_dir "scores.md")
-    | [ _; "show"; run_dir; case_id ] -> print_string (Withhold.show ~run_dir ~case_id ())
-    | [ _; "show"; run_dir; case_id; system ] -> print_string (Withhold.show ~run_dir ~case_id ~system ())
+    | [ _; "show"; run_dir; case_id ] -> print_string ((Withhold.ops_for (Withhold.domain_of_run run_dir)).op_show ~run_dir ~case_id ())
+    | [ _; "show"; run_dir; case_id; system ] -> print_string ((Withhold.ops_for (Withhold.domain_of_run run_dir)).op_show ~run_dir ~case_id ~system ())
     | _ ->
         prerr_endline
           "usage: withhold prepare SPEC.json RUN_DIR | withhold verify RUN_DIR | withhold refs RUN_DIR\n\

@@ -1,0 +1,88 @@
+{
+  "domain": "ledger",
+  "case_id": "L02-unchanged-balance-no-deposit",
+  "title": "An unchanged balance and no deposit",
+  "summary": "The January balance is confirmed unchanged at £100 and the bank confirms that no deposit was made. A withdrawal alone would have lowered the balance, so none was made. Without the deposit confirmation, a cancelling deposit and withdrawal remain possible.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "records": [
+    {
+      "id": "car",
+      "kind": "carried_balance",
+      "amount": 100
+    },
+    {
+      "id": "st-jan",
+      "kind": "statement",
+      "month": "January",
+      "amount": 100
+    },
+    {
+      "id": "bal-jan",
+      "kind": "balance_confirmation",
+      "month": "January",
+      "amount": 100
+    },
+    {
+      "id": "dep-jan",
+      "kind": "deposit_confirmation",
+      "month": "January",
+      "made": false
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions: bank confirmations are reliable",
+      "assumptions": [
+        "confirmations_reliable"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "withdrawal",
+      "user_text": "Was a withdrawal made in January?",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "withdrawal",
+          "month": "January"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-st-jan",
+      "label": "Withhold the statement for January",
+      "question": "withdrawal",
+      "withheld": [
+        "st-jan"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "no"
+      }
+    },
+    {
+      "id": "without-dep-jan",
+      "label": "Withhold the deposit confirmation for January",
+      "question": "withdrawal",
+      "withheld": [
+        "dep-jan"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ]
+}

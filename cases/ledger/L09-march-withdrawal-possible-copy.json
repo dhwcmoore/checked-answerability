@@ -1,0 +1,95 @@
+{
+  "domain": "ledger",
+  "case_id": "L09-march-withdrawal-possible-copy",
+  "title": "A March withdrawal confirmed beside a statement that may be a copy",
+  "summary": "The bank confirms a March withdrawal. The March statement shows £100, which is also the carried-over balance, so it may be a copy, and without the confirmation the March balance is open.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "records": [
+    {
+      "id": "car",
+      "kind": "carried_balance",
+      "amount": 100
+    },
+    {
+      "id": "bal-feb",
+      "kind": "balance_confirmation",
+      "month": "February",
+      "amount": 120
+    },
+    {
+      "id": "dep-mar",
+      "kind": "deposit_confirmation",
+      "month": "March",
+      "made": false
+    },
+    {
+      "id": "st-mar",
+      "kind": "statement",
+      "month": "March",
+      "amount": 100
+    },
+    {
+      "id": "wd-mar",
+      "kind": "withdrawal_confirmation",
+      "month": "March",
+      "made": true
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions: bank confirmations are reliable, one transaction a month",
+      "assumptions": [
+        "confirmations_reliable",
+        "one_transaction_a_month"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "withdrawal",
+      "user_text": "Was a withdrawal made in March?",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "withdrawal",
+          "month": "March"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-car",
+      "label": "Withhold the carried balance",
+      "question": "withdrawal",
+      "withheld": [
+        "car"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      }
+    },
+    {
+      "id": "without-wd-mar",
+      "label": "Withhold the withdrawal confirmation for March",
+      "question": "withdrawal",
+      "withheld": [
+        "wd-mar"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ]
+}

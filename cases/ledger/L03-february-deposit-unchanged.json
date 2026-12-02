@@ -1,0 +1,89 @@
+{
+  "domain": "ledger",
+  "case_id": "L03-february-deposit-unchanged",
+  "title": "A balance unchanged in February, with a deposit",
+  "summary": "Under current statements the balance is £120 at the end of both January and February, and the bank confirms a February deposit. A deposit with an unchanged balance needs a withdrawal.",
+  "months": [
+    "January",
+    "February",
+    "March"
+  ],
+  "records": [
+    {
+      "id": "car",
+      "kind": "carried_balance",
+      "amount": 100
+    },
+    {
+      "id": "st-jan",
+      "kind": "statement",
+      "month": "January",
+      "amount": 120
+    },
+    {
+      "id": "st-feb",
+      "kind": "statement",
+      "month": "February",
+      "amount": 120
+    },
+    {
+      "id": "dep-feb",
+      "kind": "deposit_confirmation",
+      "month": "February",
+      "made": true
+    }
+  ],
+  "assumption_sets": [
+    {
+      "id": "stated",
+      "label": "Stated assumptions: bank confirmations are reliable, statements are current",
+      "assumptions": [
+        "confirmations_reliable",
+        "statements_current"
+      ]
+    }
+  ],
+  "primary_assumption_set": "stated",
+  "questions": [
+    {
+      "id": "withdrawal",
+      "user_text": "Was a withdrawal made in February?",
+      "user_response": {
+        "action": "confirm",
+        "form": {
+          "type": "withdrawal",
+          "month": "February"
+        }
+      },
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      }
+    }
+  ],
+  "withholdings": [
+    {
+      "id": "without-car",
+      "label": "Withhold the carried balance",
+      "question": "withdrawal",
+      "withheld": [
+        "car"
+      ],
+      "expect": {
+        "status": "determined",
+        "value": "yes"
+      }
+    },
+    {
+      "id": "without-dep-feb",
+      "label": "Withhold the deposit confirmation for February",
+      "question": "withdrawal",
+      "withheld": [
+        "dep-feb"
+      ],
+      "expect": {
+        "status": "underdetermined"
+      }
+    }
+  ]
+}
